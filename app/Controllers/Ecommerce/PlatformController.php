@@ -155,7 +155,7 @@ final class PlatformController extends Controller
             'business' => ['activities' => (new DatedMappingService($db, 'platform_activity'))->list($pid), 'activityOptions' => $db->select('SELECT id, code, name FROM gst_business_activities WHERE is_active = 1 ORDER BY sort_order, name'),
                 'partners' => $this->seePartners() ? (new DatedMappingService($db, 'platform_partner'))->list($pid) : null, 'partnerOptions' => $this->seePartners() ? $this->partnerOptions() : []],
             'warehouses' => ['mappings' => (new DatedMappingService($db, 'platform_warehouse'))->list($pid), 'warehouseOptions' => $this->warehouseOptions()],
-            'accounts' => [],
+            'accounts' => ['accounts' => can('ecommerce_seller_accounts.view') ? (new \App\Services\Ecommerce\SellerAccountService($db))->list($me, ['platform' => $pid, 'archived' => 'with']) : null],
             'documents' => ['documents' => can('platforms.download_documents') || can('platforms.manage_documents') ? $docs->list($pid, $archived) : [], 'types' => PlatformDocumentService::TYPES, 'showArchived' => $archived],
             'notes' => ['notes' => $notes->visible($pid, $me, $archived), 'noteService' => $notes, 'visibility' => PlatformNoteService::VISIBILITY, 'showArchived' => $archived,
                 'editNote' => ($e = (int) $request->input('edit', 0)) > 0 ? $notes->find($e) : null],

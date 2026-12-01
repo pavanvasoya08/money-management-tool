@@ -6,7 +6,7 @@ keywords: add platform create new edit name code category website country defaul
 related: platform-master, platform-categories, platform-configuration
 summary: Add a marketplace, online store or other channel with its code, category, website, country, currency and logo, then edit it later.
 === what
-Each sales channel is added once as a platform. The same record is later used by seller accounts (Phase 8B), product listings, orders and settlements.
+Each sales channel is added once as a platform. The same record is later used by seller accounts, product listings, orders and settlements.
 === who
 Adding needs **platforms.create**; editing **platforms.edit**.
 === prerequisites
@@ -21,4 +21,4 @@ The platform is saved as *Under configuration* with every capability marked *Not
 - Names and codes must be unique. Once product prices use the code as their sales channel, the code can no longer change.
 - Internal notes are visible only to users allowed to see that field.
 === mistakes
-- Do **not** type seller-portal passwords, API keys or tokens into the description or notes. Secure credential storage comes with seller accounts in Phase 8B.
+- Do **not** type seller-portal passwords, API keys or tokens into the description or notes. API credentials belong on the seller account's **Credentials** tab, where they are encrypted.

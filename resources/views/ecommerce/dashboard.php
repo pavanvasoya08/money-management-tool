@@ -49,7 +49,8 @@ $tiles = [
     </div>
     <div class="d-flex flex-wrap gap-3 small text-secondary mt-3">
         <span><i data-lucide="plug" class="icon-sm"></i> Connections: <?= $d['hasIntegrationData'] ? (int) $t['connected'] . ' connected · ' . (int) $t['disconnected'] . ' disconnected' : 'no platform is connected — marketplace integrations are not available yet' ?></span>
-        <span><i data-lucide="user-round" class="icon-sm"></i> Seller accounts: added in Phase 8B</span>
+        <?php if (can('ecommerce_seller_accounts.view')): $sellerIds = \App\Services\Ecommerce\SellerAccountScope::ids(auth_user()); $sellerCount = $sellerIds === null ? (int) \App\Core\App::db()->scalar("SELECT COUNT(*) FROM ecommerce_seller_accounts WHERE account_status <> 'archived'") : count($sellerIds); ?>
+        <span><i data-lucide="user-round" class="icon-sm"></i> <a href="<?= e(route('ecommerce.sellers.index')) ?>">Seller accounts: <?= $sellerCount ?></a></span><?php endif; ?>
         <span><i data-lucide="receipt" class="icon-sm"></i> Orders and sales: Phase 9</span>
     </div></div>
 </div>

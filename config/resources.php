@@ -18,7 +18,7 @@ return [
     'supplier' => ['label' => 'Suppliers', 'table' => 'suppliers', 'label_column' => 'name', 'phase' => 6],
     'warehouse' => ['label' => 'Warehouses', 'table' => 'warehouses', 'label_column' => 'name', 'phase' => 7],
     'platform' => ['label' => 'E-commerce platforms', 'table' => 'ecommerce_platforms', 'label_column' => 'name', 'phase' => 8],
-    'seller_account' => ['label' => 'Seller accounts', 'table' => 'seller_accounts', 'label_column' => 'name', 'phase' => 8],
+    'seller_account' => ['label' => 'Seller accounts', 'table' => 'ecommerce_seller_accounts', 'label_column' => 'name', 'phase' => 8],
     'business_unit' => ['label' => 'Business units', 'table' => 'business_units', 'label_column' => 'name', 'phase' => 3],
     'user' => ['label' => 'Users (managed team members)', 'table' => 'users', 'label_column' => 'name', 'phase' => 1],
 ];

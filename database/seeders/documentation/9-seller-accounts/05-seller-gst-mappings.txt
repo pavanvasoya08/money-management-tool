@@ -1,0 +1,18 @@
+title: Seller account GST mappings
+slug: seller-gst-mappings
+section: Seller accounts
+featured: no
+keywords: seller account gst mapping gstin registration state effective date end link default multiple registrations
+related: seller-account-configuration, seller-business-mappings, seller-warehouse-mappings
+summary: Link the GST registrations a seller account invoices under, with effective dates, and choose the default.
+=== what
+A seller account may invoice under several GST registrations — usually one per state where it sells or stores stock. The GST tab records which registrations apply and from when.
+=== who
+**ecommerce_seller_accounts.manage_gst_mappings**, plus configuration access when you see the account only through an assignment. You can only choose GST registrations you may see in GST Management.
+=== step: Add or end a link | sa-gst
+Open the **GST** tab, choose a registration, the start date, an optional end date and note, and click **Add**. To stop using one, click **End link** with the end date and a reason.
+=== result
+At least one linked registration and a default GST registration are required to activate the account.
+=== notes
+- Do not assume one account has one registration: several can be active at once, and one registration can serve several accounts and platforms.
+- Ended links stay in the table and in the history.

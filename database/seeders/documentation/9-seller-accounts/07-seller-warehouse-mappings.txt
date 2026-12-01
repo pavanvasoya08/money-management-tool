@@ -1,0 +1,19 @@
+title: Seller account warehouse mappings
+slug: seller-warehouse-mappings
+section: Seller accounts
+featured: no
+keywords: seller account warehouse mapping fulfilment fba default inventory warehouse dispatch stock
+related: seller-gst-mappings, seller-account-configuration
+summary: Link the warehouses that hold stock for or dispatch a seller account, and choose the default inventory warehouse.
+=== what
+Warehouse mappings record which Phase 7 warehouses serve the account — your own warehouses and marketplace fulfilment centres alike.
+=== who
+**ecommerce_seller_accounts.manage_warehouse_mappings**, plus configuration access when you see the account only through an assignment, and Inventory access to choose warehouses.
+=== step: Add or end a link | sa-warehouses
+Open the **Warehouses** tab, choose a warehouse, the start date and an optional note, and click **Add**. Use **End link** with a reason when a warehouse stops serving the account. Choose the default inventory warehouse on the **Configuration** tab.
+=== result
+A default warehouse is required to activate the account.
+=== notes
+- Several warehouses can serve one account, and one warehouse can serve several accounts.
+- Stock is not synchronised with the platform; it moves only through Inventory documents.
+- Archived warehouses cannot be added.

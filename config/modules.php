@@ -341,6 +341,38 @@ return [
             'columns_via' => ['gst_registration' => "SELECT platform_id FROM ecommerce_platform_gst_mappings WHERE status = 'active' AND gst_registration_id IN (%s)"],
         ],
     ],
+    // Phase 8B. Records are seller accounts (stores) under a platform. Record scope (all / own / assigned accounts /
+    // platform / GST registration / warehouse) limits every list, export and page. Per-account access levels
+    // (edit, configure, credentials, documents, export) come from ecommerce_seller_account_user_assignments.
+    // Credential actions also need a credentials assignment on the account (or Super Admin) — stricter than viewing.
+    'ecommerce_seller_accounts' => [
+        'name' => 'Seller Accounts', 'icon' => 'user-round', 'phase' => 8,
+        'actions' => [
+            'view_dashboard' => 'View seller account dashboard', 'view' => 'View seller accounts', 'view_all' => 'View all seller accounts',
+            'view_own' => 'View own seller accounts (created by me)', 'view_assigned' => 'View assigned seller accounts',
+            'create' => 'Add seller accounts', 'edit' => 'Edit seller account details', 'activate' => 'Activate seller accounts (request approval)',
+            'deactivate' => 'Deactivate seller accounts', 'archive' => 'Archive / restore seller accounts', 'approve' => 'Approve seller account activation',
+            'manage_settings' => 'Manage account configuration & settings', 'manage_gst_mappings' => 'Manage GST registration mappings',
+            'manage_business_mappings' => 'Manage business activity, partner & currency mappings', 'manage_warehouse_mappings' => 'Manage warehouse mappings',
+            'manage_credentials' => 'Add & update credentials', 'rotate_credentials' => 'Rotate credentials', 'delete_credentials' => 'Revoke (delete) credentials',
+            'view_masked_credentials' => 'See masked credentials', 'manage_documents' => 'Upload & archive documents', 'download_documents' => 'View & download documents',
+            'manage_users' => 'Assign users to seller accounts', 'export' => 'Export (CSV / Excel / PDF)', 'print' => 'Print', 'view_history' => 'View history & audit',
+        ],
+        'fields' => [
+            'external_seller_id' => $f('External seller ID', true),
+            'internal_description' => $f('Internal description & notes', true, 'full', 'hidden'),
+            'partner_mappings' => $f('Partner mappings', true, 'full', 'hidden'),
+            'store_url' => $f('Store URL'),
+        ],
+        'data' => [
+            'table' => 'ecommerce_seller_accounts', 'owner_column' => 'created_by', 'resource' => 'seller_account',
+            'columns' => ['seller_account' => 'id', 'platform' => 'platform_id'],
+            'columns_via' => [
+                'gst_registration' => "SELECT seller_account_id FROM ecommerce_seller_account_gst_mappings WHERE status = 'active' AND gst_registration_id IN (%s)",
+                'warehouse' => "SELECT seller_account_id FROM ecommerce_seller_account_warehouse_mappings WHERE status = 'active' AND warehouse_id IN (%s)",
+            ],
+        ],
+    ],
     'sales_orders' => [
         'name' => 'Sales & Orders', 'icon' => 'receipt', 'phase' => 9,
         'actions' => $std + ['cancel_order' => 'Cancel orders'],

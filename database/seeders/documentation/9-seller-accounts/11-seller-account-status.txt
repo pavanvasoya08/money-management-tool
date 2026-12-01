@@ -1,0 +1,28 @@
+title: Activating, deactivating and archiving seller accounts
+slug: seller-account-status
+section: Seller accounts
+featured: no
+keywords: account status under setup pending approval active inactive archived activate deactivate archive restore approval workflow expired credentials documents history settings
+related: seller-account-configuration, seller-credentials, seller-account-dashboard
+summary: Move a seller account from setup to active through approval, deactivate it, archive it safely and restore it; keep documents and history.
+=== what
+A seller account is *Under setup*, *Pending approval*, *Active*, *Inactive* or *Archived*. Its connection status is separate and is shown next to it.
+=== who
+Activating needs **activate**, deactivating **deactivate**, archiving and restoring **archive**; approving needs **approve** when the approval workflow is on.
+=== step: Activate | sa-status
+When the setup checklist is complete — an active platform, a linked GST registration, a default GST registration and a default warehouse — click **Activate**. **Deactivate** needs a reason and deletes nothing.
+=== step: Approval | sa-pending
+If the **Seller account activation approval** workflow is switched on, the account waits as *Pending approval* until it is approved under **Approvals**. Rejection returns it to its previous status with the reason.
+=== step: Expired credentials | sa-expired
+When a credential passes its expiry date the connection status becomes *Credentials expired* and the account appears under **Needs attention**. Rotate the credential to clear it.
+=== step: Documents | sa-documents
+Keep seller agreements, GST documents, verification, store and authorisation documents on the **Documents** tab. Files are stored privately, checked by content, and every view and download is logged.
+=== step: History | sa-history
+The **History** tab — and **E-commerce → Seller Account History** for all accounts — lists every change with old and new values, reason, user and time.
+=== step: Settings | sa-settings
+**E-commerce → Seller Account Settings** sets the credential expiry warning, whether every credential needs an expiry date, shows the encryption status and the activation workflow.
+=== result
+Archiving needs a reason and a confirmation when mappings, credentials or users are still linked. It **revokes and erases all credentials**, sets the connection to *Disabled* and makes the account read-only. **Restore** brings it back as *Inactive*.
+=== notes
+- Accounts are never deleted. An account waiting for approval cannot be archived.
+- A platform cannot be archived while it has seller accounts that are not archived.

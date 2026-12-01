@@ -74,6 +74,8 @@ cp .env.example .env
 | `APP_URL` | `https://erp.example.com` | Used to build password-reset links |
 | `APP_TIMEZONE` | `Asia/Kolkata` | Default display timezone |
 | `APP_KEY` | `base64:…` | Encrypts bank account numbers (Phase 5) and supplier bank account numbers (Phase 6). Create it once with `php bin/console key:generate`. Back it up with the database and **never change it** once bank accounts exist |
+| `CREDENTIALS_KEY` | `base64:…` | Encrypts seller-account marketplace credentials (Phase 8B), separate from `APP_KEY`. Create it with `php bin/console key:generate --credentials`. Keep it secret and backed up **separately from database backups**. Missing or invalid: credentials cannot be saved (nothing is stored unencrypted) |
+| `CREDENTIALS_KEY_PREVIOUS` | empty | Only while rotating `CREDENTIALS_KEY`: the old key, so existing values stay readable until `php bin/console credentials:rekey` has run |
 | `TRUSTED_PROXIES` | `10.0.0.5` | Only these proxy IPs may set `X-Forwarded-For/Proto` |
 | `DB_HOST` … `DB_PASSWORD` | | MySQL connection |
 | `SESSION_NAME` | `erp_session` | Cookie name |
@@ -89,6 +91,7 @@ Real environment variables always override values in `.env`, so secrets can be i
 
 ```bash
 php bin/console key:generate        # once: writes APP_KEY to .env (skipped if a key exists)
+php bin/console key:generate --credentials   # once: writes CREDENTIALS_KEY (seller-account credentials, Phase 8B)
 php bin/console migrate --pretend   # optional: print the MySQL DDL first
 php bin/console migrate             # create all tables
 php bin/console db:seed             # permissions, 5 roles, default settings

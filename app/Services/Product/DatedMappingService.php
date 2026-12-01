@@ -34,6 +34,12 @@ final class DatedMappingService
         'platform_activity' => ['ecommerce_platform_business_mappings', 'platform_id', 'business_activity_id', 'gst_business_activities', 'platform', 'business activity'],
         'platform_partner' => ['ecommerce_platform_partner_mappings', 'platform_id', 'partner_id', 'partners', 'platform', 'partner'],
         'platform_warehouse' => ['ecommerce_platform_warehouse_mappings', 'platform_id', 'warehouse_id', 'warehouses', 'platform', 'warehouse'],
+        // Phase 8B — the GST registrations, business activities, partners and warehouses a seller account uses.
+        // One account may use several of each; one partner may run several accounts. Never ownership or profit sharing.
+        'seller_gst' => ['ecommerce_seller_account_gst_mappings', 'seller_account_id', 'gst_registration_id', 'gst_registrations', 'seller_account', 'GST registration'],
+        'seller_activity' => ['ecommerce_seller_account_business_mappings', 'seller_account_id', 'business_activity_id', 'gst_business_activities', 'seller_account', 'business activity'],
+        'seller_partner' => ['ecommerce_seller_account_partner_mappings', 'seller_account_id', 'partner_id', 'partners', 'seller_account', 'partner'],
+        'seller_warehouse' => ['ecommerce_seller_account_warehouse_mappings', 'seller_account_id', 'warehouse_id', 'warehouses', 'seller_account', 'warehouse'],
     ];
 
     private string $table;
@@ -156,6 +162,12 @@ final class DatedMappingService
             \App\Services\Ecommerce\PlatformHistory::write($this->db, (int) $owner['id'], $event, $old, $new, $reason, $actor, date: $date);
             App::activity()->log('platforms.' . $event, $text . ' on platform ' . ($owner['platform_code'] ?? '#' . $owner['id']), 'platform', (int) $owner['id'], module: 'platforms',
                 oldValues: $old, newValues: $new + ($reason !== null ? ['reason' => $reason] : []));
+            return;
+        }
+        if ($this->owner === 'seller_account') {
+            \App\Services\Ecommerce\SellerAccountHistory::write($this->db, (int) $owner['id'], $event, $old, $new, $reason, $actor, date: $date);
+            App::activity()->log('seller_accounts.' . $event, $text . ' on seller account ' . ($owner['account_code'] ?? '#' . $owner['id']), 'seller_account', (int) $owner['id'],
+                module: \App\Services\Ecommerce\SellerAccountScope::MODULE, oldValues: $old, newValues: $new + ($reason !== null ? ['reason' => $reason] : []));
             return;
         }
         if ($this->owner === 'warehouse') {

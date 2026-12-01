@@ -116,7 +116,7 @@ final class Blueprint
         $this->foreignKeys[] = [
             'column' => $column, 'on' => $on, 'references' => $references,
             'onDelete' => strtoupper($onDelete), 'onUpdate' => 'CASCADE',
-            'name' => "fk_{$this->table}_{$column}",
+            'name' => self::fit("fk_{$this->table}_{$column}"),
         ];
         return $col;
     }
@@ -125,14 +125,23 @@ final class Blueprint
     public function unique(string|array $columns, ?string $name = null): void
     {
         $columns = (array) $columns;
-        $this->indexes[] = ['type' => 'unique', 'columns' => $columns, 'name' => $name ?? 'uq_' . $this->table . '_' . implode('_', $columns)];
+        $this->indexes[] = ['type' => 'unique', 'columns' => $columns, 'name' => self::fit($name ?? 'uq_' . $this->table . '_' . implode('_', $columns))];
     }
 
     /** @param string|list<string> $columns */
     public function index(string|array $columns, ?string $name = null): void
     {
         $columns = (array) $columns;
-        $this->indexes[] = ['type' => 'index', 'columns' => $columns, 'name' => $name ?? 'ix_' . $this->table . '_' . implode('_', $columns)];
+        $this->indexes[] = ['type' => 'index', 'columns' => $columns, 'name' => self::fit($name ?? 'ix_' . $this->table . '_' . implode('_', $columns))];
+    }
+
+    /**
+     * MySQL identifiers are limited to 64 characters. Longer generated names keep a readable
+     * prefix plus a short hash, so they stay unique and stable. Names of 64 or fewer are unchanged.
+     */
+    public static function fit(string $name): string
+    {
+        return strlen($name) <= 64 ? $name : substr($name, 0, 55) . '_' . substr(sha1($name), 0, 8);
     }
 
     public function comment(string $comment): void

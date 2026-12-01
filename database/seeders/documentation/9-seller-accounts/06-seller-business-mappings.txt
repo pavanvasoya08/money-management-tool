@@ -1,0 +1,18 @@
+title: Seller account business mappings
+slug: seller-business-mappings
+section: Seller accounts
+featured: no
+keywords: business mapping business activity partner operator default business currency profit sharing ownership scope
+related: seller-gst-mappings, seller-warehouse-mappings
+summary: Set the default business currency and link business activities and the partners who operate the account.
+=== what
+The **Business mapping** tab holds the currency the business records this account in, the business activities it sells for, and the partners who operate it.
+=== who
+**ecommerce_seller_accounts.manage_business_mappings**. Partner mappings are a sensitive field and are hidden from users without access to it.
+=== step: Currency, activities and partners | sa-business
+Choose the **default business currency** and click **Save**. Under **Business activities** and **Partners**, choose a record, the start date and an optional note, then click **Add**. End a link with a date and reason.
+=== result
+The links are recorded with effective dates and appear in the history.
+=== notes
+- One partner may operate several seller accounts and GST registrations.
+- A partner mapping is **only a scope**: it creates no ownership, capital or profit-sharing rights, and no percentage is derived from it.

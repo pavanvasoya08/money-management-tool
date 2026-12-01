@@ -8,7 +8,7 @@ use App\Core\Database;
 
 /**
  * E-commerce dashboard figures from the platform master only. There are no sales, orders or revenue
- * here (Phase 9); seller accounts arrive with Phase 8B; connection figures appear only once an
+ * here (Phase 9); seller accounts have their own dashboard (8B); connection figures appear only once an
  * integration (Phase 8C) has written connection data.
  */
 final class PlatformDashboardService

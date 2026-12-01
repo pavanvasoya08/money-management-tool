@@ -55,6 +55,8 @@ final class WorkflowSeeder extends Seeder
         'inventory_serial_correction' => ['Serial number correction approval', 'inventory', 'Approve corrections to registered serial numbers.'],
         'inventory_reservation_override' => ['Reserved stock override approval', 'inventory', 'Approve issuing stock that is reserved for another reference.'],
         'inventory_negative_override' => ['Negative stock override approval', 'inventory', 'Approve issuing more stock than is on hand.'],
+        // Phase 8B — seller accounts. Inactive until a Super Admin adds steps; approvers need ecommerce_seller_accounts.approve.
+        'seller_account_activation' => ['Seller account activation approval', 'ecommerce_seller_accounts', 'Approve activating a seller account (new or inactive) before it can be used.', ['approve', 'approve']],
         'inventory_valuation_correction' => ['Inventory valuation correction approval', 'inventory', 'Approve revaluing the unit cost of stock on hand.'],
     ];
 

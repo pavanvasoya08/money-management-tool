@@ -47,6 +47,7 @@ $notesSvc = $noteService ?? null;
                     <details class="inline-edit w-100"><summary class="btn btn-light w-100 text-danger"><i data-lucide="archive"></i>Archive</summary>
                         <form method="post" action="<?= e(route('ecommerce.platforms.archive', ['id' => $pid])) ?>" class="inline-edit-body"><?= csrf_field() ?>
                             <p class="small text-secondary mb-2">An archived platform becomes read-only. It is never deleted and can be restored.</p>
+                            <?php if (!empty($check['blockers'])): ?><div class="alert alert-danger small py-2 mb-2">Cannot archive: <?= e(implode('; ', $check['blockers'])) ?>.</div><?php endif; ?>
                             <?php if (!empty($check['warnings'])): ?><div class="alert alert-warning small py-2 mb-2"><b>Still linked:</b><ul class="mb-0 ps-3"><?php foreach ($check['warnings'] as $w): ?><li><?= e($w) ?></li><?php endforeach; ?></ul></div>
                                 <div class="form-check small mb-2"><input class="form-check-input" type="checkbox" id="arc-confirm" name="confirm" value="1" required><label class="form-check-label" for="arc-confirm">I understand — archive anyway</label></div><?php endif; ?>
                             <?php if (!isset($check)): ?><p class="small text-secondary">Open the Overview tab to see what is still linked.</p><?php endif; ?>
@@ -188,9 +189,16 @@ $notesSvc = $noteService ?? null;
         'empty' => can('inventory.view') ? 'No warehouse is linked to this platform.' : 'No warehouse is linked. You need Inventory access to choose warehouses.']) ?>
 
 <?php elseif ($tab === 'accounts'): ?>
-    <div class="placeholder-panel text-center"><span class="stat-icon tone-slate mx-auto mb-2"><i data-lucide="user-round"></i></span>
-        <h2 class="h6">Seller accounts arrive in Phase 8B</h2>
-        <p class="small text-secondary mb-0">Each seller account on this platform — with its GST registration, partner, warehouses and encrypted API credentials — will be managed here. Nothing is stored yet.</p></div>
+    <?php if ($accounts === null): ?><p class="small text-secondary mb-0">You do not have access to seller accounts.</p><?php else: ?>
+    <div class="d-flex justify-content-between align-items-center mb-3"><p class="small text-secondary mb-0">Stores and seller registrations on this platform. A platform can have any number of them.</p>
+        <?php if ($writable && can('ecommerce_seller_accounts.create')): ?><a class="btn btn-sm btn-primary" href="<?= e(route('ecommerce.sellers.create', ['platform' => $pid])) ?>"><i data-lucide="plus" class="icon-sm"></i>Add seller account</a><?php endif; ?></div>
+    <?php if ($accounts === []): ?><?= $view->partial('partials/empty', ['icon' => 'user-round', 'text' => 'No seller accounts you can see on this platform.']) ?><?php else: ?>
+    <div class="table-responsive"><table class="table app-table mb-0 table-stack"><thead><tr><th>Seller account</th><th>Default GSTIN</th><th>Status</th></tr></thead><tbody>
+        <?php foreach ($accounts as $sa): ?><tr class="<?= $sa['account_status'] === 'archived' ? 'text-secondary' : '' ?>"><td data-label="Seller account"><a class="fw-semibold" href="<?= e(route('ecommerce.sellers.show', ['id' => $sa['id']])) ?>"><?= e($sa['name']) ?></a><span class="d-block small text-secondary text-mono"><?= e($sa['account_code']) ?></span></td>
+            <td data-label="Default GSTIN" class="text-mono small"><?= e($sa['default_gstin'] ?? '—') ?></td>
+            <td data-label="Status"><?= \App\Support\SellerView::status((string) $sa['account_status']) ?> <?= \App\Support\SellerView::connection((string) $sa['connection_status']) ?></td></tr><?php endforeach; ?>
+    </tbody></table></div><?php endif; ?>
+    <?php endif; ?>
 
 <?php elseif ($tab === 'documents'): $canUp = $writable && can('platforms.manage_documents'); ?>
     <?php if ($canUp): ?>

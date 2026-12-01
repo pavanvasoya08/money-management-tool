@@ -1,0 +1,25 @@
+title: Adding a seller account
+slug: adding-seller-accounts
+section: Seller accounts
+featured: yes
+keywords: add seller account create new store amazon seller account 2 flipkart external seller id merchant id store name url region currency time zone opening date code unique
+related: seller-account-configuration, seller-gst-mappings, seller-account-status
+summary: Add any number of seller accounts under a platform — each with its own code, seller ID, store and region.
+=== what
+A seller account is one store or seller registration on a platform, such as a second Amazon seller account or the business's own web store. A platform can have any number of them, and every account belongs to exactly one platform.
+=== who
+**ecommerce_seller_accounts.create**; editing later needs **edit**.
+=== prerequisites
+The platform exists and is not archived (Phase 8A).
+=== step: Fill in the form | sa-create
+Click **Add seller account** (or use **Add seller account** on a platform's Seller accounts tab). Choose the **platform** and enter a **name** that is unique on that platform. Leave the **code** empty to number it from the platform code (e.g. *AMAZON-02*). Add the **external seller ID**, store name and URL, country, region, currency, time zone and opening date. Empty country, currency and time zone take the platform's values.
+=== step: Continue on the account page | sa-overview
+After saving, the account is *Under setup*. The **Setup checklist** shows what is still needed before it can be activated.
+=== result
+The account is created with connection status *Not configured* and appears on the dashboard and list.
+=== notes
+- Codes are unique across all accounts. The external seller ID must be unique on its platform unless you tick **Shared ID** because the platform really reuses it.
+- The platform can only change while the account is under setup.
+- Accounts are never deleted; archive them instead.
+=== mistakes
+- Do not write passwords, API keys or tokens in the description or notes — use the **Credentials** tab.

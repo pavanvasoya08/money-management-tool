@@ -33,7 +33,8 @@ final class Kernel
                 'db:seed' => $this->seed(),
                 'admin:create' => $this->createAdmin($options),
                 'app:check' => $this->check(),
-                'key:generate' => $this->generateKey(isset($options['force'])),
+                'key:generate' => isset($options['credentials']) ? $this->generateCredentialsKey(isset($options['force'])) : $this->generateKey(isset($options['force'])),
+                'credentials:rekey' => $this->rekeyCredentials(),
                 'help', '--help', '-h' => $this->help(),
                 default => $this->fail("Unknown command [{$command}]. Run: php bin/console help"),
             };
@@ -193,6 +194,35 @@ final class Kernel
         return 0;
     }
 
+    /** CREDENTIALS_KEY encrypts seller-account marketplace credentials (Phase 8B); separate from APP_KEY. */
+    private function generateCredentialsKey(bool $force): int
+    {
+        $file = App::basePath('.env');
+        if (!is_file($file) || !is_writable($file)) {
+            return $this->fail('.env not found or not writable. Copy .env.example to .env first.');
+        }
+        $env = (string) file_get_contents($file);
+        if (\App\Support\CredentialVault::configured() && !$force) {
+            return $this->fail('CREDENTIALS_KEY is already set. To rotate it, copy the current value to CREDENTIALS_KEY_PREVIOUS, run this with --force, then run: php bin/console credentials:rekey');
+        }
+        $line = 'CREDENTIALS_KEY=' . \App\Support\CredentialVault::generateKey();
+        $env = preg_match('/^CREDENTIALS_KEY=.*$/m', $env) ? (string) preg_replace('/^CREDENTIALS_KEY=.*$/m', $line, $env) : rtrim($env) . "\n" . $line . "\n";
+        file_put_contents($file, $env);
+        $this->line('[OK] CREDENTIALS_KEY written to .env. Back it up securely and separately from database backups: stored marketplace credentials cannot be read without it.');
+        return 0;
+    }
+
+    /** Re-encrypt every stored credential with the current CREDENTIALS_KEY (after a key rotation). */
+    private function rekeyCredentials(): int
+    {
+        if (!\App\Support\CredentialVault::configured()) {
+            return $this->fail((string) \App\Support\CredentialVault::problem());
+        }
+        $n = (new \App\Services\Ecommerce\SellerCredentialService(App::db()))->rekeyAll();
+        $this->line("[OK] {$n} credential(s) re-encrypted with the current key. You can now remove CREDENTIALS_KEY_PREVIOUS from .env.");
+        return 0;
+    }
+
     private function check(): int
     {
         $ok = true;
@@ -210,6 +240,7 @@ final class Kernel
         }
         $report('.env present', is_file(App::basePath('.env')));
         $report('APP_KEY set (bank account encryption)', \App\Support\FieldCipher::configured(), \App\Support\FieldCipher::configured() ? '' : 'run: php bin/console key:generate');
+        $report('CREDENTIALS_KEY set (seller credentials)', \App\Support\CredentialVault::configured(), \App\Support\CredentialVault::configured() ? '' : 'run: php bin/console key:generate --credentials');
         $report('APP_DEBUG off in production', !(Config::get('app.env') === 'production' && Config::get('app.debug') === true));
         try {
             App::db()->scalar('SELECT 1');
@@ -227,6 +258,8 @@ final class Kernel
 
               migrate                 Run pending database migrations   [--pretend: print MySQL SQL only]
               key:generate            Create APP_KEY in .env (encrypts bank account numbers) [--force]
+                                      --credentials: create CREDENTIALS_KEY (encrypts seller-account credentials)
+              credentials:rekey       Re-encrypt seller credentials after rotating CREDENTIALS_KEY
               migrate:status          Show migration status
               migrate:rollback        Roll back the last batch   [--step=N]
               migrate:fresh           Drop all tables and re-run migrations (blocked in production unless --force)

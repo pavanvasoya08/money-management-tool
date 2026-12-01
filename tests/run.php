@@ -20,6 +20,7 @@ $env = [
     'DB_CONNECTION' => 'sqlite', 'DB_DATABASE' => $tmp . '/test.sqlite',
     'SESSION_SECURE_COOKIE' => 'false', 'MAIL_DRIVER' => 'log',
     'APP_KEY' => 'base64:' . base64_encode(str_repeat('t', 32)), // test-only key for the account-number cipher
+    'CREDENTIALS_KEY' => 'base64:' . base64_encode(str_repeat('c', 32)), // test-only key for seller-account credentials
 ];
 foreach ($env as $k => $v) {
     putenv("{$k}={$v}");

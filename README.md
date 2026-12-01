@@ -2,7 +2,7 @@
 
 A secure, modular ERP for multi-partner e-commerce businesses, built on a lightweight custom PHP MVC framework (no Laravel/WordPress).
 
-**Current status: Phase 8A of 15 — e-commerce platform management.**
+**Current status: Phase 8B of 15 — seller account management.**
 
 | | |
 |---|---|
@@ -18,6 +18,7 @@ A secure, modular ERP for multi-partner e-commerce businesses, built on a lightw
 - ✅ [Phase 4 report](docs/PHASE-4.md) — update steps, GST registrations, GSTIN validation, mappings, documents, approvals, reports, test results
 - ✅ [Phase 5 report](docs/PHASE-5.md) — **update steps (incl. `key:generate`)**, bank accounts, ledger, transfers, statements, CSV import, reconciliation, reports, test results
 - ✅ [Phase 7 report](docs/PHASE-7.md) — **update steps**, warehouses, locations, stock ledger, opening stock, inward/outward, transfers, adjustments, batches, serials, reservations, FIFO / weighted average, reports, test results
+- ✅ [Phase 8B report](docs/PHASE-8B.md) — **update steps (incl. `key:generate --credentials`)**, seller accounts, mappings and defaults, encrypted credentials and rotation, user assignments, activation approval, test results
 - ✅ [Phase 8A report](docs/PHASE-8A.md) — **update steps**, platform master, categories, configuration and capabilities, GST / business / warehouse mappings, documents, notes, history, test results
 - ✅ [Phase 6 report](docs/PHASE-6.md) — **update steps**, products, variants, SKUs, pricing history, GST/HSN, suppliers, supplier bank details, product-supplier mapping, reports, test results
 - 🏛️ [Architecture](docs/ARCHITECTURE.md) — folder layout, request lifecycle, authorization model, how to add a module
@@ -28,6 +29,7 @@ A secure, modular ERP for multi-partner e-commerce businesses, built on a lightw
 composer install
 cp .env.example .env            # set DB_* and APP_ENV=local, APP_DEBUG=true, SESSION_SECURE_COOKIE=false
 php bin/console key:generate    # writes APP_KEY (encrypts bank account numbers; back it up, never change it)
+php bin/console key:generate --credentials   # writes CREDENTIALS_KEY (encrypts seller-account API credentials)
 php bin/console app:check       # verifies PHP version, extensions, permissions, DB, APP_KEY
 php bin/console migrate
 php bin/console db:seed
@@ -121,9 +123,18 @@ Open http://127.0.0.1:8000 and sign in.
 - **Documents and notes:** private, content-checked documents with logged downloads; notes visible to everyone, note managers or only the author.
 - **Dashboard, export and access:** an e-commerce dashboard without fake sales figures, CSV / Excel / PDF export, platform record scope and field rules. Seller accounts, credentials and integrations arrive in Phase 8B and later.
 
+## What Phase 8B adds
+
+- **Seller accounts:** any number of stores / seller registrations under each Phase 8A platform (Amazon account 1 and 2, Flipkart, own web store …) with code, external seller ID, store, region, currency, time zone and opening date. Codes and platform seller IDs are unique; accounts are never deleted.
+- **Mappings and defaults:** dated links to several GST registrations, business activities, partners and warehouses, a default GST registration, default inventory warehouse and business currency — scopes only, never ownership or profit sharing.
+- **Configuration:** display name, order and invoice prefixes, integration preferences (saved, clearly marked as not active yet) and a connection status that is never "connected" without a verified integration; "credentials expired" follows the expiry dates.
+- **Encrypted credentials:** API keys, secrets, tokens, client and merchant IDs encrypted with AES-256-GCM under `CREDENTIALS_KEY` (outside the database), never shown again, masked, rotated as new versions, revoked by erasure, never logged or exported. Login passwords, PINs and OTPs are refused.
+- **Access:** per-account user assignments with access levels (edit, configuration, credentials, documents, export) on top of the Phase 2 permissions and record scope; credentials need an explicit credential assignment.
+- **Lifecycle:** under setup → (optional approval) → active ↔ inactive, controlled archive that erases credentials, restore; documents, insert-only history, dashboard, settings and export.
+
 ## Help & User Guide
 
-An in-app manual for Phases 1–8A (114 guides, annotated screenshots, search, FAQs) is available to every signed-in user under **Help & User Guide**. Managing it uses the `documentation.*` permissions. See [docs/HELP-GUIDE.md](docs/HELP-GUIDE.md).
+An in-app manual for Phases 1–8B (125 guides, annotated screenshots, search, FAQs) is available to every signed-in user under **Help & User Guide**. Managing it uses the `documentation.*` permissions. See [docs/HELP-GUIDE.md](docs/HELP-GUIDE.md).
 
 ## Commands
 
@@ -143,4 +154,4 @@ php tests/run.php [filter]              # automated tests (needs pdo_sqlite + cu
 1. Project setup & authentication ✅
 2. Super Admin complete control system ✅
 3. Partner management & capital ✅
-4. GST registrations ✅ · 5. Bank accounts ✅ · 6. Products & suppliers ✅ · 7. Inventory ✅ · 8. **E-commerce platforms** (8A platform master ✅ ← current; 8B seller accounts next) · 9. Sales & orders · 10. Returns, refunds & settlements · 11. Expenses & purchases · 12. Accounting · 13. GST & tax · 14. Dashboard & financial reports · 15. Automation, audit & deployment
+4. GST registrations ✅ · 5. Bank accounts ✅ · 6. Products & suppliers ✅ · 7. Inventory ✅ · 8. **E-commerce platforms** (8A platform master ✅, 8B seller accounts ✅ ← current; 8C integrations next) · 9. Sales & orders · 10. Returns, refunds & settlements · 11. Expenses & purchases · 12. Accounting · 13. GST & tax · 14. Dashboard & financial reports · 15. Automation, audit & deployment

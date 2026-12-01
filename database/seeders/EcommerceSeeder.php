@@ -34,12 +34,14 @@ final class EcommerceSeeder extends Seeder
                     'sort_order' => $order, 'created_at' => $now, 'updated_at' => $now]);
             }
         }
-        $this->releaseOnce();
+        $this->releaseOnce('ecommerce_defaults_released', 'platforms.');
+        $this->releaseOnce('seller_accounts_defaults_released', 'ecommerce_seller_accounts.');
     }
 
-    private function releaseOnce(): void
+    /** Grant the role defaults of one module once; later changes by a Super Admin are kept. */
+    private function releaseOnce(string $flag, string $prefix): void
     {
-        if ($this->db->scalar("SELECT 1 FROM system_settings WHERE setting_key = 'ecommerce_defaults_released'")) {
+        if ($this->db->scalar('SELECT 1 FROM system_settings WHERE setting_key = ?', [$flag])) {
             return;
         }
         $now = now();
@@ -50,7 +52,7 @@ final class EcommerceSeeder extends Seeder
                 continue;
             }
             foreach ($roles['roles'][$slug]['grants'] ?? [] as $perm) {
-                if (!str_starts_with($perm, 'platforms.')) {
+                if (!str_starts_with($perm, $prefix)) {
                     continue;
                 }
                 $pid = $this->db->scalar('SELECT id FROM permissions WHERE slug = ?', [$perm]);
@@ -59,6 +61,6 @@ final class EcommerceSeeder extends Seeder
                 }
             }
         }
-        $this->db->insert('system_settings', ['setting_key' => 'ecommerce_defaults_released', 'value' => '1', 'type' => 'boolean', 'group_name' => 'internal', 'created_at' => $now, 'updated_at' => $now]);
+        $this->db->insert('system_settings', ['setting_key' => $flag, 'value' => '1', 'type' => 'boolean', 'group_name' => 'internal', 'created_at' => $now, 'updated_at' => $now]);
     }
 }

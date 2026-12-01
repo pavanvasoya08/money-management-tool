@@ -1,0 +1,24 @@
+title: Seller account configuration
+slug: seller-account-configuration
+section: Seller accounts
+featured: yes
+keywords: configuration display name default gst registration default warehouse currency time zone order prefix invoice prefix inventory sync product mapping order import notification preference connection status ready for integration suspended disabled
+related: seller-gst-mappings, seller-warehouse-mappings, seller-account-status
+summary: Set the display name, default GST registration and warehouse, currency, time zone, reference prefixes, preferences and the connection status.
+=== what
+The **Configuration** tab holds the account's own settings: display name, default GST registration, default inventory warehouse, default currency, time zone, order and invoice reference prefixes, the integration preferences and the connection status.
+=== who
+**ecommerce_seller_accounts.manage_settings**, plus configuration access when you see the account only through an assignment.
+=== prerequisites
+Link the GST registrations and warehouses first: the defaults must be among them.
+=== step: Defaults and prefixes | sa-config
+Choose the **default GST registration** and **default inventory warehouse** from the account's linked ones, the currency and time zone, and unique **order** and **invoice prefixes** (used from Phase 9). Click **Save configuration**.
+=== step: Preferences and connection status | sa-preferences
+Choose the **inventory synchronisation**, **product mapping**, **order import** and **notification** preferences. Under **Connection status**, set *Not configured*, *Configuration required*, *Ready for integration*, *Disconnected*, *Suspended* or *Disabled*; the last three need a reason.
+=== result
+Every change is written to the account history with old and new values.
+=== notes
+- The integration preferences are saved for Phase 8C; **nothing synchronises yet** and the page says so.
+- *Ready for integration* needs at least one valid (not expired) credential.
+- *Connected* and *Authentication failed* can never be set by hand — only a verified marketplace connection (Phase 8C) sets them. *Credentials expired* is set automatically from the credential expiry dates.
+- A link that is an account default cannot be ended; choose another default first.

@@ -1,0 +1,20 @@
+title: Assigning users to seller accounts
+slug: seller-user-assignments
+section: Seller accounts
+featured: no
+keywords: users permissions assign user access level view edit configuration credentials documents export record level assigned accounts
+related: seller-credentials, adding-seller-accounts
+summary: Give users access to specific seller accounts with access levels, including who may manage credentials.
+=== what
+The **Users & permissions** tab assigns users to one account and sets what they may do on it: view (always), **edit**, **configuration**, **credentials**, **documents** and **export**.
+=== who
+**ecommerce_seller_accounts.manage_users** (Super Admins by default).
+=== step: Assign a user | sa-users
+Choose the **user**, tick the access levels and click **Assign user**. The table shows each user's access; use the pencil to change it or the remove icon to take it away.
+=== result
+The assignment is kept in sync with the Control Center's resource assignments, so a user whose role allows only **assigned** seller accounts sees exactly these accounts. Every change is written to the history.
+=== notes
+- An assignment never grants a permission: the user still needs the matching permission from their role (for example *manage_credentials* as well as credential access).
+- Users who see all accounts act with their role's permissions, except for credentials, which always need credential access on the account.
+- Super Admins already have full access and cannot be assigned.
+- Users assigned only in the Control Center appear here as *view only*.

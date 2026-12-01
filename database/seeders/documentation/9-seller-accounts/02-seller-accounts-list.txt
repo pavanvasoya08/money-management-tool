@@ -1,0 +1,18 @@
+title: Finding and exporting seller accounts
+slug: seller-accounts-list
+section: Seller accounts
+featured: no
+keywords: seller accounts list search filter platform status connection gstin warehouse needs attention export csv excel pdf
+related: adding-seller-accounts, seller-account-dashboard
+summary: Search and filter seller accounts, open one, and export the list without any credentials.
+=== what
+**E-commerce → Seller Accounts** lists every account you may see with its platform, defaults, linked GST registrations and warehouses, credentials, assigned users and status.
+=== who
+Viewing needs **ecommerce_seller_accounts.view**; exporting needs **export** (and, for users who see an account only through an assignment, export access on that assignment).
+=== step: Search, filter and export | sa-list
+Search by name, code, store or seller ID. Filter by platform, status, connection, GST registration or warehouse, or tick **Needs attention**. **Export** downloads the filtered list as CSV, Excel or PDF.
+=== result
+The list shows archived accounts only when you choose *Archived* in the status filter.
+=== notes
+- Credentials are never exported, not even masked.
+- The external seller ID, store URL and internal description follow your field permissions, also in exports.

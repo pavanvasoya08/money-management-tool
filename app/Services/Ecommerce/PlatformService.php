@@ -268,7 +268,7 @@ final class PlatformService
             throw ValidationException::withMessage('setting_key', 'Use 2–60 lowercase letters, digits, dots or underscores (e.g. return_window_days).');
         }
         if (preg_match('/(secret|password|passwd|token|api_?key|private_?key)/', $key) === 1) {
-            throw ValidationException::withMessage('setting_key', 'Credentials, passwords and API keys are never stored here. Secure credential storage comes with seller accounts (Phase 8B).');
+            throw ValidationException::withMessage('setting_key', 'Credentials, passwords and API keys are never stored here. Store API credentials on the Credentials tab of a seller account, where they are encrypted.');
         }
         if (mb_strlen($value) > 500) {
             throw ValidationException::withMessage('value', 'Use at most 500 characters.');
@@ -317,7 +317,7 @@ final class PlatformService
 
     /**
      * Things that will stay linked when the platform is archived (shown as a warning; archiving them needs confirmation).
-     * Seller accounts (Phase 8B) and transactions (Phase 9+) will be added here as hard blockers.
+     * Seller accounts that are not archived (Phase 8B) are hard blockers; transactions (Phase 9+) will be added.
      * @param array<string, mixed> $p @return array{blockers: list<string>, warnings: list<string>}
      */
     public function archiveCheck(array $p): array
@@ -339,7 +339,12 @@ final class PlatformService
         if ($docs > 0) {
             $warnings[] = "{$docs} document" . ($docs === 1 ? '' : 's') . ' (kept)';
         }
-        return ['blockers' => [], 'warnings' => $warnings];
+        $blockers = [];
+        $accounts = (int) $this->db->scalar("SELECT COUNT(*) FROM ecommerce_seller_accounts WHERE platform_id = ? AND account_status <> 'archived'", [$id]);
+        if ($accounts > 0) {
+            $blockers[] = "{$accounts} seller account" . ($accounts === 1 ? ' is' : 's are') . ' not archived — archive ' . ($accounts === 1 ? 'it' : 'them') . ' first';
+        }
+        return ['blockers' => $blockers, 'warnings' => $warnings];
     }
 
     /** @param array<string, mixed> $p @param array<string, mixed> $actor */

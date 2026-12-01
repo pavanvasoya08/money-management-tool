@@ -71,6 +71,9 @@ return [
                 'inventory.view_history', 'inventory.export', 'inventory.print',
                 // Phase 8A: e-commerce platform master read-only (no internal notes field, no partner mappings).
                 'platforms.view_dashboard', 'platforms.view', 'platforms.view_all', 'platforms.download_documents', 'platforms.view_history', 'platforms.export', 'platforms.print',
+                // Phase 8B: seller accounts read-only. No credentials (not even masked), no partner mappings.
+                'ecommerce_seller_accounts.view_dashboard', 'ecommerce_seller_accounts.view', 'ecommerce_seller_accounts.view_all', 'ecommerce_seller_accounts.download_documents',
+                'ecommerce_seller_accounts.view_history', 'ecommerce_seller_accounts.export', 'ecommerce_seller_accounts.print',
             ],
         ],
         'manager' => [
@@ -100,6 +103,12 @@ return [
                 'platforms.view_dashboard', 'platforms.view', 'platforms.view_all', 'platforms.create', 'platforms.edit', 'platforms.manage_configurations',
                 'platforms.manage_warehouse_mappings', 'platforms.manage_documents', 'platforms.download_documents', 'platforms.manage_notes', 'platforms.view_history',
                 'platforms.export', 'platforms.print',
+                // Phase 8B: maintain seller accounts, configuration, warehouse mappings and documents. No activation, archiving,
+                // GST / business / partner mappings, credentials or user assignments.
+                'ecommerce_seller_accounts.view_dashboard', 'ecommerce_seller_accounts.view', 'ecommerce_seller_accounts.view_all', 'ecommerce_seller_accounts.create',
+                'ecommerce_seller_accounts.edit', 'ecommerce_seller_accounts.manage_settings', 'ecommerce_seller_accounts.manage_warehouse_mappings',
+                'ecommerce_seller_accounts.manage_documents', 'ecommerce_seller_accounts.download_documents', 'ecommerce_seller_accounts.view_history',
+                'ecommerce_seller_accounts.export', 'ecommerce_seller_accounts.print',
             ],
         ],
         'viewer' => [

@@ -3788,12 +3788,12 @@
   "markers": [
    {
     "x": 23.06,
-    "y": 11.31,
+    "y": 11.29,
     "label": "How far each platform's configuration checklist is complete."
    },
    {
     "x": 98.32,
-    "y": 11.31,
+    "y": 11.29,
     "label": "How many platforms each category has."
    }
   ]
@@ -4049,14 +4049,376 @@
   ]
  },
  "ec-accounts": {
-  "caption": "Seller accounts tab (Phase 8B).",
+  "caption": "Seller accounts tab of a platform.",
   "width": 1366,
   "height": 800,
   "markers": [
    {
     "x": 50.1,
-    "y": 28.05,
-    "label": "Seller accounts and encrypted credentials arrive in Phase 8B."
+    "y": 40.97,
+    "label": "The seller accounts on this platform that you can see."
+   },
+   {
+    "x": 96.56,
+    "y": 27.82,
+    "label": "Add another account to this platform."
+   }
+  ]
+ },
+ "sa-dashboard": {
+  "caption": "E-commerce → Seller Account Dashboard.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 24.82,
+    "y": 38.11,
+    "label": "Filter by platform, status and connection."
+   },
+   {
+    "x": 25.4,
+    "y": 56.99,
+    "label": "Counts come from the seller accounts only — no orders or sales."
+   }
+  ]
+ },
+ "sa-dashboard-lists": {
+  "caption": "Accounts needing attention, accounts by platform and expiring credentials.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 23.06,
+    "y": 11.29,
+    "label": "Why each account needs attention."
+   },
+   {
+    "x": 98.32,
+    "y": 11.29,
+    "label": "How many accounts each platform has."
+   }
+  ]
+ },
+ "sa-list": {
+  "caption": "E-commerce → Seller Accounts.",
+  "width": 1366,
+  "height": 800,
+  "markers": [
+   {
+    "x": 24.82,
+    "y": 28.95,
+    "label": "Search by name, code, store or seller ID; filter by platform, status, connection, GSTIN or warehouse."
+   },
+   {
+    "x": 80.8,
+    "y": 18.67,
+    "label": "Export as CSV, Excel or PDF. Credentials are never exported."
+   },
+   {
+    "x": 24.82,
+    "y": 52.13,
+    "label": "Open a seller account."
+   }
+  ]
+ },
+ "sa-create": {
+  "caption": "Adding a seller account.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 24.82,
+    "y": 37.21,
+    "label": "Every seller account belongs to a platform."
+   },
+   {
+    "x": 47.97,
+    "y": 37.21,
+    "label": "A name that is unique on the platform."
+   },
+   {
+    "x": 40.25,
+    "y": 47.62,
+    "label": "The seller / merchant ID from the platform."
+   }
+  ]
+ },
+ "sa-overview": {
+  "caption": "A seller account page: summary card and tabs.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 48.34,
+    "y": 15.46,
+    "label": "Overview, Configuration, GST, Business mapping, Warehouses, Credentials, Documents, Users & permissions, History."
+   },
+   {
+    "x": 94.73,
+    "y": 25.75,
+    "label": "Required items must be complete before activating."
+   }
+  ]
+ },
+ "sa-config": {
+  "caption": "Configuration tab: defaults, currency, time zone and prefixes.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 50.1,
+    "y": 41.4,
+    "label": "Default GST registration — one of the account's linked registrations."
+   },
+   {
+    "x": 96.56,
+    "y": 41.4,
+    "label": "Default inventory warehouse — one of the linked warehouses."
+   },
+   {
+    "x": 50.1,
+    "y": 59.36,
+    "label": "Order and invoice reference prefixes, unique per account."
+   }
+  ]
+ },
+ "sa-preferences": {
+  "caption": "Preferences and connection status.",
+  "width": 1366,
+  "height": 1050,
+  "markers": [
+   {
+    "x": 50.1,
+    "y": 40.73,
+    "label": "Integration preferences are saved for later; nothing synchronises yet."
+   },
+   {
+    "x": 50.1,
+    "y": 85.43,
+    "label": "Only statuses that do not need a verified connection can be set by hand."
+   }
+  ]
+ },
+ "sa-gst": {
+  "caption": "GST mappings of a seller account.",
+  "width": 1366,
+  "height": 800,
+  "markers": [
+   {
+    "x": 51.93,
+    "y": 43.94,
+    "label": "Choose a GST registration you can see."
+   },
+   {
+    "x": 50.1,
+    "y": 68.45,
+    "label": "Several registrations can be active; ended links stay as history."
+   }
+  ]
+ },
+ "sa-business": {
+  "caption": "Business mapping: currency, activities and partners.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 50.1,
+    "y": 28.23,
+    "label": "The currency the business records this account in."
+   },
+   {
+    "x": 50.1,
+    "y": 87.22,
+    "label": "Partners who operate the account — a scope, never ownership."
+   }
+  ]
+ },
+ "sa-warehouses": {
+  "caption": "Warehouse mappings of a seller account.",
+  "width": 1366,
+  "height": 800,
+  "markers": [
+   {
+    "x": 51.93,
+    "y": 43.94,
+    "label": "Choose a warehouse that holds stock for or dispatches this account."
+   },
+   {
+    "x": 50.1,
+    "y": 68.45,
+    "label": "Several warehouses can serve one account."
+   }
+  ]
+ },
+ "sa-credentials": {
+  "caption": "Credentials tab.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 72.96,
+    "y": 47.5,
+    "label": "Paste the value: it is encrypted on save and never shown again."
+   },
+   {
+    "x": 61.86,
+    "y": 76.14,
+    "label": "Only a masked hint is shown."
+   },
+   {
+    "x": 91.58,
+    "y": 77.3,
+    "label": "Replace a value by rotating it."
+   }
+  ]
+ },
+ "sa-rotate": {
+  "caption": "Rotating a credential.",
+  "width": 1366,
+  "height": 800,
+  "markers": [
+   {
+    "x": 24.82,
+    "y": 39.15,
+    "label": "The new value from the marketplace."
+   },
+   {
+    "x": 41.48,
+    "y": 54.13,
+    "label": "Why it is rotated — recorded in the history."
+   },
+   {
+    "x": 96.56,
+    "y": 62.27,
+    "label": "The previous encrypted value is erased."
+   }
+  ]
+ },
+ "sa-credential-versions": {
+  "caption": "Rotated and revoked versions.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 50.1,
+    "y": 88.0,
+    "label": "Rotated versions keep their metadata only; their values are erased."
+   }
+  ]
+ },
+ "sa-users": {
+  "caption": "Users & permissions tab.",
+  "width": 1366,
+  "height": 800,
+  "markers": [
+   {
+    "x": 51.93,
+    "y": 45.94,
+    "label": "Choose a user to assign."
+   },
+   {
+    "x": 66.25,
+    "y": 71.87,
+    "label": "Access levels per user: edit, configuration, credentials, documents, export."
+   }
+  ]
+ },
+ "sa-status": {
+  "caption": "A seller account under setup.",
+  "width": 1366,
+  "height": 1050,
+  "markers": [
+   {
+    "x": 46.0,
+    "y": 85.88,
+    "label": "Activate once the required items are complete."
+   },
+   {
+    "x": 46.0,
+    "y": 95.78,
+    "label": "Deactivate or archive with a reason; nothing is deleted."
+   }
+  ]
+ },
+ "sa-pending": {
+  "caption": "Activation waiting for approval.",
+  "width": 1366,
+  "height": 800,
+  "markers": [
+   {
+    "x": 48.27,
+    "y": 17.27,
+    "label": "Approved in Approvals; rejection returns it to its previous status."
+   }
+  ]
+ },
+ "sa-expired": {
+  "caption": "Credentials expired — set automatically from the expiry dates.",
+  "width": 1366,
+  "height": 800,
+  "markers": [
+   {
+    "x": 41.24,
+    "y": 37.65,
+    "label": "Rotate the expired credential to clear it."
+   }
+  ]
+ },
+ "sa-documents": {
+  "caption": "Seller account documents.",
+  "width": 1366,
+  "height": 800,
+  "markers": [
+   {
+    "x": 50.1,
+    "y": 33.26,
+    "label": "Title, type and file are required."
+   },
+   {
+    "x": 82.95,
+    "y": 61.7,
+    "label": "View, download or archive. Every download is logged."
+   }
+  ]
+ },
+ "sa-history": {
+  "caption": "History tab of a seller account.",
+  "width": 1366,
+  "height": 800,
+  "markers": [
+   {
+    "x": 50.1,
+    "y": 33.94,
+    "label": "Every change — credentials show only type, label and masked hint."
+   }
+  ]
+ },
+ "sa-history-all": {
+  "caption": "E-commerce → Seller Account History.",
+  "width": 1366,
+  "height": 800,
+  "markers": [
+   {
+    "x": 24.82,
+    "y": 31.66,
+    "label": "Filter by platform, account, event and dates."
+   }
+  ]
+ },
+ "sa-settings": {
+  "caption": "E-commerce → Seller Account Settings.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 24.82,
+    "y": 37.21,
+    "label": "When credentials count as expiring."
+   },
+   {
+    "x": 98.32,
+    "y": 23.96,
+    "label": "Encryption status and key rotation steps."
    }
   ]
  }

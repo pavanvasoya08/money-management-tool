@@ -1,0 +1,21 @@
+title: Seller account dashboard
+slug: seller-account-dashboard
+section: Seller accounts
+featured: yes
+keywords: seller account dashboard total active inactive connected disconnected attention expired credentials pending approval platform-wise recently modified
+related: seller-accounts-list, seller-account-status, seller-credentials
+summary: See how many seller accounts you have, which need attention or approval, and which credentials expire soon — from the account master only.
+=== what
+The seller account dashboard summarises every store and seller registration the business has on its platforms. It shows totals by status, accounts waiting for approval, accounts needing attention, expired credentials, accounts per platform, recently modified accounts and credentials that expire soon.
+=== who
+Anyone with **ecommerce_seller_accounts.view_dashboard**. The figures cover only the accounts you are allowed to see.
+=== step: Open the dashboard | sa-dashboard
+Go to **E-commerce → Seller Account Dashboard**. Filter by platform, status or connection. Each tile opens the matching list.
+=== step: Act on what needs attention | sa-dashboard-lists
+**Needs attention** lists accounts with a connection problem, credentials that expire soon, a missing default GST registration or warehouse, or a platform that is not active. **Accounts by platform** counts the accounts on each platform.
+=== result
+You can see at a glance which accounts are ready, which wait for approval and what needs fixing.
+=== notes
+- There are **no orders, sales or revenue** here — those arrive with Phase 9. Nothing is estimated.
+- **Connected** counts only verified marketplace connections, which need the Phase 8C integrations, so it stays at zero for now.
+- The expiry warning period is set in **Seller Account Settings** (30 days by default).

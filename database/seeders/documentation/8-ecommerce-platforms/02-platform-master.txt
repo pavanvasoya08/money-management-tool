@@ -12,13 +12,13 @@ Viewing needs **platforms.view**; exporting **platforms.export**. Activating nee
 === step: Search and filter | ec-list
 **E-commerce → Platforms** lists active, inactive and under-configuration platforms. Search by name, code or website and filter by category, status, connection, country or GST registration. Choose *Archived* in the status filter to see archived platforms. **Export** downloads the filtered list as CSV, Excel or PDF.
 === step: Open a platform | ec-overview
-The platform page has a summary card and tabs: Overview, Configuration, GST mappings, Business mappings, Warehouse mappings, Seller accounts (Phase 8B), Documents, Notes and History. The **Configuration checklist** shows what is still missing.
+The platform page has a summary card and tabs: Overview, Configuration, GST mappings, Business mappings, Warehouse mappings, Seller accounts, Documents, Notes and History. The **Configuration checklist** shows what is still missing.
 === step: Activate or deactivate | ec-status
 A new platform starts as **Under configuration**. Click **Activate** once the required items (category, country, default currency, language) are complete. **Deactivate** needs a reason; nothing is deleted and the platform can still be configured.
 === step: Archive and restore | ec-archived
 **Archive** needs a reason. If mappings, documents or product prices still refer to the platform, they are listed and you must tick the confirmation. An archived platform is read-only; **Restore** brings it back as *Inactive*.
-=== step: Seller accounts come next | ec-accounts
-The **Seller accounts** tab is a placeholder. Seller accounts, with their GST registration, partner, warehouses and encrypted credentials, are added in Phase 8B.
+=== step: Seller accounts of the platform | ec-accounts
+The **Seller accounts** tab lists the stores and seller registrations on this platform that you can see, and **Add seller account** starts a new one for it. A platform with seller accounts that are not archived cannot be archived.
 === result
 Every platform's status is recorded in its history with the user, time and reason.
 === notes

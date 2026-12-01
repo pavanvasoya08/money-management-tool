@@ -165,6 +165,7 @@ final class App
             \App\Services\Inventory\TransferService::registerApprovalListener();
             \App\Services\Inventory\AdjustmentService::registerApprovalListener();
             \App\Services\Inventory\CorrectionService::registerApprovalListener();
+            \App\Services\Ecommerce\SellerAccountService::registerApprovalListener();
             return new \App\Services\Approval\ApprovalEngine(self::db());
         });
     }
@@ -190,6 +191,7 @@ final class App
         self::gate()->flush();
         \App\Services\Inventory\InventoryScope::flush();
         \App\Services\Ecommerce\PlatformScope::flush();
+        \App\Services\Ecommerce\SellerAccountScope::flush();
         if (isset(self::$instances[DataAccess::class])) {
             self::dataAccess()->flush();
         }

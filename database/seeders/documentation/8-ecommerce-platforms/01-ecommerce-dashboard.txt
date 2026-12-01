@@ -18,4 +18,4 @@ You can see at a glance which platforms are ready, which are still being set up 
 === notes
 - The dashboard has **no sales, orders or revenue** — those arrive with Phase 9. Nothing is estimated or invented.
 - Connection figures appear only once a marketplace integration exists (later phase). Today every platform is *Not connected*.
-- Seller accounts arrive in Phase 8B.
+- The number of seller accounts links to **E-commerce → Seller Accounts** (Phase 8B).

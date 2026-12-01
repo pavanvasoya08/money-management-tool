@@ -37,7 +37,7 @@ $currencies = $editing ? Locale::codes((string) $p['currencies']) : array_keys(L
 <div class="col-xl-4"><div class="card app-card"><div class="card-body small text-secondary">
     <p>After saving, open the <b>Configuration</b> tab to set the supported currencies, languages, time zone, formats and reference prefix, and record which capabilities the platform offers.</p>
     <p>Link the GST registrations, business activities and warehouses the platform is used with on their tabs. These are defaults and permitted scopes — not ownership.</p>
-    <p class="mb-0">No seller accounts, logins or API keys are stored here. Those come with Phase 8B, in encrypted form.</p>
+    <p class="mb-0">No logins or API keys are stored on a platform. Seller accounts and their encrypted API credentials are managed under E-commerce → Seller Accounts.</p>
 </div></div></div>
 </div>
 <div class="form-actions"><a class="btn btn-light" href="<?= e($editing ? route('ecommerce.platforms.show', ['id' => $p['id']]) : route('ecommerce.platforms.index')) ?>">Cancel</a><button class="btn btn-primary" type="submit"><i data-lucide="save" class="icon-sm"></i><?= $editing ? 'Save platform' : 'Add platform' ?></button></div>

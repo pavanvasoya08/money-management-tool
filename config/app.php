@@ -12,7 +12,7 @@ return [
     // Default display timezone (overridable in Settings). Storage is always UTC.
     'timezone' => (string) Env::get('APP_TIMEZONE', 'Asia/Kolkata'),
     'trusted_proxies' => array_values(array_filter(array_map('trim', explode(',', (string) Env::get('TRUSTED_PROXIES', ''))))),
-    'version' => '1.8.0-phase8a',
+    'version' => '1.8.1-phase8b',
     // Highest delivered phase: modules with phase <= this are live (others show as "Soon").
     'released_phase' => 8,
     'min_php' => '8.5.0',

@@ -49,6 +49,7 @@ use App\Controllers\Partners\PartnerReportController;
 use App\Controllers\Partners\ProfitSharingController;
 use App\Controllers\Partners\WithdrawalController;
 use App\Controllers\Ecommerce\PlatformController;
+use App\Controllers\Ecommerce\SellerAccountController;
 use App\Controllers\Inventory\AdjustmentController as InventoryAdjustmentController;
 use App\Controllers\Inventory\BatchSerialController;
 use App\Controllers\Inventory\EntryController as InventoryEntryController;
@@ -580,6 +581,40 @@ return static function (Router $r): void {
             $r->get('/history', [PlatformController::class, 'history'], 'ecommerce.history', ['can:platforms.view_history']);
             $r->get('/categories', [PlatformController::class, 'categories'], 'ecommerce.categories', $v);
             $r->post('/categories', [PlatformController::class, 'saveCategory'], 'ecommerce.categories.save', ['can:platforms.manage_categories']);
+
+            // Phase 8B — seller accounts (no marketplace connections, imports, sync or transactions).
+            $sv = ['can:ecommerce_seller_accounts.view'];
+            $c = static fn (string $a): array => ['can:ecommerce_seller_accounts.' . $a];
+            $r->get('/seller-accounts/dashboard', [SellerAccountController::class, 'dashboard'], 'ecommerce.sellers.dashboard', $c('view_dashboard'));
+            $r->get('/seller-accounts', [SellerAccountController::class, 'index'], 'ecommerce.sellers.index', $sv);
+            $r->get('/seller-accounts/export', [SellerAccountController::class, 'export'], 'ecommerce.sellers.export', $c('export'));
+            $r->get('/seller-accounts/history', [SellerAccountController::class, 'history'], 'ecommerce.sellers.history', $c('view_history'));
+            $r->get('/seller-accounts/settings', [SellerAccountController::class, 'settings'], 'ecommerce.sellers.settings', $sv);
+            $r->post('/seller-accounts/settings', [SellerAccountController::class, 'saveSettings'], 'ecommerce.sellers.settings.save', ['can:settings.edit']);
+            $r->get('/seller-accounts/create', [SellerAccountController::class, 'create'], 'ecommerce.sellers.create', $c('create'));
+            $r->post('/seller-accounts', [SellerAccountController::class, 'store'], 'ecommerce.sellers.store', $c('create'));
+            $r->get('/seller-accounts/{id}', [SellerAccountController::class, 'show'], 'ecommerce.sellers.show', $sv);
+            $r->get('/seller-accounts/{id}/edit', [SellerAccountController::class, 'edit'], 'ecommerce.sellers.edit', $c('edit'));
+            $r->post('/seller-accounts/{id}', [SellerAccountController::class, 'update'], 'ecommerce.sellers.update', $c('edit'));
+            $r->post('/seller-accounts/{id}/activate', [SellerAccountController::class, 'activate'], 'ecommerce.sellers.activate', $c('activate'));
+            $r->post('/seller-accounts/{id}/deactivate', [SellerAccountController::class, 'deactivate'], 'ecommerce.sellers.deactivate', $c('deactivate'));
+            $r->post('/seller-accounts/{id}/archive', [SellerAccountController::class, 'archive'], 'ecommerce.sellers.archive', $c('archive'));
+            $r->post('/seller-accounts/{id}/restore', [SellerAccountController::class, 'restore'], 'ecommerce.sellers.restore', $c('archive'));
+            $r->post('/seller-accounts/{id}/configuration', [SellerAccountController::class, 'configure'], 'ecommerce.sellers.configure', $c('manage_settings'));
+            $r->post('/seller-accounts/{id}/connection', [SellerAccountController::class, 'connection'], 'ecommerce.sellers.connection', $c('manage_settings'));
+            $r->post('/seller-accounts/{id}/business-currency', [SellerAccountController::class, 'businessCurrency'], 'ecommerce.sellers.currency', $c('manage_business_mappings'));
+            $r->post('/seller-accounts/{id}/mappings/{kind}', [SellerAccountController::class, 'addMapping'], 'ecommerce.sellers.mappings.store', $sv);
+            $r->post('/seller-accounts/{id}/mappings/{kind}/{mapping}/end', [SellerAccountController::class, 'endMapping'], 'ecommerce.sellers.mappings.end', $sv);
+            $r->post('/seller-accounts/{id}/credentials', [SellerAccountController::class, 'storeCredential'], 'ecommerce.sellers.credentials.store', $c('manage_credentials'));
+            $r->post('/seller-accounts/{id}/credentials/{cred}', [SellerAccountController::class, 'updateCredential'], 'ecommerce.sellers.credentials.update', $c('manage_credentials'));
+            $r->get('/seller-accounts/{id}/credentials/{cred}/rotate', [SellerAccountController::class, 'rotateForm'], 'ecommerce.sellers.credentials.rotate', $c('rotate_credentials'));
+            $r->post('/seller-accounts/{id}/credentials/{cred}/rotate', [SellerAccountController::class, 'rotate'], 'ecommerce.sellers.credentials.rotate.save', $c('rotate_credentials'));
+            $r->post('/seller-accounts/{id}/credentials/{cred}/revoke', [SellerAccountController::class, 'revokeCredential'], 'ecommerce.sellers.credentials.revoke', $c('delete_credentials'));
+            $r->post('/seller-accounts/{id}/documents', [SellerAccountController::class, 'uploadDocument'], 'ecommerce.sellers.documents.store', $c('manage_documents'));
+            $r->get('/seller-accounts/{id}/documents/{doc}', [SellerAccountController::class, 'document'], 'ecommerce.sellers.documents.show', $c('download_documents'));
+            $r->post('/seller-accounts/{id}/documents/{doc}/archive', [SellerAccountController::class, 'archiveDocument'], 'ecommerce.sellers.documents.archive', $c('manage_documents'));
+            $r->post('/seller-accounts/{id}/users', [SellerAccountController::class, 'saveUser'], 'ecommerce.sellers.users.save', $c('manage_users'));
+            $r->post('/seller-accounts/{id}/users/{user}/remove', [SellerAccountController::class, 'removeUser'], 'ecommerce.sellers.users.remove', $c('manage_users'));
         });
 
         $r->group(['prefix' => 'help'], static function (Router $r): void {

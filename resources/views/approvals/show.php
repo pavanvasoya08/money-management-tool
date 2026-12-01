@@ -6,6 +6,7 @@
 <?php endif; ?>
 <?= $view->partial('approvals/_bank', ['req' => $req]) ?>
 <?= $view->partial('approvals/_inventory', ['req' => $req]) ?>
+<?= $view->partial('approvals/_ecommerce', ['req' => $req]) ?>
 <?php if ($req['subject_type'] === \App\Services\Gst\GstRegistrationService::SUBJECT && ($gstChange = (new \App\Services\Gst\GstRegistrationService(\App\Core\App::db()))->change((int) $req['subject_id'])) !== null):
     $gstMe = auth_user() ?? [];
     $gstShow = static fn (?array $vals): array => $vals === null ? [] : \App\Core\App::fields()->present($gstMe, 'gst_registrations', $vals); ?>
