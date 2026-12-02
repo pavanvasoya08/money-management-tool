@@ -1,0 +1,17 @@
+title: Integration settings and supported platforms
+slug: integration-settings
+section: Marketplace integrations
+featured: no
+keywords: integration settings supported platforms unsupported flipkart meesho official documentation four eyes webhook age cron https curl
+related: connecting-marketplace-integrations, webhook-setup
+summary: Global integration options, which platforms are really supported, and the server requirements.
+=== what
+**Integration Settings** holds the options for all integrations, lists the supported platform APIs with the official documentation each adapter follows, and lists the platforms that are not supported and why.
+=== who
+Everyone with **view_integrations** can read it; changing options needs **settings.edit**.
+=== step: Review options and requirements | mi-settings
+Turn on *Mappings need a second person to approve* for four-eyes mapping approval, and set how old a webhook may be before it is refused. Check the server panel: the cURL extension, HTTPS, the OAuth callback URL and the cron command.
+=== notes
+- Supported: Shopify Admin API (GraphQL), WooCommerce REST API v3, Amazon Selling Partner API.
+- Not supported: Flipkart (partner-only API), Meesho (no public seller API) and others without a public, documented seller API. Seller accounts on them stay in the ERP without a connection.
+- Prices are never pushed to marketplaces; settlements, returns and fees are later phases.

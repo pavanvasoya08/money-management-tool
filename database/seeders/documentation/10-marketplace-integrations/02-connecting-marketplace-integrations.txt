@@ -1,0 +1,26 @@
+title: Connecting a seller account to its marketplace
+slug: connecting-marketplace-integrations
+section: Marketplace integrations
+featured: yes
+keywords: add integration connect shopify woocommerce amazon sp-api seller account environment sandbox test fixture activate pause archive
+related: authorizing-marketplace-accounts, integration-dashboard
+summary: Add an integration for a seller account, enter its settings, test the connection and activate it.
+=== what
+An integration links one Phase 8B seller account to one platform API. Each seller account can have one integration per platform API.
+=== who
+Adding and changing integrations needs **manage_integrations** and a configuration assignment on the seller account; testing the connection needs **configure_api**.
+=== prerequisites
+- The seller account exists and is active (Phase 8B), with at least one warehouse mapped if you will sync inventory.
+- An app / API key issued by the marketplace for your business.
+=== step: Add the integration | mi-create
+**All Integrations → Add integration**. Choose the seller account, the platform API and the environment: *Production* for a live store (also a Shopify development store or a WooCommerce staging site), *Sandbox* for Amazon's SP-API test endpoint. Fill in the platform settings, e.g. the shop's **myshopify.com** domain, the store's **https://** address or the Amazon region and marketplace ID.
+=== step: Check the details and activate | mi-detail
+After adding API credentials (next guide), click **Test connection**. Only a successful, read-only API call marks the integration — and the seller account — as connected. Then **Activate**. **Pause** stops all syncing and cancels queued jobs; **Archive** also erases the stored authorization.
+=== result
+An active, connected integration can import listings, push inventory and import orders, manually or on a schedule.
+=== notes
+- *Test fixture* integrations answer from recorded example responses for training and are always labelled; they never touch a marketplace, never mark the seller account connected and are not available in production.
+- Settings such as domains and IDs are not secret; credentials are stored separately in the encrypted vault.
+=== mistakes
+- Activating before the connection test succeeded is refused.
+- Plain **http://** addresses are refused: API keys only travel over HTTPS.

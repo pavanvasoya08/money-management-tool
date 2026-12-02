@@ -75,6 +75,7 @@ cp .env.example .env
 | `APP_TIMEZONE` | `Asia/Kolkata` | Default display timezone |
 | `APP_KEY` | `base64:…` | Encrypts bank account numbers (Phase 5) and supplier bank account numbers (Phase 6). Create it once with `php bin/console key:generate`. Back it up with the database and **never change it** once bank accounts exist |
 | `CREDENTIALS_KEY` | `base64:…` | Encrypts seller-account marketplace credentials (Phase 8B), separate from `APP_KEY`. Create it with `php bin/console key:generate --credentials`. Keep it secret and backed up **separately from database backups**. Missing or invalid: credentials cannot be saved (nothing is stored unencrypted) |
+| `INTEGRATION_CA_BUNDLE` | empty | Optional CA bundle file for outgoing marketplace HTTPS calls (Phase 8C) |
 | `CREDENTIALS_KEY_PREVIOUS` | empty | Only while rotating `CREDENTIALS_KEY`: the old key, so existing values stay readable until `php bin/console credentials:rekey` has run |
 | `TRUSTED_PROXIES` | `10.0.0.5` | Only these proxy IPs may set `X-Forwarded-For/Proto` |
 | `DB_HOST` … `DB_PASSWORD` | | MySQL connection |
@@ -158,6 +159,8 @@ php tests/run.php Gate    # filter by class name
    `find /path/to/storage/sessions -type f -mmin +480 -delete`
 9. Bootstrap, Chart.js and Lucide load from jsDelivr/unpkg (whitelisted in the Content-Security-Policy). For stricter environments, download them into `public/assets/vendor/`, update `resources/views/partials/head.php` + `scripts.php`, and remove the CDN hosts from `App\Middleware\SecurityHeaders::CDN`.
 10. Run `php bin/console app:check` after every deployment.
+11. Marketplace integrations (Phase 8C): the PHP cURL extension, outgoing HTTPS to the marketplaces, `APP_URL` set to the public **https://** address (OAuth callbacks and webhooks), and the sync worker in cron, every minute:
+   `* * * * * php /path/to/bin/console integrations:run >> /path/to/storage/logs/integrations.log 2>&1`
 
 ### Nginx example
 

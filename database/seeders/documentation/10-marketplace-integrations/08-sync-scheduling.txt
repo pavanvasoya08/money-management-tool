@@ -1,0 +1,20 @@
+title: Scheduling syncs and reading sync jobs
+slug: sync-scheduling
+section: Marketplace integrations
+featured: no
+keywords: scheduler schedule interval cron background worker job manual full incremental selective cancel job details records
+related: failed-sync-jobs-and-retries, integration-dashboard
+summary: Set how often each sync runs, run one now, and follow a job record by record.
+=== what
+Syncs run as background jobs, started by the server's cron every minute (php bin/console integrations:run). A job is never queued twice: while one of the same type waits or runs for an integration, the next one waits.
+=== who
+Changing schedules needs **manage_sync_jobs**; running a sync needs the matching sync permission; cancelling needs **cancel_sync**.
+=== step: Set intervals or run now | mi-scheduler
+**Sync Scheduler** shows each integration with its listing, inventory and order intervals (5 to 10080 minutes, empty = manual only). **Run now** queues a job; **Save schedule** stores the intervals.
+=== step: Follow a job | mi-job
+Open a job to see its status, counts, every record with its result and the job's log. **Cancel** stops a waiting or running job at its next checkpoint; **Retry** reruns a failed one (after a partial run only the failed records).
+=== result
+Job statuses: Pending, Processing, Completed, Partially completed, Failed, Retry scheduled, Cancelled.
+=== notes
+- *Incremental* order imports continue from the last order update seen; *Full* re-reads everything (Amazon: the last 30 days).
+- A job whose worker stopped responding for 15 minutes is recovered automatically.

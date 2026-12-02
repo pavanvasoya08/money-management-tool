@@ -36,6 +36,7 @@ final class EcommerceSeeder extends Seeder
         }
         $this->releaseOnce('ecommerce_defaults_released', 'platforms.');
         $this->releaseOnce('seller_accounts_defaults_released', 'ecommerce_seller_accounts.');
+        $this->releaseOnce('integrations_defaults_released', 'marketplace_integrations.');
     }
 
     /** Grant the role defaults of one module once; later changes by a Super Admin are kept. */

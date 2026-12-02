@@ -109,6 +109,9 @@ return [
                 'ecommerce_seller_accounts.edit', 'ecommerce_seller_accounts.manage_settings', 'ecommerce_seller_accounts.manage_warehouse_mappings',
                 'ecommerce_seller_accounts.manage_documents', 'ecommerce_seller_accounts.download_documents', 'ecommerce_seller_accounts.view_history',
                 'ecommerce_seller_accounts.export', 'ecommerce_seller_accounts.print',
+                // Phase 8C: watch integrations, map listings and run syncs. No API configuration, authorization, mapping approval or webhooks.
+                'marketplace_integrations.view_integrations', 'marketplace_integrations.manage_product_mappings', 'marketplace_integrations.sync_products',
+                'marketplace_integrations.sync_inventory', 'marketplace_integrations.sync_orders', 'marketplace_integrations.retry_sync', 'marketplace_integrations.view_logs',
             ],
         ],
         'viewer' => [

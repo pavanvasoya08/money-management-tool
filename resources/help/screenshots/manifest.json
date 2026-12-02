@@ -4421,5 +4421,267 @@
     "label": "Encryption status and key rotation steps."
    }
   ]
+ },
+ "mi-dashboard": {
+  "caption": "Marketplace Integrations → Integration Dashboard (including the labelled test-fixture integrations).",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 25.4,
+    "y": 48.32,
+    "label": "Each tile opens the matching filtered list."
+   },
+   {
+    "x": 97.22,
+    "y": 32.8,
+    "label": "Fixture (training) integrations are left out of the figures unless you include them."
+   }
+  ]
+ },
+ "mi-create": {
+  "caption": "Adding an integration.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 24.82,
+    "y": 37.21,
+    "label": "One integration per seller account and platform API."
+   },
+   {
+    "x": 48.12,
+    "y": 55.0,
+    "label": "Production, Amazon sandbox, or a labelled test fixture."
+   }
+  ]
+ },
+ "mi-detail": {
+  "caption": "Integration details.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 24.82,
+    "y": 52.76,
+    "label": "Connection state comes only from real API calls."
+   },
+   {
+    "x": 51.34,
+    "y": 56.1,
+    "label": "Queue a sync — it runs in the background."
+   }
+  ]
+ },
+ "mi-auth": {
+  "caption": "Authentication of an integration.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 23.06,
+    "y": 23.96,
+    "label": "Credentials are encrypted and never shown again — only a masked hint."
+   },
+   {
+    "x": 23.06,
+    "y": 71.51,
+    "label": "Token status, expiry and reauthorization."
+   }
+  ]
+ },
+ "mi-mapping": {
+  "caption": "Product mapping.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 89.44,
+    "y": 92.81,
+    "label": "Approve or reject a suggestion (exact SKU match only)."
+   },
+   {
+    "x": 91.27,
+    "y": 82.8,
+    "label": "Map an unmapped listing to a product or variant."
+   }
+  ]
+ },
+ "mi-inventory": {
+  "caption": "Inventory sync and the conflict queue.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 89.7,
+    "y": 56.66,
+    "label": "Decide what happens to a quantity changed on the marketplace."
+   },
+   {
+    "x": 23.06,
+    "y": 67.27,
+    "label": "How each listing's offered quantity is calculated."
+   }
+  ]
+ },
+ "mi-orders": {
+  "caption": "Imported marketplace orders.",
+  "width": 1366,
+  "height": 800,
+  "markers": [
+   {
+    "x": 24.82,
+    "y": 39.16,
+    "label": "Filter by import status."
+   },
+   {
+    "x": 78.13,
+    "y": 55.3,
+    "label": "Orders that need a mapping or other fix."
+   }
+  ]
+ },
+ "mi-order": {
+  "caption": "An imported order that needs review.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 24.82,
+    "y": 66.75,
+    "label": "Re-validate after mapping the SKU."
+   },
+   {
+    "x": 96.56,
+    "y": 97.39,
+    "label": "Raw marketplace data, masked; viewing is logged."
+   }
+  ]
+ },
+ "mi-webhooks": {
+  "caption": "Webhook management.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 34.04,
+    "y": 34.99,
+    "label": "Register this endpoint on the platform."
+   },
+   {
+    "x": 98.32,
+    "y": 98.72,
+    "label": "Accepted, duplicate and forged deliveries."
+   }
+  ]
+ },
+ "mi-scheduler": {
+  "caption": "Sync scheduler.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 24.16,
+    "y": 30.27,
+    "label": "The cron entry that runs the background worker."
+   },
+   {
+    "x": 86.63,
+    "y": 54.22,
+    "label": "Store the intervals."
+   }
+  ]
+ },
+ "mi-job": {
+  "caption": "Sync job details.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 48.34,
+    "y": 23.96,
+    "label": "Every record with its result."
+   },
+   {
+    "x": 48.34,
+    "y": 57.32,
+    "label": "The job's log lines (masked)."
+   }
+  ]
+ },
+ "mi-health": {
+  "caption": "API health monitoring.",
+  "width": 1366,
+  "height": 800,
+  "markers": [
+   {
+    "x": 23.06,
+    "y": 35.55,
+    "label": "Health, calls, latency, tokens and rate limits per integration."
+   }
+  ]
+ },
+ "mi-logs": {
+  "caption": "Integration logs.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 59.74,
+    "y": 39.07,
+    "label": "Filter by type, sync, status, level, category, reference and dates."
+   },
+   {
+    "x": 96.56,
+    "y": 18.38,
+    "label": "Export the filtered log."
+   }
+  ]
+ },
+ "mi-failed": {
+  "caption": "Failed sync queue.",
+  "width": 1366,
+  "height": 800,
+  "markers": [
+   {
+    "x": 43.48,
+    "y": 61.0,
+    "label": "The normalized error category."
+   },
+   {
+    "x": 90.72,
+    "y": 63.89,
+    "label": "Resolve or ignore with a note; temporary errors also offer Retry."
+   }
+  ]
+ },
+ "mi-retries": {
+  "caption": "Retry management.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 23.06,
+    "y": 23.96,
+    "label": "How temporary and permanent failures are treated."
+   }
+  ]
+ },
+ "mi-settings": {
+  "caption": "Integration settings.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 24.82,
+    "y": 30.37,
+    "label": "Four-eyes approval of mappings."
+   },
+   {
+    "x": 98.32,
+    "y": 23.96,
+    "label": "Each adapter and the official documentation it follows; unsupported platforms are listed below."
+   }
+  ]
  }
 }

@@ -74,6 +74,6 @@ final class RememberAndAuditTest extends TestCase
         $this->assertSame(['app_name', 'login_max_attempts'], $changed);
         $this->assertSame(7, App::settings()->get('login_max_attempts'));
         $this->assertSame(0, (int) App::db()->scalar("SELECT COUNT(*) FROM system_settings WHERE setting_key = 'unknown_key'"));
-        $this->assertSame(36, count(SettingsService::definitions())); // + 2 GST business rules (Phase 4) + 3 bank rules (Phase 5) + 7 product/supplier rules (Phase 6) + 6 inventory rules (Phase 7) + 2 seller credential rules (Phase 8B)
+        $this->assertSame(38, count(SettingsService::definitions())); // + 2 GST business rules (Phase 4) + 3 bank rules (Phase 5) + 7 product/supplier rules (Phase 6) + 6 inventory rules (Phase 7) + 2 seller credential rules (Phase 8B) + 2 integration rules (Phase 8C)
     }
 }

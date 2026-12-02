@@ -1,0 +1,18 @@
+title: Setting up webhooks
+slug: webhook-setup
+section: Marketplace integrations
+featured: no
+keywords: webhooks shopify woocommerce endpoint signature hmac secret duplicate replay delivery log queue process
+related: marketplace-order-sync, failed-sync-jobs-and-retries
+summary: Let Shopify and WooCommerce tell the ERP about new orders and product changes, verified by signature.
+=== what
+Each Shopify or WooCommerce integration has its own webhook endpoint. Deliveries are verified by the platform's HMAC signature over the raw body, stored once by delivery id, and processed in the background.
+=== who
+Managing webhooks needs **manage_webhooks**.
+=== step: Register the endpoint and watch deliveries | mi-webhooks
+Copy the endpoint from **Webhooks** and register it on the platform: in the Shopify app configuration (topics such as orders/create, orders/updated, products/update) or in WooCommerce → Settings → Advanced → Webhooks with a secret you also save as the integration's *webhook secret*. Events and the delivery log appear here.
+=== result
+Valid deliveries are queued; forged, stale (older than the configured age) and duplicate deliveries are refused or ignored and logged. Order events re-read the order from the API — the webhook body is not trusted.
+=== notes
+- Amazon SP-API has no HTTP webhooks (it uses Amazon SQS / EventBridge); Amazon orders are synced on a schedule.
+- A failed event can be queued again with **Queue again**.

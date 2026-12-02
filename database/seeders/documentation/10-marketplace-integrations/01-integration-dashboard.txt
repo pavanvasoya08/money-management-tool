@@ -1,0 +1,20 @@
+title: The integration dashboard
+slug: integration-dashboard
+section: Marketplace integrations
+featured: yes
+keywords: integrations dashboard marketplace shopify woocommerce amazon connected failed authentication jobs api health sync status
+related: connecting-marketplace-integrations, api-health-and-integration-logs
+summary: See at a glance which marketplace connections work, what is waiting, and what failed — from real sync records only.
+=== what
+**Marketplace Integrations → Integration Dashboard** summarises every integration you may see: how many are connected, not connected, failing or rejected by the marketplace, pending and failed jobs, open sync errors and conflicts, product, inventory and order sync status, and API health.
+=== why
+It is the first place to look each morning: anything red needs a person (reauthorization, a failed job, a conflict).
+=== who
+Anyone with **marketplace_integrations.view_integrations**. You only see integrations of seller accounts you may see (Phase 8B record scope).
+=== step: Read the dashboard | mi-dashboard
+Each tile opens the matching filtered list. *Connected* means a real API call succeeded — the ERP never marks a connection as working on its own. The cards below show the latest run of each sync type and the health of each API.
+=== result
+Figures come only from integrations, jobs, errors and imports stored in the ERP. Test-fixture integrations (training data) are left out unless you click **Include test fixtures**.
+=== notes
+- Supported platform APIs: Shopify Admin API, WooCommerce REST API and Amazon Selling Partner API. Flipkart, Meesho and other marketplaces without a public seller API are shown as not supported (Integration settings).
+- Imported orders wait for order management, which arrives in Phase 9.

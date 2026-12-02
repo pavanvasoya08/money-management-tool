@@ -1,0 +1,19 @@
+title: Mapping marketplace listings to products
+slug: product-mapping
+section: Marketplace integrations
+featured: yes
+keywords: product mapping listing sku variant suggestion exact sku match approve reject end mapping unmapped report duplicate
+related: marketplace-inventory-sync, marketplace-order-sync
+summary: Link each imported listing to one ERP product or variant; suggestions come only from exact SKU matches and need approval.
+=== what
+**Import listings** reads products and variants from the marketplace into a listing list. Each listing is then mapped to one ERP product or variant. Inventory and orders sync only for **approved** mappings.
+=== who
+Mapping needs **manage_product_mappings**; approving or rejecting needs **approve_product_mappings**.
+=== step: Review suggestions and map the rest | mi-mapping
+Listings whose SKU matches exactly one active ERP SKU are *Suggested* — click **Approve** or **Reject** (with a reason). For the others click **Map**, choose the product or variant, and save; the mapping then waits for approval. **End** removes a mapping but keeps its history.
+=== result
+One listing has one open mapping, and one ERP product has at most one listing per seller account — duplicates are refused. The **Export** menu downloads the unmapped-listing report.
+=== notes
+- The ERP never matches by similar names, and an import never changes product names, SKUs or prices in the ERP.
+- If a mapped listing's SKU changes on the marketplace, a conflict is opened for review.
+- With *Mappings need a second person to approve* (Integration settings), you cannot approve a mapping you created yourself.

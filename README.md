@@ -2,7 +2,7 @@
 
 A secure, modular ERP for multi-partner e-commerce businesses, built on a lightweight custom PHP MVC framework (no Laravel/WordPress).
 
-**Current status: Phase 8B of 15 — seller account management.**
+**Current status: Phase 8C of 15 — marketplace integration & synchronization.**
 
 | | |
 |---|---|
@@ -18,6 +18,7 @@ A secure, modular ERP for multi-partner e-commerce businesses, built on a lightw
 - ✅ [Phase 4 report](docs/PHASE-4.md) — update steps, GST registrations, GSTIN validation, mappings, documents, approvals, reports, test results
 - ✅ [Phase 5 report](docs/PHASE-5.md) — **update steps (incl. `key:generate`)**, bank accounts, ledger, transfers, statements, CSV import, reconciliation, reports, test results
 - ✅ [Phase 7 report](docs/PHASE-7.md) — **update steps**, warehouses, locations, stock ledger, opening stock, inward/outward, transfers, adjustments, batches, serials, reservations, FIFO / weighted average, reports, test results
+- ✅ [Phase 8C report](docs/PHASE-8C.md) — **update steps (cron worker, HTTPS, APP_URL)**, Shopify / WooCommerce / Amazon SP-API adapters, authorization, mapping, inventory and order sync, webhooks, jobs and retries, test results
 - ✅ [Phase 8B report](docs/PHASE-8B.md) — **update steps (incl. `key:generate --credentials`)**, seller accounts, mappings and defaults, encrypted credentials and rotation, user assignments, activation approval, test results
 - ✅ [Phase 8A report](docs/PHASE-8A.md) — **update steps**, platform master, categories, configuration and capabilities, GST / business / warehouse mappings, documents, notes, history, test results
 - ✅ [Phase 6 report](docs/PHASE-6.md) — **update steps**, products, variants, SKUs, pricing history, GST/HSN, suppliers, supplier bank details, product-supplier mapping, reports, test results
@@ -121,7 +122,7 @@ Open http://127.0.0.1:8000 and sign in.
 - **Mappings:** dated links to existing GST registrations, business activities, partners and warehouses, plus a default business currency. These are scopes, never ownership or profit sharing.
 - **Lifecycle:** under configuration → active ↔ inactive, controlled archiving with warnings and confirmation, restore; platforms are never deleted. Every change is in an insert-only history.
 - **Documents and notes:** private, content-checked documents with logged downloads; notes visible to everyone, note managers or only the author.
-- **Dashboard, export and access:** an e-commerce dashboard without fake sales figures, CSV / Excel / PDF export, platform record scope and field rules. Seller accounts, credentials and integrations arrive in Phase 8B and later.
+- **Dashboard, export and access:** an e-commerce dashboard without fake sales figures, CSV / Excel / PDF export, platform record scope and field rules. Seller accounts and credentials arrive in Phase 8B, integrations in Phase 8C.
 
 ## What Phase 8B adds
 
@@ -132,9 +133,19 @@ Open http://127.0.0.1:8000 and sign in.
 - **Access:** per-account user assignments with access levels (edit, configuration, credentials, documents, export) on top of the Phase 2 permissions and record scope; credentials need an explicit credential assignment.
 - **Lifecycle:** under setup → (optional approval) → active ↔ inactive, controlled archive that erases credentials, restore; documents, insert-only history, dashboard, settings and export.
 
+## What Phase 8C adds
+
+- **Real adapters** behind one adapter interface: Shopify Admin API (GraphQL 2026-10, OAuth with expiring tokens), WooCommerce REST API v3 (consumer key / secret over HTTPS) and Amazon Selling Partner API (Login with Amazon; Listings Items 2021-08-01, Orders v2026-01-01). Flipkart, Meesho and other platforms without a public seller API are listed as not supported — never simulated.
+- **Authentication:** OAuth state (hashed, single-use, user-bound, 10 minutes), Shopify callback HMAC, token refresh before expiry, failure tracking, reauthorization and removal; tokens encrypted with the Phase 8B vault and never shown or logged.
+- **HTTP layer:** HTTPS only, timeouts, retries with exponential backoff, Retry-After / throttle handling, error normalization, masked request logs and API health.
+- **Product mapping:** imported listings, exact-SKU suggestions (no name matching), approval, duplicate prevention, history and an unmapped report. ERP master data is never overwritten.
+- **Inventory sync:** available-to-sell from the Phase 7 ledger (sellable − expired − on hold − reserved, mapped warehouses only) minus safety stock, capped, never negative; compare-and-set where supported; a conflict queue instead of silent overwrites; no stock movements.
+- **Order sync:** idempotent, validated imports with encrypted buyer data and raw payloads, waiting in a pending-import queue for the Phase 9 ingestion interface.
+- **Webhooks, jobs and errors:** signed, deduplicated webhooks; background jobs via cron with locks, cancel, retry and recovery; a failed-sync queue, retry management, logs with filters and export.
+
 ## Help & User Guide
 
-An in-app manual for Phases 1–8B (125 guides, annotated screenshots, search, FAQs) is available to every signed-in user under **Help & User Guide**. Managing it uses the `documentation.*` permissions. See [docs/HELP-GUIDE.md](docs/HELP-GUIDE.md).
+An in-app manual for Phases 1–8C (136 guides, annotated screenshots, search, FAQs) is available to every signed-in user under **Help & User Guide**. Managing it uses the `documentation.*` permissions. See [docs/HELP-GUIDE.md](docs/HELP-GUIDE.md).
 
 ## Commands
 
@@ -154,4 +165,4 @@ php tests/run.php [filter]              # automated tests (needs pdo_sqlite + cu
 1. Project setup & authentication ✅
 2. Super Admin complete control system ✅
 3. Partner management & capital ✅
-4. GST registrations ✅ · 5. Bank accounts ✅ · 6. Products & suppliers ✅ · 7. Inventory ✅ · 8. **E-commerce platforms** (8A platform master ✅, 8B seller accounts ✅ ← current; 8C integrations next) · 9. Sales & orders · 10. Returns, refunds & settlements · 11. Expenses & purchases · 12. Accounting · 13. GST & tax · 14. Dashboard & financial reports · 15. Automation, audit & deployment
+4. GST registrations ✅ · 5. Bank accounts ✅ · 6. Products & suppliers ✅ · 7. Inventory ✅ · 8. **E-commerce platforms** (8A platform master ✅, 8B seller accounts ✅, 8C integrations ✅ ← current) · 9. Sales & orders · 10. Returns, refunds & settlements · 11. Expenses & purchases · 12. Accounting · 13. GST & tax · 14. Dashboard & financial reports · 15. Automation, audit & deployment

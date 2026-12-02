@@ -322,6 +322,23 @@ final class SellerAccountService
     }
 
     /**
+     * Phase 8C: the connection status that only a REAL marketplace call may set — "connected" after a verified
+     * successful API call, "authentication failed" after the marketplace rejected the credentials, "disconnected"
+     * when the authorization was removed. Called by the integration engine only, never from a form.
+     * @param array<string, mixed> $a @param array<string, mixed> $actor (empty = system)
+     */
+    public function recordVerifiedConnection(array $a, string $to, string $reason, array $actor = []): void
+    {
+        if (!in_array($to, ['connected', 'authentication_failed', 'disconnected'], true)) {
+            throw new \InvalidArgumentException('Not a verified connection status.');
+        }
+        if ($a['account_status'] === 'archived' || $to === $a['connection_status'] || in_array($a['connection_status'], ['suspended', 'disabled'], true)) {
+            return;
+        }
+        $this->writeConnection($a, $to, $reason, $actor, $to === 'connected' ? 'integration_connected' : ($to === 'disconnected' ? 'integration_disconnected' : 'integration_auth_failed'));
+    }
+
+    /**
      * Derive "credentials expired" from real expiry dates: accounts with an active credential past its expiry date
      * move to credentials_expired; once no active credential is expired any more (rotated / revoked / new date) they
      * return to configuration required. Suspended and disabled accounts are left alone.

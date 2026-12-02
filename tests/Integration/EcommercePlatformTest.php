@@ -118,12 +118,12 @@ final class EcommercePlatformTest extends TestCase
         $this->assertThrows(ValidationException::class, fn () => $this->svc->configure($p, $bad(['languages' => []]), $this->root), 'language');
         $q = $this->platform('Ajio');
         $this->assertThrows(ValidationException::class, fn () => $this->svc->configure($q, $bad(['reference_prefix' => 'AMZ']), $this->root), 'already uses');
-        // Capabilities: recorded, but never "operational" until the ERP implements them.
+        // Capabilities: recorded, but never "operational" until a marketplace integration of the platform provides them (Phase 8C).
         $this->svc->saveCapabilities($p, ['order_sync' => ['platform_support' => 'supported', 'erp_status' => 'planned', 'notes' => 'SP-API']], $this->root);
         $caps = array_column($this->svc->capabilities($p), null, 'capability_key');
         $this->assertSame('supported', $caps['order_sync']['platform_support']);
         $this->assertSame('planned', $caps['order_sync']['erp_status']);
-        $this->assertThrows(ValidationException::class, fn () => $this->svc->saveCapabilities($p, ['inventory_sync' => ['erp_status' => 'operational']], $this->root), 'not implemented');
+        $this->assertThrows(ValidationException::class, fn () => $this->svc->saveCapabilities($p, ['inventory_sync' => ['erp_status' => 'operational']], $this->root), 'not provided by any marketplace integration');
         // Custom settings; credentials are refused.
         $this->svc->saveSetting($p, ['setting_key' => 'return_window_days', 'value' => '7'], $this->root);
         $this->svc->saveSetting($p, ['setting_key' => 'return_window_days', 'value' => '10'], $this->root);

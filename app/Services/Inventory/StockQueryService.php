@@ -101,6 +101,52 @@ final class StockQueryService
     }
 
     /**
+     * Free (available-to-sell) stock of one product / variant across the given warehouses, computed exactly as on the
+     * stock pages: sellable − expired − on hold − open reservations. Used by marketplace inventory sync (Phase 8C),
+     * which reads it and never writes stock. No user scope: the caller passes the warehouses it may count.
+     * @param list<int> $warehouseIds @return array{sellable: int, expired: int, on_hold: int, reserved: int, available: int, warehouses: array<int, int>}
+     */
+    public function availableFor(int $productId, ?int $variantId, array $warehouseIds): array
+    {
+        $out = ['sellable' => 0, 'expired' => 0, 'on_hold' => 0, 'reserved' => 0, 'available' => 0, 'warehouses' => []];
+        $warehouseIds = array_values(array_unique(array_map('intval', $warehouseIds)));
+        if ($warehouseIds === []) {
+            return $out;
+        }
+        (new ReservationService($this->db))->expireDue();
+        $in = implode(',', array_fill(0, count($warehouseIds), '?'));
+        $vSql = $variantId === null ? 'i.variant_id IS NULL' : 'i.variant_id = ?';
+        $base = array_merge([$productId], $variantId === null ? [] : [$variantId], $warehouseIds);
+        $today = BusinessDate::today();
+        $per = array_fill_keys($warehouseIds, 0);
+        foreach ($this->db->select("SELECT i.warehouse_id, SUM(s.quantity) AS q FROM inventory_stock_items i JOIN inventory_stock_balances s ON s.stock_item_id = i.id
+            WHERE i.product_id = ? AND {$vSql} AND i.warehouse_id IN ({$in}) AND s.stock_state = 'sellable' GROUP BY i.warehouse_id", $base) as $r) {
+            $q = Qty::fromDb($r['q']);
+            $out['sellable'] += $q;
+            $per[(int) $r['warehouse_id']] += $q;
+        }
+        foreach ($this->db->select("SELECT i.warehouse_id, CASE WHEN b.expiry_date < ? THEN 'expired' ELSE 'on_hold' END AS kind, SUM(s.quantity) AS q FROM inventory_stock_items i
+            JOIN inventory_stock_balances s ON s.stock_item_id = i.id JOIN inventory_batches b ON b.id = s.batch_id
+            WHERE i.product_id = ? AND {$vSql} AND i.warehouse_id IN ({$in}) AND s.stock_state = 'sellable' AND (b.expiry_date < ? OR b.status = 'on_hold')
+            GROUP BY i.warehouse_id, CASE WHEN b.expiry_date < ? THEN 'expired' ELSE 'on_hold' END", array_merge([$today], $base, [$today, $today])) as $r) {
+            $q = Qty::fromDb($r['q']);
+            $out[$r['kind'] === 'expired' ? 'expired' : 'on_hold'] += $q;
+            $per[(int) $r['warehouse_id']] -= $q;
+        }
+        $rv = $variantId === null ? 'ri.variant_id IS NULL' : 'ri.variant_id = ?';
+        foreach ($this->db->select("SELECT r.warehouse_id, SUM(ri.quantity - ri.qty_fulfilled - ri.qty_released) AS q FROM inventory_reservation_items ri
+            JOIN inventory_reservations r ON r.id = ri.reservation_id WHERE ri.status IN ('active', 'partially_fulfilled') AND ri.product_id = ? AND {$rv} AND r.warehouse_id IN ({$in})
+            GROUP BY r.warehouse_id", $base) as $r) {
+            $q = Qty::fromDb($r['q']);
+            $out['reserved'] += $q;
+            $per[(int) $r['warehouse_id']] -= $q;
+        }
+        $out['available'] = $out['sellable'] - $out['expired'] - $out['on_hold'] - $out['reserved'];
+        $out['warehouses'] = $per;
+        return $out;
+    }
+
+    /**
      * Inventory-tracked products (and variants when stocked per variant) with totals across the
      * user's warehouses — including those never received, so out-of-stock items show up.
      * @param array<string, mixed> $user @param array<string, mixed> $f @return list<array<string, mixed>>

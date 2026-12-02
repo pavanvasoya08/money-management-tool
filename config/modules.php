@@ -373,6 +373,21 @@ return [
             ],
         ],
     ],
+    // Phase 8C. Marketplace integrations (Shopify, WooCommerce, Amazon SP-API) for seller accounts. Visibility follows
+    // the seller-account record scope: an integration is visible exactly when its seller account is. Authorizing and
+    // configuring API access also needs credential access on the seller account (Phase 8B assignment).
+    'marketplace_integrations' => [
+        'name' => 'Marketplace Integrations', 'icon' => 'plug', 'phase' => 8,
+        'actions' => [
+            'view_integrations' => 'View integrations, sync status & dashboards', 'manage_integrations' => 'Add, edit, activate, pause & archive integrations',
+            'configure_api' => 'Configure API settings & test connections', 'authorize_accounts' => 'Authorize marketplace accounts (OAuth / LWA)',
+            'reauthorize_accounts' => 'Reauthorize & remove authorizations', 'manage_product_mappings' => 'Map listings to products',
+            'approve_product_mappings' => 'Approve / reject product mappings', 'sync_products' => 'Run product imports', 'sync_inventory' => 'Run inventory sync & resolve conflicts',
+            'sync_orders' => 'Run order imports & see imported orders', 'manage_sync_jobs' => 'Manage sync schedules & jobs', 'retry_sync' => 'Retry failed syncs',
+            'cancel_sync' => 'Cancel sync jobs', 'manage_webhooks' => 'Manage webhooks', 'view_logs' => 'View integration logs', 'export_logs' => 'Export integration logs',
+            'manage_error_queue' => 'Resolve / ignore failed sync records',
+        ],
+    ],
     'sales_orders' => [
         'name' => 'Sales & Orders', 'icon' => 'receipt', 'phase' => 9,
         'actions' => $std + ['cancel_order' => 'Cancel orders'],

@@ -30,8 +30,12 @@ final class PlatformService
         'order_sync' => ['Order sync', 'Phase 8C / 9'], 'settlement_sync' => ['Settlement sync', 'Phase 10'], 'return_sync' => ['Return sync', 'Phase 10'],
         'api_integration' => ['API integration', 'Phase 8C'], 'webhooks' => ['Webhooks', 'Phase 8C'],
     ];
-    /** Capabilities the ERP really implements and that may therefore be marked operational. None in Phase 8A. */
-    public const IMPLEMENTED = [];
+    /**
+     * Capabilities the ERP implements for SOME platform (Phase 8C adapters). Whether a capability may be marked
+     * operational for a given platform is decided by implementedFor(): only when one of its seller accounts has a
+     * marketplace integration whose adapter really provides it. Settlement and return sync are not implemented.
+     */
+    public const IMPLEMENTED = ['product_listing', 'sku_mapping', 'inventory_sync', 'order_sync', 'api_integration', 'webhooks'];
     public const PLATFORM_SUPPORT = ['unknown' => 'Not known', 'supported' => 'Offered', 'not_supported' => 'Not offered'];
     public const ERP_STATUS = ['not_available' => 'Not available', 'planned' => 'Planned', 'operational' => 'Operational'];
     private const FIELDS = ['name', 'platform_code', 'category_id', 'website_url', 'description', 'country', 'default_currency', 'display_order', 'internal_notes'];
@@ -206,9 +210,22 @@ final class PlatformService
         $out = [];
         foreach (self::CAPABILITIES as $key => [$label, $phase]) {
             $out[] = ($rows[$key] ?? ['capability_key' => $key, 'platform_support' => 'unknown', 'erp_status' => 'not_available', 'notes' => null])
-                + ['label' => $label, 'phase' => $phase, 'implemented' => in_array($key, self::IMPLEMENTED, true)];
+                + ['label' => $label, 'phase' => $phase, 'implemented' => in_array($key, $this->implementedFor($p), true)];
         }
         return $out;
+    }
+
+    /** Capabilities really provided for this platform by the adapters of its (non-archived) integrations. @param array<string, mixed> $p @return list<string> */
+    public function implementedFor(array $p): array
+    {
+        $out = [];
+        foreach ($this->db->select("SELECT DISTINCT i.adapter FROM ecommerce_integrations i JOIN ecommerce_seller_accounts a ON a.id = i.seller_account_id
+            WHERE a.platform_id = ? AND i.status <> 'archived'", [$p['id']]) as $r) {
+            if (\App\Services\Integrations\AdapterRegistry::has((string) $r['adapter'])) {
+                $out = array_merge($out, \App\Services\Integrations\AdapterRegistry::platformCapabilities((string) $r['adapter']));
+            }
+        }
+        return array_values(array_intersect(self::IMPLEMENTED, array_unique($out)));
     }
 
     /** @param array<string, mixed> $p @param array<string, array<string, string>> $input key => [platform_support, erp_status, notes] @param array<string, mixed> $actor */
@@ -229,8 +246,8 @@ final class PlatformService
             if (!isset(self::PLATFORM_SUPPORT[$support]) || !isset(self::ERP_STATUS[$erp])) {
                 throw ValidationException::withMessage("capabilities.{$key}", 'Choose a valid value.');
             }
-            if ($erp === 'operational' && !in_array($key, self::IMPLEMENTED, true)) {
-                throw ValidationException::withMessage("capabilities.{$key}", "{$label} is not implemented in the ERP yet, so it cannot be marked operational.");
+            if ($erp === 'operational' && !in_array($key, $this->implementedFor($p), true)) {
+                throw ValidationException::withMessage("capabilities.{$key}", "{$label} is not provided by any marketplace integration of this platform, so it cannot be marked operational.");
             }
             $c = $current[$key];
             if ($support === $c['platform_support'] && $erp === $c['erp_status'] && $notes === (string) ($c['notes'] ?? '')) {

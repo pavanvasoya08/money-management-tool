@@ -1,0 +1,21 @@
+title: Authorizing marketplace accounts
+slug: authorizing-marketplace-accounts
+section: Marketplace integrations
+featured: no
+keywords: authorize oauth shopify access token refresh token amazon lwa login with amazon refresh token woocommerce consumer key secret reauthorize remove authorization callback
+related: connecting-marketplace-integrations, seller-credentials
+summary: Add API credentials, authorize the store, and reauthorize or remove access — tokens are encrypted and never shown.
+=== what
+Each platform authenticates differently: **Shopify** uses OAuth 2.0 with expiring tokens (1-hour access token, refreshed automatically); **Amazon SP-API** uses Login with Amazon — a refresh token from the website authorization or a self-authorized private app; **WooCommerce** uses a REST API consumer key and secret.
+=== who
+Viewing the page needs **view_integrations**. Saving credentials needs **configure_api**; authorizing needs **authorize_accounts** (reauthorizing **reauthorize_accounts**); all of these also need a *credentials* assignment on the seller account.
+=== step: Add credentials, authorize, verify | mi-auth
+Open the integration → **Authentication**. Save each credential the platform needs (client ID / secret, consumer key / secret, LWA client, optional webhook secret). For Shopify and Amazon click **Authorize** — you approve access on the marketplace and come back. Finish with **Test connection**.
+=== result
+Tokens are stored encrypted (AES-256-GCM with CREDENTIALS_KEY). Only a masked hint, the version and the expiry are shown. When a refresh fails or the marketplace rejects the credentials, the integration and the seller account show *Authentication failed* and scheduled syncs stop until you reauthorize.
+=== notes
+- The authorization request carries a random one-time state tied to you, valid for 10 minutes; Shopify's callback signature is checked with the client secret.
+- The ERP must run on HTTPS for authorization callbacks (set APP_URL).
+- **Remove authorization** erases the stored tokens; also remove the app on the marketplace if it must stop working.
+=== mistakes
+- Never enter marketplace login passwords, PINs or OTPs — only API credentials issued for applications.

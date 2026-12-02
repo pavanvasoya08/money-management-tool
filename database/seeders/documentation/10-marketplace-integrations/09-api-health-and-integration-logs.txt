@@ -1,0 +1,17 @@
+title: API health and integration logs
+slug: api-health-and-integration-logs
+section: Marketplace integrations
+featured: no
+keywords: api health latency failures rate limit throttle token expiry logs filter export masked request response error category
+related: integration-dashboard, failed-sync-jobs-and-retries
+summary: Watch each API's health and search the masked integration logs.
+=== what
+**API Health** shows, per integration, the last success and failure, calls and failures in the last 24 hours, latency, token expiry and rate limiting. **Integration Logs** records authentication, product, inventory, order and webhook events, every API request (method, host and path, status, duration), rate-limit waits, errors and retries.
+=== who
+Logs need **view_logs**; exporting them needs **export_logs**.
+=== step: Check API health | mi-health
+Three failures in a row mark an API *down*. Rate-limit waits are listed with the time the ERP waited — it never calls again before the marketplace allows it.
+=== step: Search and export logs | mi-logs
+Filter by integration, platform, seller account, log type, sync type, job status, level, error category, external reference (SKU, order id) and dates, then export.
+=== notes
+- Tokens, secrets, signatures, query strings and buyer contact data are masked before anything is logged.

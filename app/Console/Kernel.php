@@ -35,6 +35,10 @@ final class Kernel
                 'app:check' => $this->check(),
                 'key:generate' => isset($options['credentials']) ? $this->generateCredentialsKey(isset($options['force'])) : $this->generateKey(isset($options['force'])),
                 'credentials:rekey' => $this->rekeyCredentials(),
+                'integrations:run' => $this->integrations(true, true, $options),
+                'integrations:schedule' => $this->integrations(true, false, $options),
+                'integrations:work' => $this->integrations(false, true, $options),
+                'integrations:ingest' => $this->ingestOrders(),
                 'help', '--help', '-h' => $this->help(),
                 default => $this->fail("Unknown command [{$command}]. Run: php bin/console help"),
             };
@@ -219,7 +223,47 @@ final class Kernel
             return $this->fail((string) \App\Support\CredentialVault::problem());
         }
         $n = (new \App\Services\Ecommerce\SellerCredentialService(App::db()))->rekeyAll();
-        $this->line("[OK] {$n} credential(s) re-encrypted with the current key. You can now remove CREDENTIALS_KEY_PREVIOUS from .env.");
+        $t = (new \App\Services\Integrations\AuthManager(App::db()))->rekeyAll();
+        $this->line("[OK] {$n} credential(s) and {$t} marketplace authorization(s) re-encrypted with the current key. You can now remove CREDENTIALS_KEY_PREVIOUS from .env.");
+        return 0;
+    }
+
+    /**
+     * Marketplace sync (Phase 8C). Run every minute from cron:  * * * * * php /path/bin/console integrations:run
+     * A lock file stops overlapping runs on one server; the database job locks stop duplicates across servers.
+     * @param array<string, string|true> $o
+     */
+    private function integrations(bool $schedule, bool $work, array $o): int
+    {
+        $lock = fopen(App::basePath('storage/cache/integrations.lock'), 'c');
+        if ($lock === false || !flock($lock, LOCK_EX | LOCK_NB)) {
+            $this->line('[SKIP] Another integrations run is still working.');
+            return 0;
+        }
+        try {
+            if ($schedule) {
+                $r = (new \App\Services\Integrations\SyncScheduler(App::db()))->run();
+                $this->line("[OK] Scheduler: {$r['queued']} job(s) queued, {$r['retries']} record retr" . ($r['retries'] === 1 ? 'y' : 'ies') . ' scheduled.');
+            }
+            if ($work) {
+                $n = (new \App\Services\Integrations\SyncRunner(App::db()))->work(max(1, (int) ($o['max-jobs'] ?? 20)), max(5, (int) ($o['max-seconds'] ?? 50)));
+                $this->line("[OK] Worker: {$n} job(s) run.");
+            }
+        } finally {
+            flock($lock, LOCK_UN);
+            fclose($lock);
+        }
+        return 0;
+    }
+
+    private function ingestOrders(): int
+    {
+        if (!\App\Services\Integrations\OrderIngestion::available()) {
+            $this->line('[INFO] No order ingestion service is installed (Phase 9). Imported orders stay in the pending-import queue.');
+            return 0;
+        }
+        $n = (new \App\Services\Integrations\OrderImportService(App::db()))->ingestPending();
+        $this->line("[OK] {$n} imported order(s) handed to order management.");
         return 0;
     }
 
@@ -234,6 +278,7 @@ final class Kernel
         foreach (['pdo', 'pdo_mysql', 'mbstring', 'openssl', 'json', 'session', 'ctype', 'filter'] as $ext) {
             $report("ext-{$ext}", extension_loaded($ext));
         }
+        $report('ext-curl (marketplace APIs, optional)', true, extension_loaded('curl') ? 'available' : 'not available — marketplace integrations cannot connect');
         $report('Argon2id hashing (optional)', true, defined('PASSWORD_ARGON2ID') ? 'available' : 'not available — bcrypt will be used');
         foreach (['storage/logs', 'storage/sessions', 'storage/cache', 'storage/uploads'] as $dir) {
             $report("{$dir} writable", is_writable(App::basePath($dir)));
@@ -259,7 +304,12 @@ final class Kernel
               migrate                 Run pending database migrations   [--pretend: print MySQL SQL only]
               key:generate            Create APP_KEY in .env (encrypts bank account numbers) [--force]
                                       --credentials: create CREDENTIALS_KEY (encrypts seller-account credentials)
-              credentials:rekey       Re-encrypt seller credentials after rotating CREDENTIALS_KEY
+              credentials:rekey       Re-encrypt seller credentials and marketplace tokens after rotating CREDENTIALS_KEY
+              integrations:run        Marketplace sync: schedule due jobs, then run them (cron, every minute)
+                                      [--max-jobs=20 --max-seconds=50]
+              integrations:schedule   Only queue due scheduled / retry jobs
+              integrations:work       Only run queued jobs
+              integrations:ingest     Hand imported orders to order management (needs Phase 9)
               migrate:status          Show migration status
               migrate:rollback        Roll back the last batch   [--step=N]
               migrate:fresh           Drop all tables and re-run migrations (blocked in production unless --force)

@@ -1,0 +1,17 @@
+title: Failed syncs and retries
+slug: failed-sync-jobs-and-retries
+section: Marketplace integrations
+featured: no
+keywords: failed sync queue error retry backoff permanent validation resolve ignore resolution note retry management
+related: sync-scheduling, api-health-and-integration-logs
+summary: Inspect failed records, retry them, or close them with a note — and understand the automatic retry rules.
+=== what
+Every failure is stored with its category (authentication, rate limit, network, validation …), the record it concerns and its retry count.
+=== who
+Retrying needs **retry_sync**; resolving or ignoring needs **manage_error_queue**.
+=== step: Work through the failed sync queue | mi-failed
+**Retry** queues a selective job for that record only. **Close** marks it *Resolved* (cause fixed) or *Ignored*, with a required note.
+=== step: Understand retries | mi-retries
+Temporary failures retry automatically with growing waits (about 1, 2, 4, 8, 16 minutes, capped at an hour, or after the marketplace's Retry-After). Validation, configuration, data and permission errors are never retried automatically — fix the cause, then retry.
+=== result
+A record that later syncs successfully closes its own errors.

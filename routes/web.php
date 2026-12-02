@@ -48,8 +48,11 @@ use App\Controllers\Partners\PartnerDocumentController;
 use App\Controllers\Partners\PartnerReportController;
 use App\Controllers\Partners\ProfitSharingController;
 use App\Controllers\Partners\WithdrawalController;
+use App\Controllers\Ecommerce\IntegrationController;
+use App\Controllers\Ecommerce\IntegrationSyncController;
 use App\Controllers\Ecommerce\PlatformController;
 use App\Controllers\Ecommerce\SellerAccountController;
+use App\Controllers\Ecommerce\WebhookController;
 use App\Controllers\Inventory\AdjustmentController as InventoryAdjustmentController;
 use App\Controllers\Inventory\BatchSerialController;
 use App\Controllers\Inventory\EntryController as InventoryEntryController;
@@ -78,6 +81,11 @@ return static function (Router $r): void {
         $r->get('/reset-password/{token}', [PasswordResetController::class, 'showReset'], 'password.reset');
         $r->post('/reset-password', [PasswordResetController::class, 'reset'], 'password.update');
     });
+
+    // ---------- Marketplace webhooks (Phase 8C) ----------
+    // Public, machine-to-machine: no session login and no CSRF token (VerifyCsrfToken::EXCEPT). Each delivery is
+    // authenticated by the platform's HMAC signature, deduplicated by its delivery id and only queued here.
+    $r->post('/integrations/webhooks/{adapter}/{token}', [WebhookController::class, 'receive'], 'integrations.webhooks.receive');
 
     // ---------- Authenticated ----------
     $r->group(['middleware' => ['auth']], static function (Router $r): void {
@@ -615,6 +623,58 @@ return static function (Router $r): void {
             $r->post('/seller-accounts/{id}/documents/{doc}/archive', [SellerAccountController::class, 'archiveDocument'], 'ecommerce.sellers.documents.archive', $c('manage_documents'));
             $r->post('/seller-accounts/{id}/users', [SellerAccountController::class, 'saveUser'], 'ecommerce.sellers.users.save', $c('manage_users'));
             $r->post('/seller-accounts/{id}/users/{user}/remove', [SellerAccountController::class, 'removeUser'], 'ecommerce.sellers.users.remove', $c('manage_users'));
+
+            // Phase 8C — marketplace integrations & synchronization (no sales orders, invoices, returns or settlements).
+            $iv = ['can:marketplace_integrations.view_integrations'];
+            $ic = static fn (string $a): array => ['can:marketplace_integrations.' . $a];
+            $I = IntegrationController::class;
+            $S = IntegrationSyncController::class;
+            $r->get('/integrations/dashboard', [$I, 'dashboard'], 'ecommerce.integrations.dashboard', $iv);
+            $r->get('/integrations', [$I, 'index'], 'ecommerce.integrations.index', $iv);
+            $r->get('/integrations/create', [$I, 'create'], 'ecommerce.integrations.create', $ic('manage_integrations'));
+            $r->post('/integrations', [$I, 'store'], 'ecommerce.integrations.store', $ic('manage_integrations'));
+            $r->get('/integrations/health', [$I, 'health'], 'ecommerce.integrations.health', $iv);
+            $r->get('/integrations/settings', [$I, 'settings'], 'ecommerce.integrations.settings', $iv);
+            $r->post('/integrations/settings', [$I, 'saveSettings'], 'ecommerce.integrations.settings.save', ['can:settings.edit']);
+            $r->get('/integrations/oauth/callback', [$I, 'callback'], 'ecommerce.integrations.callback', $iv);
+            $r->get('/integrations/mappings', [$S, 'mappings'], 'ecommerce.integrations.mappings', $iv);
+            $r->get('/integrations/mappings/export', [$S, 'exportUnmapped'], 'ecommerce.integrations.mappings.export', $iv);
+            $r->post('/integrations/mappings', [$S, 'storeMapping'], 'ecommerce.integrations.mappings.store', $ic('manage_product_mappings'));
+            $r->post('/integrations/mappings/{mapping}/decide', [$S, 'decideMapping'], 'ecommerce.integrations.mappings.decide', $ic('approve_product_mappings'));
+            $r->post('/integrations/mappings/{mapping}/end', [$S, 'endMapping'], 'ecommerce.integrations.mappings.end', $ic('manage_product_mappings'));
+            $r->post('/integrations/mappings/{mapping}/inventory', [$S, 'mappingInventory'], 'ecommerce.integrations.mappings.inventory', $ic('sync_inventory'));
+            $r->get('/integrations/inventory', [$S, 'inventory'], 'ecommerce.integrations.inventory', $iv);
+            $r->post('/integrations/conflicts/{conflict}/resolve', [$S, 'resolveConflict'], 'ecommerce.integrations.conflicts.resolve', $ic('sync_inventory'));
+            $r->get('/integrations/orders', [$S, 'orders'], 'ecommerce.integrations.orders', $ic('sync_orders'));
+            $r->get('/integrations/orders/{order}', [$S, 'order'], 'ecommerce.integrations.orders.show', $ic('sync_orders'));
+            $r->post('/integrations/orders/{order}/revalidate', [$S, 'revalidateOrder'], 'ecommerce.integrations.orders.revalidate', $ic('sync_orders'));
+            $r->post('/integrations/orders/{order}/ignore', [$S, 'ignoreOrder'], 'ecommerce.integrations.orders.ignore', $ic('sync_orders'));
+            $r->get('/integrations/scheduler', [$S, 'scheduler'], 'ecommerce.integrations.scheduler', $iv);
+            $r->get('/integrations/jobs', [$S, 'jobs'], 'ecommerce.integrations.jobs', $iv);
+            $r->get('/integrations/jobs/{job}', [$S, 'job'], 'ecommerce.integrations.jobs.show', $iv);
+            $r->post('/integrations/jobs/{job}/cancel', [$S, 'cancelJob'], 'ecommerce.integrations.jobs.cancel', $ic('cancel_sync'));
+            $r->post('/integrations/jobs/{job}/retry', [$S, 'retryJob'], 'ecommerce.integrations.jobs.retry', $ic('retry_sync'));
+            $r->get('/integrations/webhooks', [$S, 'webhooks'], 'ecommerce.integrations.webhooks', $iv);
+            $r->post('/integrations/webhooks/events/{event}/requeue', [$S, 'requeueEvent'], 'ecommerce.integrations.webhooks.requeue', $ic('manage_webhooks'));
+            $r->get('/integrations/logs', [$S, 'logs'], 'ecommerce.integrations.logs', $ic('view_logs'));
+            $r->get('/integrations/logs/export', [$S, 'exportLogs'], 'ecommerce.integrations.logs.export', $ic('export_logs'));
+            $r->get('/integrations/failed', [$S, 'failed'], 'ecommerce.integrations.failed', $iv);
+            $r->post('/integrations/errors/{error}/retry', [$S, 'retryError'], 'ecommerce.integrations.errors.retry', $ic('retry_sync'));
+            $r->post('/integrations/errors/{error}/resolve', [$S, 'resolveError'], 'ecommerce.integrations.errors.resolve', $ic('manage_error_queue'));
+            $r->get('/integrations/retries', [$S, 'retries'], 'ecommerce.integrations.retries', $iv);
+            $r->get('/integrations/{id}', [$I, 'show'], 'ecommerce.integrations.show', $iv);
+            $r->get('/integrations/{id}/edit', [$I, 'edit'], 'ecommerce.integrations.edit', $ic('manage_integrations'));
+            $r->post('/integrations/{id}', [$I, 'update'], 'ecommerce.integrations.update', $ic('manage_integrations'));
+            $r->get('/integrations/{id}/authentication', [$I, 'authentication'], 'ecommerce.integrations.authentication', $iv);
+            $r->post('/integrations/{id}/credentials', [$I, 'saveCredential'], 'ecommerce.integrations.credentials', $ic('configure_api'));
+            $r->post('/integrations/{id}/test', [$I, 'test'], 'ecommerce.integrations.test', $ic('configure_api'));
+            $r->post('/integrations/{id}/authorize', [$I, 'authorizeAccount'], 'ecommerce.integrations.authorize', $iv);
+            $r->post('/integrations/{id}/revoke', [$I, 'revoke'], 'ecommerce.integrations.revoke', $ic('reauthorize_accounts'));
+            $r->post('/integrations/{id}/activate', [$I, 'activate'], 'ecommerce.integrations.activate', $ic('manage_integrations'));
+            $r->post('/integrations/{id}/pause', [$I, 'pause'], 'ecommerce.integrations.pause', $ic('manage_integrations'));
+            $r->post('/integrations/{id}/archive', [$I, 'archive'], 'ecommerce.integrations.archive', $ic('manage_integrations'));
+            $r->post('/integrations/{id}/sync', [$I, 'sync'], 'ecommerce.integrations.sync', $iv);
+            $r->post('/integrations/{id}/schedule', [$I, 'saveSchedule'], 'ecommerce.integrations.schedule', $ic('manage_sync_jobs'));
         });
 
         $r->group(['prefix' => 'help'], static function (Router $r): void {

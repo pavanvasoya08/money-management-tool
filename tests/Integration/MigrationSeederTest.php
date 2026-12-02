@@ -43,18 +43,19 @@ final class MigrationSeederTest extends TestCase
         $this->assertSame(1, (int) $db->scalar('SELECT COUNT(*) FROM roles WHERE is_super_admin = 1'));
         $modules = count((array) \App\Core\Config::get('modules'));
         $actions = array_sum(array_map(static fn (array $m): int => count($m['actions']), (array) \App\Core\Config::get('modules')));
-        $this->assertSame(28, $modules); // Phase 3 added withdrawals, adjustments, ledger, profit sharing, partner reports; + Help & User Guide; + Seller Accounts (Phase 8B)
+        $this->assertSame(29, $modules); // Phase 3 added withdrawals, adjustments, ledger, profit sharing, partner reports; + Help & User Guide; + Seller Accounts (Phase 8B); + Marketplace Integrations (Phase 8C)
         $this->assertSame($modules, (int) $db->scalar('SELECT COUNT(*) FROM modules'));
         $this->assertSame($actions, (int) $db->scalar('SELECT COUNT(*) FROM permissions'));
         $this->assertSame(0, (int) $db->scalar('SELECT COUNT(*) FROM permissions WHERE module_id IS NULL'), 'every permission belongs to a module');
-        // Every definition is seeded, plus the one-time markers of Phase 4 (Partner GST scope), Phase 5 (bank role defaults), Phase 6 (product role defaults), Phase 7 (inventory defaults), Phase 8A (e-commerce defaults) and Phase 8B (seller account defaults).
-        $this->assertSame(count(\App\Services\SettingsService::definitions()) + 6, (int) $db->scalar('SELECT COUNT(*) FROM system_settings'));
+        // Every definition is seeded, plus the one-time markers of Phase 4 (Partner GST scope), Phase 5 (bank role defaults), Phase 6 (product role defaults), Phase 7 (inventory defaults), Phase 8A (e-commerce defaults), Phase 8B (seller account defaults) and Phase 8C (integration defaults).
+        $this->assertSame(count(\App\Services\SettingsService::definitions()) + 7, (int) $db->scalar('SELECT COUNT(*) FROM system_settings'));
         $this->assertSame('1', (string) $db->scalar("SELECT value FROM system_settings WHERE setting_key = 'bank_role_defaults_released'"));
         $this->assertSame('1', (string) $db->scalar("SELECT value FROM system_settings WHERE setting_key = 'gst_partner_scope_released'"));
         $this->assertSame('1', (string) $db->scalar("SELECT value FROM system_settings WHERE setting_key = 'product_defaults_released'"));
         $this->assertSame('1', (string) $db->scalar("SELECT value FROM system_settings WHERE setting_key = 'inventory_defaults_released'"));
         $this->assertSame('1', (string) $db->scalar("SELECT value FROM system_settings WHERE setting_key = 'ecommerce_defaults_released'"));
         $this->assertSame('1', (string) $db->scalar("SELECT value FROM system_settings WHERE setting_key = 'seller_accounts_defaults_released'"));
+        $this->assertSame('1', (string) $db->scalar("SELECT value FROM system_settings WHERE setting_key = 'integrations_defaults_released'"));
         $this->assertSame(0, (int) $db->scalar('SELECT COUNT(*) FROM ecommerce_seller_accounts'), 'no seller accounts are seeded');
         $this->assertSame(7, (int) $db->scalar('SELECT COUNT(*) FROM ecommerce_platform_categories'), 'editable platform categories seeded');
         $this->assertSame(40, (int) $db->scalar('SELECT COUNT(*) FROM approval_workflows WHERE is_active = 0'), 'workflow types seeded inactive'); // + seller account activation (Phase 8B)
@@ -64,7 +65,9 @@ final class MigrationSeederTest extends TestCase
             'suppliers', 'supplier_bank_details', 'product_supplier_mappings', 'supplier_bank_transaction_links',
             'warehouses', 'warehouse_locations', 'inventory_entries', 'inventory_stock_items', 'inventory_stock_movements', 'inventory_stock_balances', 'inventory_cost_layers', 'inventory_batches', 'inventory_serial_numbers', 'inventory_transfers', 'inventory_adjustments', 'inventory_reservations', 'product_inventory_settings',
             'ecommerce_platforms', 'ecommerce_platform_capabilities', 'ecommerce_platform_gst_mappings', 'ecommerce_platform_warehouse_mappings', 'ecommerce_platform_documents', 'ecommerce_platform_history',
-            'ecommerce_seller_accounts', 'ecommerce_seller_account_credentials', 'ecommerce_seller_account_user_assignments', 'ecommerce_seller_account_history'] as $table) {
+            'ecommerce_seller_accounts', 'ecommerce_seller_account_credentials', 'ecommerce_seller_account_user_assignments', 'ecommerce_seller_account_history',
+            'ecommerce_integrations', 'ecommerce_api_connections', 'ecommerce_sync_jobs', 'ecommerce_sync_logs', 'ecommerce_marketplace_listings', 'ecommerce_product_mappings',
+            'ecommerce_inventory_sync_records', 'ecommerce_order_imports', 'ecommerce_webhook_events', 'ecommerce_integration_errors'] as $table) {
             $this->assertSame(0, (int) $db->scalar("SELECT COUNT(*) FROM {$table}"), "no example business data in {$table}");
         }
         $this->assertSame(0, (int) $db->scalar('SELECT COUNT(*) FROM users'), 'no hardcoded user accounts');

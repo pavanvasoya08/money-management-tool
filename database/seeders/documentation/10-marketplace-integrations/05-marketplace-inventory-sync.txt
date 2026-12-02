@@ -1,0 +1,20 @@
+title: Inventory sync and conflicts
+slug: marketplace-inventory-sync
+section: Marketplace integrations
+featured: yes
+keywords: inventory sync available to sell reserved stock safety stock marketplace limit warehouse conflict queue erp wins marketplace wins manual review
+related: product-mapping, stock-reservations
+summary: Send each marketplace the quantity it may sell, and decide conflicts when a quantity was changed on the marketplace.
+=== what
+For each approved mapping the ERP offers: free stock in the seller account's mapped warehouses (sellable − expired − on hold − reserved), minus safety stock, capped by the marketplace stock limit, rounded down to whole units and never below zero.
+=== who
+Running inventory sync and resolving conflicts needs **sync_inventory**.
+=== step: Check the figures, sync, resolve conflicts | mi-inventory
+**Inventory Sync** → choose an integration to see what each listing may be offered and why. **Sync inventory now** queues a push. If someone changed a quantity on the marketplace since the ERP last set it, the listing appears in the **conflict queue**: push the ERP quantity, keep the marketplace quantity (inventory sync stops for that listing) or dismiss — with a note.
+=== result
+Every push is recorded with the figures used. Stock in the ERP is never changed by a sync: no stock movement is created and there is no second stock ledger.
+=== notes
+- Warehouses not mapped to the seller account are never counted.
+- Safety stock and the limit can be set per integration and overridden per listing (**Options**).
+- Amazon FBA stock belongs to Amazon and is never set by the ERP.
+- The conflict policy (Integration settings of each integration) can be *Manual review* (default), *ERP wins* (overwrites, and logs it) or *Marketplace wins* (does not push).

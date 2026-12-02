@@ -28,6 +28,7 @@ final class SellerCredentialService
     public const TYPES = [
         'api_key' => 'API key', 'api_secret' => 'API secret', 'access_token' => 'Access token', 'refresh_token' => 'Refresh token',
         'client_id' => 'Client ID', 'client_secret' => 'Client secret', 'merchant_id' => 'Merchant ID', 'marketplace_identifier' => 'Marketplace-specific identifier',
+        'webhook_secret' => 'Webhook signing secret',
     ];
     /** Columns that may leave the database for display — never secret_ciphertext or fingerprint. */
     private const SAFE_COLUMNS = 'c.id, c.uuid, c.seller_account_id, c.credential_type, c.label, c.masked_hint, c.secret_length, c.key_id, c.version, c.previous_id, c.status,
@@ -160,6 +161,17 @@ final class SellerCredentialService
             SellerAccountHistory::write($this->db, (int) $a['id'], 'credentials_revoked', null, ['count' => count($ids)], $reason, $actor);
         }
         return count($ids);
+    }
+
+    /**
+     * Phase 8C integration layer only: the decrypted value of the newest active, unexpired credential of a type.
+     * Never call this to display, export or log a value.
+     */
+    public function secretFor(int $accountId, string $type): ?string
+    {
+        $r = $this->db->first("SELECT uuid, secret_ciphertext, key_id FROM ecommerce_seller_account_credentials WHERE seller_account_id = ? AND credential_type = ? AND status = 'active'
+            AND secret_ciphertext IS NOT NULL AND (expires_at IS NULL OR expires_at >= ?) ORDER BY version DESC, id DESC LIMIT 1", [$accountId, $type, BusinessDate::today()]);
+        return $r === null ? null : CredentialVault::reveal((string) $r['secret_ciphertext'], (string) $r['key_id'], (string) $r['uuid']);
     }
 
     /** Re-encrypt every active value that uses an older key (after CREDENTIALS_KEY rotation). */
