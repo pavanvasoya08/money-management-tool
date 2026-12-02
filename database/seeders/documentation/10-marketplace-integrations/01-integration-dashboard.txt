@@ -17,4 +17,4 @@ Each tile opens the matching filtered list. *Connected* means a real API call su
 Figures come only from integrations, jobs, errors and imports stored in the ERP. Test-fixture integrations (training data) are left out unless you click **Include test fixtures**.
 === notes
 - Supported platform APIs: Shopify Admin API, WooCommerce REST API and Amazon Selling Partner API. Flipkart, Meesho and other marketplaces without a public seller API are shown as not supported (Integration settings).
-- Imported orders wait for order management, which arrives in Phase 9.
+- Validated imported orders become sales orders in **Sales → Order Imports** (Phase 9A).

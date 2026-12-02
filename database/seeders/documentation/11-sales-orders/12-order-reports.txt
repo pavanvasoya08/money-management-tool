@@ -1,0 +1,19 @@
+title: Order list, search and export
+slug: order-reports
+section: Sales orders
+featured: no
+keywords: order list search filter export csv excel order number external id customer mobile sku product platform seller account status amount masking settings
+related: sales-dashboard, order-details
+summary: Search and filter every order you may see and export the list — with customer data masked as your permissions require.
+=== what
+**Sales → Sales Orders** lists orders page by page (server-side). Search by order number, external order id, customer name, mobile, SKU, product name, platform or seller account. Filter by dates, source, platform, seller account, customer, GSTIN, warehouse, order / payment / fulfillment status and total amount.
+=== who
+**sales_orders.view**; exporting needs **export**. Searching by customer name needs **view_customer_details**; by mobile also **view_customer_sensitive_fields**.
+=== step: Search, filter and export | so-list
+Use the filters, then **Export CSV** to download the same list.
+=== step: Sales settings | so-settings
+**Sales → Sales Settings** holds the order number prefix, the discount limit, rounding, the duplicate-customer rule, reservation expiry, the rule for changing confirmed orders and automatic confirmation of imports. Changing them needs **Settings → Edit**.
+=== result
+The export contains the columns you may see: contact columns are left out or masked, and the amount follows the *order amount* field rule. Every export is written to the activity log.
+=== notes
+- The export states that order value is not revenue.

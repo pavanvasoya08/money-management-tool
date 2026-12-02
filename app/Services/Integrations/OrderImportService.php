@@ -25,7 +25,7 @@ use App\Support\Uuid;
  */
 final class OrderImportService
 {
-    public const STATUSES = ['pending_ingestion' => 'Pending import (waiting for Phase 9)', 'ingested' => 'Ingested', 'needs_review' => 'Needs review', 'ignored' => 'Ignored'];
+    public const STATUSES = ['pending_ingestion' => 'Validated — waiting to become a sales order', 'ingested' => 'Ingested', 'needs_review' => 'Needs review', 'ignored' => 'Ignored'];
 
     public function __construct(private readonly Database $db)
     {
@@ -91,22 +91,43 @@ final class OrderImportService
         });
     }
 
-    /** Offer pending imports to Phase 9 when it is installed. Returns how many were ingested (0 in Phase 8C). */
+    /**
+     * Offer pending imports to the order ingestion service (Phase 9A sales orders). Each import is handled on its own:
+     * a failure marks that import "needs review" with the reason and the others continue. Returns how many were ingested.
+     */
     public function ingestPending(int $limit = 200): int
     {
-        $svc = OrderIngestion::service();
-        if ($svc === null) {
+        if (OrderIngestion::service() === null) {
             return 0;
         }
         $n = 0;
-        foreach ($this->db->select("SELECT * FROM ecommerce_order_imports WHERE import_status = 'pending_ingestion' ORDER BY id LIMIT " . (int) $limit) as $r) {
-            $r['customer'] = $r['customer_ciphertext'] !== null ? (array) json_decode(FieldCipher::decrypt((string) $r['customer_ciphertext']), true) : [];
-            unset($r['customer_ciphertext'], $r['raw_ciphertext']);
-            $ref = $svc->ingest($r, $this->db->select('SELECT * FROM ecommerce_order_import_items WHERE order_import_id = ? ORDER BY id', [$r['id']]));
-            $this->db->update('ecommerce_order_imports', ['import_status' => 'ingested', 'ingestion_ref' => mb_substr($ref, 0, 100), 'updated_at' => now()], ['id' => $r['id']]);
-            $n++;
+        foreach ($this->db->select("SELECT id FROM ecommerce_order_imports WHERE import_status = 'pending_ingestion' ORDER BY id LIMIT " . (int) $limit) as $r) {
+            if ($this->ingestOne((int) $r['id']) !== null) {
+                $n++;
+            }
         }
         return $n;
+    }
+
+    /** Ingest one pending import; returns the order reference, or null when it could not be ingested (reason recorded). */
+    public function ingestOne(int $id): ?string
+    {
+        $svc = OrderIngestion::service();
+        $r = $this->db->first("SELECT * FROM ecommerce_order_imports WHERE id = ? AND import_status = 'pending_ingestion'", [$id]);
+        if ($svc === null || $r === null) {
+            return null;
+        }
+        $r['customer'] = $r['customer_ciphertext'] !== null ? (array) json_decode(FieldCipher::decrypt((string) $r['customer_ciphertext']), true) : [];
+        unset($r['customer_ciphertext'], $r['raw_ciphertext']);
+        try {
+            $ref = $svc->ingest($r, $this->db->select('SELECT * FROM ecommerce_order_import_items WHERE order_import_id = ? ORDER BY id', [$r['id']]));
+        } catch (\App\Exceptions\DomainRuleException | \App\Exceptions\ValidationException $e) {
+            $msg = $e instanceof \App\Exceptions\ValidationException ? implode(' ', array_map(static fn ($m) => is_array($m) ? implode(' ', $m) : (string) $m, $e->errors)) : $e->getMessage();
+            $this->db->update('ecommerce_order_imports', ['import_status' => 'needs_review', 'validation_errors' => mb_substr('Order management: ' . $msg, 0, 4000), 'updated_at' => now()], ['id' => $r['id']]);
+            return null;
+        }
+        $this->db->update('ecommerce_order_imports', ['import_status' => 'ingested', 'ingestion_ref' => mb_substr($ref, 0, 100), 'updated_at' => now()], ['id' => $r['id']]);
+        return $ref;
     }
 
     /** @param array<string, mixed> $user @param array<string, mixed> $f @return list<array<string, mixed>> */

@@ -388,18 +388,34 @@ return [
             'manage_error_queue' => 'Resolve / ignore failed sync records',
         ],
     ],
+    // Phase 9A. Central sales orders for manual, offline, website and marketplace orders. Record scope: all, own
+    // (created by me) or assigned (orders of seller accounts assigned to me). Customer personal data is protected by
+    // the view_customer_* permissions AND the field rules below (masked in lists, logs and exports).
     'sales_orders' => [
-        'name' => 'Sales & Orders', 'icon' => 'receipt', 'phase' => 9,
-        'actions' => $std + ['cancel_order' => 'Cancel orders'],
+        'name' => 'Sales Orders', 'icon' => 'receipt', 'phase' => 9,
+        'prune_actions' => true,
+        'actions' => [
+            'view_dashboard' => 'View the sales dashboard', 'view' => 'View orders', 'view_all' => 'View all records', 'view_own' => 'View own records',
+            'view_assigned' => 'View orders of assigned seller accounts', 'create' => 'Create orders', 'edit_draft' => 'Edit draft orders',
+            'edit_confirmed' => 'Change confirmed orders (with approval)', 'confirm' => 'Confirm orders', 'manage_status' => 'Move orders to processing / ready for fulfillment',
+            'hold' => 'Put orders on hold', 'release_hold' => 'Release holds', 'cancel' => 'Cancel orders', 'approve_cancellation' => 'Approve cancellations',
+            'approve_orders' => 'Approve orders, discounts, overrides and changes', 'manage_customers' => 'Manage customers', 'view_customer_details' => 'View customer details',
+            'view_customer_sensitive_fields' => 'View customer contact details (phone, e-mail, address)', 'manage_order_items' => 'Manage order items',
+            'manage_discounts' => 'Give discounts', 'override_pricing' => 'Override selling prices', 'override_tax' => 'Override tax on items',
+            'manage_warehouse_allocation' => 'Allocate warehouses', 'reserve_stock' => 'Reserve stock', 'release_reservation' => 'Release reservations',
+            'import_marketplace_orders' => 'Import marketplace orders', 'retry_import' => 'Retry failed imports', 'view_import_errors' => 'View the import exception queue',
+            'manage_documents' => 'Manage order documents', 'export' => 'Export', 'view_history' => 'View order history',
+        ],
         'fields' => [
             'order_amount' => $f('Order amount'),
             'customer_name' => $f('Customer name', true),
             'customer_phone' => $f('Customer phone', true, 'phone', 'masked'),
+            'customer_email' => $f('Customer e-mail', true, 'email', 'masked'),
             'customer_address' => $f('Customer address', true, 'full', 'masked'),
-            'profit' => $f('Profit', true, 'amount', 'hidden'),
-            'marketplace_charges' => $f('Marketplace charges', true, 'amount', 'hidden'),
+            'customer_gstin' => $f('Customer GSTIN', true),
         ],
-        'data' => ['table' => 'sales_orders', 'owner_column' => 'created_by', 'resource' => 'seller_account', 'columns' => ['platform' => 'platform_id', 'seller_account' => 'seller_account_id', 'gst_registration' => 'gst_registration_id', 'warehouse' => 'warehouse_id']],
+        'data' => ['table' => 'sales_orders', 'owner_column' => 'created_by', 'resource' => 'seller_account', 'resource_column' => 'seller_account_id',
+            'columns' => ['platform' => 'platform_id', 'seller_account' => 'seller_account_id', 'gst_registration' => 'gst_registration_id', 'warehouse' => 'warehouse_id']],
     ],
     'returns_refunds' => [
         'name' => 'Returns & Refunds', 'icon' => 'undo-2', 'phase' => 10,

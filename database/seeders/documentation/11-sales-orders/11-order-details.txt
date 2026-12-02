@@ -1,0 +1,20 @@
+title: The order page
+slug: order-details
+section: Sales orders
+featured: no
+keywords: order details tabs overview customer items pricing taxes inventory reservation fulfillment invoices documents notes activity history payment status
+related: order-confirmation, stock-reservation, order-reports
+summary: Everything about one order: its tabs, documents, notes, payment status and full history.
+=== what
+The order page has a summary card with the actions you may use, and tabs: **Overview**, **Customer**, **Order items**, **Pricing & taxes**, **Inventory reservation**, **Fulfillment**, **Invoices**, **Documents**, **Notes** and **Activity history**.
+=== who
+**sales_orders.view** within your record scope (orders outside it are not found). The history tab needs **view_history**; documents need **manage_documents** to upload or archive.
+=== step: Overview and actions | so-detail
+The overview shows the three statuses, tax status, supply type and place of supply. **Record payment status** sets the payment status with a note on where it comes from (needs **manage_status**).
+=== step: Activity history | so-history
+Every status change (order, payment, fulfillment) with who and why, and every other event: creation, approvals, reservations, documents, notes and marketplace updates.
+=== result
+Documents (customer PO, marketplace documents, supporting and internal files) are stored securely outside the web folder; uploads, views and downloads are logged. Notes are comments or internal notes.
+=== notes
+- **Fulfillment** and **Invoices** belong to Phase 9B. Those tabs say so and show no data or buttons.
+- Customer contact details on the Customer tab follow your customer permissions.

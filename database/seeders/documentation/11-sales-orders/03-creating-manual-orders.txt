@@ -1,0 +1,23 @@
+title: Creating manual orders
+slug: creating-manual-orders
+section: Sales orders
+featured: yes
+keywords: new order manual order offline website source customer gstin warehouse business activity order date delivery date currency draft
+related: adding-order-items, discounts-and-pricing, order-confirmation
+summary: Enter an order by hand: source, customer, supplying GSTIN, warehouse and dates — saved as a draft.
+=== what
+**Sales → New Order** creates an order for a manual sale, your own website, an offline sale or another channel. Marketplace orders are not entered by hand — they arrive through *Order imports*.
+=== who
+**sales_orders.create**. Editing a draft needs **edit_draft**. You can only pick seller accounts you may see.
+=== prerequisites
+- The customer exists (Sales → Customers), with a shipping or billing address that has a state.
+- Products have a standard selling price and a tax configuration for the GST registration (Product Management).
+=== step: Fill in the order header | so-create
+Choose the **source** and, if it belongs to a channel, the **seller account** (its default GSTIN and warehouse are used when you leave those empty). Choose the **customer** — their addresses load into the pickers. Choose the **GSTIN supplied from**, the **business activity**, the **warehouse**, the order date and an optional requested delivery date. Add notes for the customer or internal notes.
+=== result
+**Save draft** stores the order as *Draft* with an order number (SO-000001). Every amount — line values, discount allocation, tax and the total — is calculated by the server; totals typed or sent by a browser are ignored.
+=== notes
+- The order number prefix is set in Sales settings.
+- Orders in another currency than INR are saved but need a tax review before confirmation.
+=== mistakes
+- Choosing a GSTIN from another state than you dispatch from — the place-of-supply split would be wrong.

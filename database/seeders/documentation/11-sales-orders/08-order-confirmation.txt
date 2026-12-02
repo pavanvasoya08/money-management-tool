@@ -1,0 +1,26 @@
+title: Confirming orders and approvals
+slug: order-confirmation
+section: Sales orders
+featured: yes
+keywords: confirm order approval exception high value discount limit price override tax override pending confirmation rejected reopen status processing ready hold
+related: stock-reservation, order-cancellation, order-details
+summary: Confirm a draft — with approval when it is an exception or above the value threshold — and move it through its statuses.
+=== what
+**Confirm order** checks the draft (customer, GSTIN, tax, warehouses), then:
+- if it has an exception (discount above the limit, price below minimum, price or tax override) it waits for **exception approval**;
+- next, if its value is above the threshold of the *confirmation* workflow, it waits for **confirmation approval**;
+- once approved (or when no approval applies) stock is reserved and the order becomes **Confirmed**.
+=== who
+**sales_orders.confirm**. Approvers need **approve_orders** and never approve their own request.
+=== step: Confirm a draft | so-detail
+Click **Confirm order** (or *Send for approval & confirm*). If stock cannot be reserved after approval, the order returns to draft with the reason in its history.
+=== step: An order waiting for approval | so-approval
+The yellow bar shows what is being approved and links to the request in **Approvals**. A rejected order becomes *Rejected*; **Reopen as draft** lets you correct it.
+=== step: Move a confirmed order on | so-hold
+**Mark processing** and **Ready for fulfillment** (needs **manage_status**) track progress. **Put on hold** (reason required) stops the order while keeping its stock; **Release hold** returns it to the previous status.
+=== result
+Order, payment and fulfillment statuses are separate, and only allowed status changes are possible. Every change is in the history.
+=== notes
+- Thresholds and approvers are set in Control Center → Approval workflows (*Sales order confirmation*, *exception*, *modification*, *cancellation*). An inactive workflow approves automatically.
+- Changing a confirmed order uses **Request change** and the modification approval; the order is never changed silently.
+- *Partially fulfilled* and *Fulfilled* are set by dispatch in Phase 9B.

@@ -84,7 +84,8 @@ final class ReservationService
             throw ValidationException::withMessage('reservation_date', 'Enter a valid date.');
         }
         $expires = trim((string) ($data['expires_on'] ?? ''));
-        if ($expires === '' && ($days = (int) App::settings()->get('inventory_reservation_days', 7)) > 0) {
+        // Sales orders (Phase 9A) pass no_expiry: a confirmed order's reservation must not lapse silently.
+        if ($expires === '' && empty($data['no_expiry']) && ($days = (int) App::settings()->get('inventory_reservation_days', 7)) > 0) {
             $expires = BusinessDate::addDays($date, $days);
         }
         if ($expires !== '' && (!BusinessDate::isValid($expires) || $expires < $date)) {

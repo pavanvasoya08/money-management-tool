@@ -55,9 +55,19 @@ final class TemplateSeeder extends Seeder
                 'products.view', 'products.view_all',
             ]],
             'sales-manager' => ['Sales Manager', 'Orders, returns and settlements for assigned seller accounts.', [
-                'dashboard.view', 'sales_orders.view', 'sales_orders.view_assigned', 'sales_orders.create', 'sales_orders.edit', 'sales_orders.cancel_order', 'sales_orders.export',
+                'dashboard.view', 'sales_orders.view_dashboard', 'sales_orders.view', 'sales_orders.view_assigned', 'sales_orders.create', 'sales_orders.edit_draft',
+                'sales_orders.edit_confirmed', 'sales_orders.confirm', 'sales_orders.manage_status', 'sales_orders.hold', 'sales_orders.release_hold', 'sales_orders.cancel',
+                'sales_orders.approve_cancellation', 'sales_orders.approve_orders', 'sales_orders.manage_customers', 'sales_orders.view_customer_details',
+                'sales_orders.view_customer_sensitive_fields', 'sales_orders.manage_order_items', 'sales_orders.manage_discounts', 'sales_orders.manage_warehouse_allocation',
+                'sales_orders.reserve_stock', 'sales_orders.release_reservation', 'sales_orders.import_marketplace_orders', 'sales_orders.retry_import',
+                'sales_orders.view_import_errors', 'sales_orders.manage_documents', 'sales_orders.export', 'sales_orders.view_history',
                 'returns_refunds.view', 'returns_refunds.view_assigned', 'returns_refunds.approve', 'returns_refunds.reject',
                 'platforms.view', 'platforms.view_assigned', 'settlements.view', 'settlements.view_assigned',
+            ]],
+            'sales-operator' => ['Sales Operator', 'Creates and edits draft orders and customers; cannot approve, override prices or tax, or approve cancellations.', [
+                'dashboard.view', 'sales_orders.view_dashboard', 'sales_orders.view', 'sales_orders.view_own', 'sales_orders.create', 'sales_orders.edit_draft',
+                'sales_orders.manage_customers', 'sales_orders.view_customer_details', 'sales_orders.view_customer_sensitive_fields', 'sales_orders.manage_order_items',
+                'sales_orders.manage_warehouse_allocation', 'sales_orders.cancel', 'sales_orders.manage_documents', 'sales_orders.view_history',
             ]],
             'partner-limited' => ['Partner Limited Access', 'A partner\'s own profile, capital and reports.', [
                 'dashboard.view', 'partners.view', 'partners.view_own', 'capital_contributions.view', 'capital_contributions.view_own',

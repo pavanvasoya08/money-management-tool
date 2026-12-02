@@ -6,7 +6,7 @@ use App\Support\InventoryView;
 $sel = static fn (string $k, int|string $v): string => (string) ($f[$k] ?? '') === (string) $v ? 'selected' : '';
 ?>
 <div class="card app-card list-card">
-    <div class="list-card-head"><div><h1>Stock reservations</h1><p>Reserved stock is held for a reference (e.g. a sales order) and is not available for other issues. Sales orders reserve stock automatically from Phase 9.</p></div>
+    <div class="list-card-head"><div><h1>Stock reservations</h1><p>Reserved stock is held for a reference (e.g. a sales order) and is not available for other issues. Confirmed sales orders (Sales → Sales Orders) reserve their stock here automatically.</p></div>
         <div class="page-actions"><a class="btn btn-light" href="<?= e(route('inventory.reports.show', ['report' => 'reserved'])) ?>"><i data-lucide="file-bar-chart" class="icon-sm"></i>Report</a>
             <?php if (can('inventory.manage_reservations')): ?><a class="btn btn-primary" href="<?= e(route('inventory.reservations.create', array_filter(['warehouse' => $f['warehouse']]))) ?>"><i data-lucide="plus" class="icon-sm"></i>Reserve stock</a><?php endif; ?></div></div>
     <form class="table-toolbar flex-wrap" method="get" action="<?= e(route('inventory.reservations')) ?>" role="search">

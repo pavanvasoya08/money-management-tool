@@ -6,7 +6,7 @@ use App\Support\IntegrationView as V;
 $sel = static fn (string $k, int|string $v): string => (string) ($f[$k] ?? '') === (string) $v ? 'selected' : '';
 ?>
 <div class="card app-card list-card">
-    <div class="list-card-head"><div><h1>Order sync</h1><p><?= count($rows) ?> imported order(s). Orders are validated, deduplicated and kept here until order management (Phase 9) takes them — no sales orders are created in this phase.</p></div></div>
+    <div class="list-card-head"><div><h1>Order sync</h1><p><?= count($rows) ?> imported order(s). Orders are validated and deduplicated here; validated orders become sales orders in Sales → Order Imports, and the rest wait here for review.</p></div></div>
     <form class="table-toolbar flex-wrap" method="get" action="<?= e(route('ecommerce.integrations.orders')) ?>" role="search">
         <div class="input-icon toolbar-search"><i data-lucide="search"></i><input class="form-control" type="search" name="q" value="<?= e($f['q']) ?>" placeholder="Marketplace order id" aria-label="Search orders"></div>
         <select class="form-select toolbar-select" name="integration" aria-label="Integration"><option value="">All integrations</option><?php foreach ($integrations as $k => $l): ?><option value="<?= (int) $k ?>" <?= $sel('integration', $k) ?>><?= e($l) ?></option><?php endforeach; ?></select>

@@ -51,7 +51,7 @@ $tiles = [
         <span><i data-lucide="plug" class="icon-sm"></i> Connections: <?= $d['hasIntegrationData'] ? (int) $t['connected'] . ' connected · ' . (int) $t['disconnected'] . ' disconnected' : 'no platform is connected — marketplace integrations are not available yet' ?></span>
         <?php if (can('ecommerce_seller_accounts.view')): $sellerIds = \App\Services\Ecommerce\SellerAccountScope::ids(auth_user()); $sellerCount = $sellerIds === null ? (int) \App\Core\App::db()->scalar("SELECT COUNT(*) FROM ecommerce_seller_accounts WHERE account_status <> 'archived'") : count($sellerIds); ?>
         <span><i data-lucide="user-round" class="icon-sm"></i> <a href="<?= e(route('ecommerce.sellers.index')) ?>">Seller accounts: <?= $sellerCount ?></a></span><?php endif; ?>
-        <span><i data-lucide="receipt" class="icon-sm"></i> Orders and sales: Phase 9</span>
+        <?php if (can('sales_orders.view')): ?><span><i data-lucide="receipt" class="icon-sm"></i> <a href="<?= e(route('sales.orders.index')) ?>">Orders: Sales → Sales Orders</a></span><?php endif; ?>
     </div></div>
 </div>
 

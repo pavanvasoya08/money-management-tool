@@ -551,9 +551,12 @@ final class MarketplaceIntegrationTest extends TestCase
         $o = $ois->find((int) $orders[0]['id']);
         $this->assertSame('pending_ingestion', $o['import_status']);
         $this->assertSame((int) $runner['id'], (int) App::db()->scalar('SELECT product_id FROM ecommerce_order_import_items WHERE order_import_id = ?', [$o['id']]));
-        $this->assertSame(0, $ois->ingestPending(), 'no order-management module: nothing is invented');
+        $registered = \App\Services\Integrations\OrderIngestion::service();
+        $this->assertTrue($registered !== null, 'Phase 9A registers the sales order ingestion');
+        \App\Services\Integrations\OrderIngestion::register(null);
+        $this->assertSame(0, $ois->ingestPending(), 'without an order module nothing is invented');
         $this->assertSame(0, (int) App::db()->scalar("SELECT COUNT(*) FROM ecommerce_order_imports WHERE import_status = 'ingested'"));
-        // the Phase 9 contract: a registered service receives pending imports once
+        // the ingestion contract: a registered service receives pending imports once
         $seen = [];
         \App\Services\Integrations\OrderIngestion::register(new class ($seen) implements \App\Services\Integrations\OrderIngestionInterface {
             public function __construct(private array &$seen)
@@ -571,7 +574,7 @@ final class MarketplaceIntegrationTest extends TestCase
             $this->assertSame(0, $ois->ingestPending());
             $this->assertSame(['woocommerce:' . $this->account['id'] . ':7001'], $seen);
         } finally {
-            \App\Services\Integrations\OrderIngestion::register(null);
+            \App\Services\Integrations\OrderIngestion::register($registered);
         }
     }
 
@@ -609,7 +612,9 @@ final class MarketplaceIntegrationTest extends TestCase
         $job = $this->run($amz, 'order_import', 'incremental');
         $this->assertSame('completed', $job['status'], (string) $job['summary']);
         $o = App::db()->first("SELECT * FROM ecommerce_order_imports WHERE external_order_id = '408-1234567-1234567'");
-        $this->assertSame([105800, 'unshipped', 'merchant', 'pending_ingestion'], [Money::fromDb($o['grand_total']), $o['order_status'], $o['fulfillment_channel'], $o['import_status']]);
+        $this->assertSame([105800, 'unshipped', 'merchant', 'ingested'], [Money::fromDb($o['grand_total']), $o['order_status'], $o['fulfillment_channel'], $o['import_status']], 'Phase 9A turned it into a sales order');
+        $so = App::db()->first("SELECT * FROM sales_orders WHERE external_order_id = '408-1234567-1234567'");
+        $this->assertSame([$so['order_number'], 'marketplace', 'draft'], [$o['ingestion_ref'], $so['order_source'], $so['status']]);
         $p = App::db()->first("SELECT * FROM ecommerce_order_imports WHERE external_order_id = '408-7654321-7654321'");
         $this->assertSame('needs_review', $p['import_status'], 'a pending order without a price is not guessed');
         $this->assertContains('no price yet', (string) $p['validation_errors']);

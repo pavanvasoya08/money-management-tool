@@ -1,0 +1,20 @@
+title: Tax breakdown on orders
+slug: tax-breakdown
+section: Sales orders
+featured: no
+keywords: gst tax cgst sgst igst cess intra-state inter-state place of supply hsn tax configuration override review exempt inclusive exclusive
+related: discounts-and-pricing, order-confirmation
+summary: How each line's GST is worked out from the product tax configuration and the place of supply.
+=== what
+For each line the order uses the product's tax configuration (Phase 6) for the order's GST registration and date: rate, cess, HSN, taxable / exempt / nil-rated / zero-rated, and whether the price includes tax. When the GSTIN's state equals the place of supply (shipping state) the tax is split into CGST + SGST, otherwise it is IGST.
+=== who
+Everyone who can view the order sees the breakdown. Overriding a rate needs **override_tax**, a reason, and exception approval.
+=== step: Read the breakdown | so-pricing
+*Tax per item* shows where each rate came from (tax configuration, override or missing) and the split.
+=== step: Fix a tax review | so-review
+When a product has no tax configuration, the place of supply is unknown or the currency is not INR, the order shows **Tax review needed** and cannot be confirmed. Add the tax configuration (or the customer's address) and save the draft again, or let an authorised user override the rate with a reason.
+=== result
+Each line keeps a copy of its tax rate and split, so later rate changes do not alter saved orders.
+=== notes
+- Rates are never hard-coded.
+- This is the order's tax estimate, **not a GST invoice or a compliance check** — invoices come in Phase 9B and GST compliance in Phase 13.

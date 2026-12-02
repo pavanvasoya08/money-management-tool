@@ -1,0 +1,27 @@
+title: Managing customers
+slug: customer-management
+section: Sales orders
+featured: no
+keywords: customers individual business marketplace guest gstin mobile email billing shipping address duplicate merge privacy masked
+related: creating-manual-orders, order-details
+summary: Add customers with billing and shipping addresses, find possible duplicates and merge them only after checking.
+=== what
+**Sales → Customers** lists individuals, businesses, marketplace buyers, guests and other customers. Each customer has a code (CUS-000001), type, name, business name, mobile, e-mail, GSTIN, notes, status and any number of billing and shipping addresses. A customer can have many orders.
+=== why
+Orders need a customer and a place of supply (the state of the shipping address decides CGST + SGST or IGST).
+=== who
+- Seeing customers needs **sales_orders.view_customer_details**; adding, editing, addresses and merging need **manage_customers**.
+- Mobile, e-mail and address are *sensitive*: they are shown only with **view_customer_sensitive_fields** and a field rule that shows them, otherwise they are masked — on screens and in exports. Searching by mobile, e-mail or GSTIN also needs that access.
+=== step: Find a customer | so-customers
+Search by name, business name or code; filter by type and status.
+=== step: Add a customer | so-customer-form
+Choose the type, enter the name and only the contact details orders need. A business GSTIN is checked (format and checksum). Add the first billing and shipping address; the shipping state becomes the place of supply.
+=== step: Addresses, duplicates and merging | so-customer-detail
+On the customer page, add more addresses. When another customer has the same mobile, e-mail or GSTIN (rule in Sales settings) it is shown as a possible duplicate. **Merge** moves the orders and addresses to the customer you keep and marks this one *merged* — only after you tick the confirmation.
+=== result
+Customers are never merged automatically. Orders keep a copy of the address they were placed with, so editing a customer later does not change past orders.
+=== notes
+- Marketplace buyers are created from imported orders with only what the marketplace shares (often only the city or state).
+- Customers with orders cannot be deleted.
+=== mistakes
+- Saving a duplicate without checking the warning — use the existing customer instead.

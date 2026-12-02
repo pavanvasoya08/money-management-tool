@@ -1,0 +1,22 @@
+title: Cancelling orders
+slug: order-cancellation
+section: Sales orders
+featured: no
+keywords: cancel order cancellation approval reason release reservation refund delete history marketplace cancelled
+related: order-confirmation, stock-reservation
+summary: Cancel with a reason — confirmed orders after approval — releasing reservations and keeping everything.
+=== what
+- A **draft** or **rejected** order is cancelled at once.
+- An order **waiting for approval** is cancelled by the person who submitted it (the request is withdrawn).
+- A **confirmed, processing, ready or on-hold** order is cancelled after the **cancellation approval**; until then it and its reservations stay as they are.
+=== who
+**sales_orders.cancel**; approvers need **approve_cancellation**.
+=== step: Cancel an order | so-hold
+Click **Cancel order**, give the reason and submit.
+=== step: A cancelled order | so-cancelled
+The order shows who cancelled it, when and why. Its reservations were released and its fulfillment status is *Cancelled*.
+=== result
+Nothing is deleted: the order, its items, external references and history are kept. **No refund is created** — refunds come in Phase 10.
+=== notes
+- Orders with any fulfilled quantity cannot be cancelled here (returns, Phase 10).
+- When a marketplace reports an order as cancelled, the order is flagged; cancel it here if that is right.

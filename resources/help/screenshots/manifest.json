@@ -4683,5 +4683,400 @@
     "label": "Each adapter and the official documentation it follows; unsupported platforms are listed below."
    }
   ]
+ },
+ "so-dashboard": {
+  "caption": "Sales → Sales Dashboard.",
+  "width": 1366,
+  "height": 1250,
+  "markers": [
+   {
+    "x": 24.82,
+    "y": 21.22,
+    "label": "Filter by dates, source, platform, seller account, GSTIN, warehouse, customer and statuses."
+   },
+   {
+    "x": 25.4,
+    "y": 46.93,
+    "label": "Each tile opens the matching order list."
+   },
+   {
+    "x": 23.06,
+    "y": 83.89,
+    "label": "Order value is not revenue — invoices come with Phase 9B."
+   }
+  ]
+ },
+ "so-dashboard-channels": {
+  "caption": "Order value by channel and seller account, payment status and recent orders.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 23.06,
+    "y": 9.1,
+    "label": "Orders and value per platform or source."
+   },
+   {
+    "x": 48.34,
+    "y": 50.09,
+    "label": "The latest orders — click one to open it."
+   }
+  ]
+ },
+ "so-customers": {
+  "caption": "Sales → Customers.",
+  "width": 1366,
+  "height": 800,
+  "markers": [
+   {
+    "x": 24.82,
+    "y": 35.95,
+    "label": "Search by name, code — and mobile, e-mail or GSTIN if you may see contact details."
+   },
+   {
+    "x": 37.93,
+    "y": 28.7,
+    "label": "Add a customer with billing and shipping addresses."
+   }
+  ]
+ },
+ "so-customer-form": {
+  "caption": "Adding a customer.",
+  "width": 1366,
+  "height": 1000,
+  "markers": [
+   {
+    "x": 24.82,
+    "y": 33.49,
+    "label": "Individual, business, marketplace, guest or other."
+   },
+   {
+    "x": 72.55,
+    "y": 42.86,
+    "label": "GSTIN for business customers — the checksum is verified."
+   },
+   {
+    "x": 23.06,
+    "y": 71.05,
+    "label": "The shipping address state becomes the order's place of supply."
+   }
+  ]
+ },
+ "so-customer-detail": {
+  "caption": "A customer with a possible duplicate.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 48.27,
+    "y": 15.35,
+    "label": "Possible duplicates are shown — never merged automatically."
+   },
+   {
+    "x": 50.1,
+    "y": 42.47,
+    "label": "Add more billing or shipping addresses."
+   },
+   {
+    "x": 46.0,
+    "y": 91.12,
+    "label": "Merge only after checking, with a confirmation."
+   }
+  ]
+ },
+ "so-create": {
+  "caption": "Sales → New Order (header).",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 24.82,
+    "y": 37.21,
+    "label": "Manual, own website, offline or other. Marketplace orders come from imports."
+   },
+   {
+    "x": 24.82,
+    "y": 52.76,
+    "label": "The customer; addresses load when you choose one."
+   },
+   {
+    "x": 78.51,
+    "y": 52.76,
+    "label": "Its state is the place of supply."
+   },
+   {
+    "x": 24.82,
+    "y": 68.31,
+    "label": "The GSTIN the order is supplied from."
+   },
+   {
+    "x": 96.56,
+    "y": 68.31,
+    "label": "The warehouse stock is reserved in."
+   }
+  ]
+ },
+ "so-create-items": {
+  "caption": "Order items, discounts and charges.",
+  "width": 1366,
+  "height": 1000,
+  "markers": [
+   {
+    "x": 25.77,
+    "y": 16.41,
+    "label": "Choose a product or variant."
+   },
+   {
+    "x": 60.32,
+    "y": 16.41,
+    "label": "Empty = the standard selling price. Changing it needs permission."
+   },
+   {
+    "x": 71.84,
+    "y": 16.41,
+    "label": "Line discount in % or ₹."
+   },
+   {
+    "x": 33.9,
+    "y": 46.32,
+    "label": "Add more lines."
+   },
+   {
+    "x": 24.82,
+    "y": 70.2,
+    "label": "Order discount, shared over the lines before tax."
+   }
+  ]
+ },
+ "so-detail": {
+  "caption": "A draft order.",
+  "width": 1366,
+  "height": 1150,
+  "markers": [
+   {
+    "x": 32.32,
+    "y": 26.19,
+    "label": "Order, payment and fulfillment statuses are kept separately."
+   },
+   {
+    "x": 46.0,
+    "y": 88.88,
+    "label": "Confirming reserves the stock (approval first when needed)."
+   },
+   {
+    "x": 48.34,
+    "y": 12.1,
+    "label": "Overview, Customer, Items, Pricing & taxes, Inventory, Documents, Notes, History."
+   }
+  ]
+ },
+ "so-items": {
+  "caption": "Order items tab.",
+  "width": 1366,
+  "height": 800,
+  "markers": [
+   {
+    "x": 61.33,
+    "y": 33.94,
+    "label": "HSN and the product details are stored on the order."
+   },
+   {
+    "x": 98.98,
+    "y": 28.05,
+    "label": "Taxable value, tax and line total per item."
+   }
+  ]
+ },
+ "so-pricing": {
+  "caption": "Pricing & taxes tab of an inter-state order.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 50.1,
+    "y": 37.03,
+    "label": "Discounts before tax."
+   },
+   {
+    "x": 50.1,
+    "y": 51.59,
+    "label": "Inter-state: IGST. Same state: CGST + SGST."
+   },
+   {
+    "x": 73.55,
+    "y": 23.42,
+    "label": "Where each rate came from."
+   }
+  ]
+ },
+ "so-review": {
+  "caption": "A draft that needs a tax review.",
+  "width": 1366,
+  "height": 800,
+  "markers": [
+   {
+    "x": 48.27,
+    "y": 17.27,
+    "label": "No tax configuration for this product and GSTIN — confirming is blocked."
+   }
+  ]
+ },
+ "so-approval": {
+  "caption": "An order waiting for exception approval.",
+  "width": 1366,
+  "height": 800,
+  "markers": [
+   {
+    "x": 48.27,
+    "y": 17.27,
+    "label": "The discount was above the limit — another person must approve."
+   }
+  ]
+ },
+ "so-inventory": {
+  "caption": "Inventory reservation tab of an order split over two warehouses.",
+  "width": 1366,
+  "height": 950,
+  "markers": [
+   {
+    "x": 84.87,
+    "y": 26.23,
+    "label": "Physical, reserved, available, held by this order and pending."
+   },
+   {
+    "x": 50.1,
+    "y": 44.83,
+    "label": "One reservation per warehouse, linked to the inventory module."
+   },
+   {
+    "x": 82.37,
+    "y": 80.85,
+    "label": "Release with a reason; the stock becomes free."
+   }
+  ]
+ },
+ "so-hold": {
+  "caption": "An order on hold.",
+  "width": 1366,
+  "height": 1150,
+  "markers": [
+   {
+    "x": 46.0,
+    "y": 76.92,
+    "label": "Release returns it to the status it had."
+   },
+   {
+    "x": 46.0,
+    "y": 85.96,
+    "label": "Cancelling needs a reason (and approval when confirmed)."
+   }
+  ]
+ },
+ "so-cancelled": {
+  "caption": "A cancelled order.",
+  "width": 1366,
+  "height": 800,
+  "markers": [
+   {
+    "x": 48.27,
+    "y": 17.27,
+    "label": "Kept with its history; reservations released; no refund created."
+   }
+  ]
+ },
+ "so-history": {
+  "caption": "Activity history tab.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 50.1,
+    "y": 23.42,
+    "label": "Every order, payment and fulfillment status change with who and why."
+   },
+   {
+    "x": 69.64,
+    "y": 23.42,
+    "label": "Everything else that happened to the order."
+   }
+  ]
+ },
+ "so-list": {
+  "caption": "Sales → Sales Orders.",
+  "width": 1366,
+  "height": 1000,
+  "markers": [
+   {
+    "x": 24.82,
+    "y": 34.3,
+    "label": "Search by order number, external ID, customer, mobile (if permitted), SKU or product."
+   },
+   {
+    "x": 34.82,
+    "y": 23.03,
+    "label": "Export the filtered list — contact data follows your permissions."
+   },
+   {
+    "x": 24.82,
+    "y": 67.0,
+    "label": "Open an order."
+   }
+  ]
+ },
+ "so-imports": {
+  "caption": "Sales → Order Imports.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 43.73,
+    "y": 25.59,
+    "label": "Turn validated marketplace imports into orders."
+   },
+   {
+    "x": 23.57,
+    "y": 43.08,
+    "label": "Waiting, exceptions, needing review, created."
+   },
+   {
+    "x": 91.43,
+    "y": 86.11,
+    "label": "Fix the cause, then retry — never a duplicate."
+   }
+  ]
+ },
+ "so-marketplace": {
+  "caption": "An imported Amazon order.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 24.82,
+    "y": 57.38,
+    "label": "The marketplace order ID is kept."
+   },
+   {
+    "x": 48.27,
+    "y": 15.35,
+    "label": "No buyer state from Amazon: the place of supply must be reviewed."
+   }
+  ]
+ },
+ "so-settings": {
+  "caption": "Sales → Sales Settings.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 24.82,
+    "y": 50.52,
+    "label": "Discounts above this need approval."
+   },
+   {
+    "x": 84.33,
+    "y": 19.18,
+    "label": "Which sales approvals are active."
+   }
+  ]
  }
 }

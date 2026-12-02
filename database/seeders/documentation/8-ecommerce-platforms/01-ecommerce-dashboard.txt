@@ -16,6 +16,6 @@ Go to **E-commerce → E-commerce Dashboard**. Filter by platform, category, sta
 === result
 You can see at a glance which platforms are ready, which are still being set up and what changed recently.
 === notes
-- The dashboard has **no sales, orders or revenue** — those arrive with Phase 9. Nothing is estimated or invented.
+- The dashboard has **no sales, orders or revenue**. Orders are in **Sales → Sales Orders** (Phase 9A). Nothing is estimated or invented.
 - Connection figures appear only once a marketplace integration exists (later phase). Today every platform is *Not connected*.
 - The number of seller accounts links to **E-commerce → Seller Accounts** (Phase 8B).

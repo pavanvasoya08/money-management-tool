@@ -1,0 +1,25 @@
+title: Discounts and pricing
+slug: discounts-and-pricing
+section: Sales orders
+featured: no
+keywords: discount percent fixed amount order discount line discount shipping other charges rounding price override minimum selling price approval limit decimal
+related: adding-order-items, tax-breakdown, order-confirmation
+summary: Line and order discounts, charges and rounding — calculated exactly on the server, with approval above the limit.
+=== what
+- **Line discount**: a percent of the line, or a fixed amount for the line.
+- **Order discount**: a percent or a fixed amount, shared over the lines by their value, before tax.
+- **Shipping** and **other charges** are added to the total.
+- The total can be rounded to the rupee (Sales settings); the round-off is shown.
+=== who
+**manage_discounts** to give discounts; **override_pricing** to change a standard price.
+=== step: Enter discounts and charges | so-create-items
+Set the line discount on each item and the order discount, shipping and other charges below the items.
+=== step: Review the calculation | so-pricing
+The **Pricing & taxes** tab shows gross value, discounts, taxable value, tax, charges, round-off and the total.
+=== result
+Amounts are calculated with exact decimal arithmetic in paise (never floating point) and stored as decimals. The header always reconciles with the lines.
+=== notes
+- A discount above the limit in Sales settings, a price below the *minimum selling* price, or a changed price sends the order to **exception approval** before it can be confirmed.
+- Shipping and other charges are not taxed in Phase 9A.
+=== mistakes
+- Typing the discounted price as the unit price instead of using a discount — it shows up as a price override.

@@ -2,20 +2,20 @@ title: Importing marketplace orders
 slug: marketplace-order-sync
 section: Marketplace integrations
 featured: no
-keywords: order sync import orders idempotent duplicate needs review pending import phase 9 buyer data encrypted raw payload masked
+keywords: order sync import orders idempotent duplicate needs review pending import sales orders buyer data encrypted raw payload masked
 related: product-mapping, sync-scheduling
-summary: Import orders safely into the pending-import queue; they become sales orders when order management arrives (Phase 9).
+summary: Import orders safely: validated orders become sales orders (Phase 9A); the rest wait for review.
 === what
 **Import orders** reads new and changed orders. Each order is stored once (by its marketplace order id) with dates, statuses, items, prices, discounts, taxes, shipping, the ship-to city / state / PIN and the buyer name.
 === who
 Seeing and importing orders needs **sync_orders**.
 === step: Review imported orders | mi-orders
-**Order Sync** lists imports. *Pending import* orders passed validation and wait for order management. *Needs review* orders have a reason — usually an item without an approved mapping.
+**Order Sync** lists imports. *Validated* orders passed validation and become sales orders in **Sales → Order Imports**. *Needs review* orders have a reason — usually an item without an approved mapping.
 === step: Fix and re-check an order | mi-order
-Map the missing SKU, then click **Check again**. **Ignore order** keeps the record but never offers it to order management. **Show (masked)** displays the stored marketplace data with contact details removed; viewing it is logged.
+Map the missing SKU, then click **Check again**. **Ignore order** keeps the record but never turns it into a sales order. **Show (masked)** displays the stored marketplace data with contact details removed; viewing it is logged.
 === result
 Importing the same order again only updates it when it changed on the marketplace (a new revision); duplicates are impossible.
 === notes
-- No sales orders, invoices or stock movements are created in this phase.
+- Sales orders are created by the Sales module (see *Marketplace order imports* in Phase 9A). No invoices or stock movements are created here.
 - Buyer data and the raw payload are encrypted; e-mail addresses and phone numbers are never logged.
 - Amazon orders without a price yet (pending) are kept for review rather than guessed.

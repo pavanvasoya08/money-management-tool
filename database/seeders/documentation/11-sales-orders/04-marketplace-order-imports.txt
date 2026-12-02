@@ -1,0 +1,23 @@
+title: Marketplace order imports
+slug: marketplace-order-imports
+section: Sales orders
+featured: no
+keywords: marketplace import queue shopify woocommerce amazon exception unmapped sku retry ignore duplicate idempotent external order id revision
+related: marketplace-order-sync, product-mapping, order-details
+summary: Turn validated marketplace orders into sales orders, and fix the ones in the exception queue.
+=== what
+Orders fetched by the marketplace integrations (Phase 8C: Shopify, WooCommerce, Amazon SP-API) are validated there. **Sales → Order Imports** turns every validated import into a sales order with source *Marketplace*, keeping the platform, seller account, external order id, import reference and the marketplace's total.
+=== who
+Viewing needs **sales_orders.view_import_errors**; running the queue **import_marketplace_orders**; retrying and ignoring exceptions **retry_import**.
+=== step: Run the queue and read the exceptions | so-imports
+**Create orders from the queue** creates the orders. Imports that cannot become orders go to the **exception queue** with the reason: an unmapped SKU, a seller account without a default GST registration or warehouse, or missing data. Fix the cause (for example map and approve the SKU in Product mapping), then **Retry**. **Ignore** (with a reason) closes the exception without an order.
+=== step: Check an imported order | so-marketplace
+The order shows the external order id and whether its total differs from the marketplace total. When the marketplace did not share the buyer's state, the place of supply is unknown and the order needs a tax review before confirmation.
+=== result
+One marketplace order is always one sales order: running again, retrying or receiving a new revision never creates a second one. Later marketplace changes are only recorded in the import history; the ERP order is never overwritten. A cancellation reported by the marketplace is flagged on the order for a person to act on.
+=== notes
+- The GST registration and warehouse come from the seller account's defaults (Phase 8B).
+- Imported orders are drafts unless *Confirm imported orders automatically* is on in Sales settings (only orders that pass every check are confirmed).
+- Flipkart, Meesho and other marketplaces have no import — this page never contacts a marketplace itself.
+=== mistakes
+- Ignoring an exception that only needed a SKU mapping.

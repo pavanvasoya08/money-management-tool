@@ -58,6 +58,11 @@ final class WorkflowSeeder extends Seeder
         // Phase 8B — seller accounts. Inactive until a Super Admin adds steps; approvers need ecommerce_seller_accounts.approve.
         'seller_account_activation' => ['Seller account activation approval', 'ecommerce_seller_accounts', 'Approve activating a seller account (new or inactive) before it can be used.', ['approve', 'approve']],
         'inventory_valuation_correction' => ['Inventory valuation correction approval', 'inventory', 'Approve revaluing the unit cost of stock on hand.'],
+        // Phase 9A sales orders. Thresholds come from the steps' minimum amounts (order total).
+        'sales_order_confirmation' => ['Sales order confirmation approval', 'sales_orders', 'Approve confirming sales orders — add steps with minimum amounts to approve only high-value orders.', ['approve_orders', 'approve_orders']],
+        'sales_order_exception' => ['Sales order exception approval', 'sales_orders', 'Approve orders with discounts beyond the limit, price overrides below the minimum price or tax overrides.', ['approve_orders', 'approve_orders']],
+        'sales_order_modification' => ['Confirmed order modification approval', 'sales_orders', 'Approve changes to confirmed orders, including manual corrections of marketplace orders.', ['approve_orders', 'approve_orders']],
+        'sales_order_cancellation' => ['Sales order cancellation approval', 'sales_orders', 'Approve cancelling confirmed orders (reservations are released after approval).', ['approve_cancellation', 'approve_cancellation']],
     ];
 
     public function run(): void

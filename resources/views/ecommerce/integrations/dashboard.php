@@ -62,7 +62,7 @@ $tiles = [
             <div><dt>Waiting for order management</dt><dd><?= number_format($d['orders']['pending']) ?></dd></div>
             <div><dt>Need review</dt><dd><?= number_format($d['orders']['review']) ?></dd></div>
         </dl>
-        <p class="small text-secondary mt-2 mb-0"><i data-lucide="info" class="icon-sm"></i> Imported orders become sales orders in Phase 9; until then they wait in the pending-import queue.</p></div></div></div>
+        <p class="small text-secondary mt-2 mb-0"><i data-lucide="info" class="icon-sm"></i> Validated imported orders become sales orders (Sales → Order Imports); orders that need review wait here and in the sales exception queue.</p></div></div></div>
 </div>
 
 <div class="row g-4">

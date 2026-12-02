@@ -24,7 +24,7 @@ $tiles = [
 ];
 ?>
 <div class="page-head">
-    <div><h1>Seller accounts</h1><p>Stores and seller registrations on each platform. Orders and sales arrive with Phase 9; marketplace connections with Phase 8C.</p></div>
+    <div><h1>Seller accounts</h1><p>Stores and seller registrations on each platform. Their orders are in Sales → Sales Orders; marketplace connections are under Marketplace Integrations.</p></div>
     <div class="page-actions">
         <a class="btn btn-light" href="<?= e(route('ecommerce.sellers.index')) ?>"><i data-lucide="list" class="icon-sm"></i>All seller accounts</a>
         <?php if (can('ecommerce_seller_accounts.create')): ?><a class="btn btn-primary" href="<?= e(route('ecommerce.sellers.create')) ?>"><i data-lucide="plus" class="icon-sm"></i>Add seller account</a><?php endif; ?>

@@ -1,0 +1,20 @@
+title: Adding order items
+slug: adding-order-items
+section: Sales orders
+featured: no
+keywords: order items lines product variant sku quantity unit price description warehouse snapshot hsn
+related: creating-manual-orders, discounts-and-pricing, tax-breakdown
+summary: Add products or variants with quantities; prices and product details are copied onto the order.
+=== what
+Each line has a product or variant, a quantity in the product's unit, a unit price, an optional discount, an optional warehouse and a description.
+=== who
+Anyone who can create or edit the order. Changing the price needs **override_pricing**, discounts need **manage_discounts**, choosing a warehouse per line needs **manage_warehouse_allocation**, and tax overrides need **override_tax**.
+=== step: Add the lines | so-create-items
+Choose the product (or the variant — products with variants need one). Leave the **unit price** empty to use the standard selling price on the order date. Add more lines with **Add item**; remove a line with the bin icon.
+=== step: Check the saved items | so-items
+After saving, the **Order items** tab shows each line with HSN, quantity, price, discount, taxable value, tax and line total.
+=== result
+Product name, SKU, HSN, unit, price and tax rate are stored on the order, so later changes to the product do not change existing orders.
+=== notes
+- Quantities follow the product's unit decimals (e.g. 0 decimals for pieces).
+- Inactive, archived or draft products cannot be ordered.

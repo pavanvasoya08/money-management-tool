@@ -161,6 +161,7 @@ php tests/run.php Gate    # filter by class name
 10. Run `php bin/console app:check` after every deployment.
 11. Marketplace integrations (Phase 8C): the PHP cURL extension, outgoing HTTPS to the marketplaces, `APP_URL` set to the public **https://** address (OAuth callbacks and webhooks), and the sync worker in cron, every minute:
    `* * * * * php /path/to/bin/console integrations:run >> /path/to/storage/logs/integrations.log 2>&1`
+12. Sales orders (Phase 9A): nothing extra to install. The same worker also turns validated marketplace imports into sales orders. Activate and configure the sales approval workflows (exception, confirmation threshold, modification, cancellation) in Control Center → Approval workflows, and review **Sales → Sales Settings** (order prefix, discount limit, rounding).
 
 ### Nginx example
 

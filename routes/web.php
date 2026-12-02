@@ -32,6 +32,9 @@ use App\Controllers\Product\ProductCatalogController;
 use App\Controllers\Product\ProductController;
 use App\Controllers\Product\ProductDetailController;
 use App\Controllers\Product\ProductReportController;
+use App\Controllers\Sales\SalesCustomerController;
+use App\Controllers\Sales\SalesImportController;
+use App\Controllers\Sales\SalesOrderController;
 use App\Controllers\Supplier\SupplierController;
 use App\Controllers\Supplier\SupplierDetailController;
 use App\Controllers\Supplier\SupplierReportController;
@@ -675,6 +678,55 @@ return static function (Router $r): void {
             $r->post('/integrations/{id}/archive', [$I, 'archive'], 'ecommerce.integrations.archive', $ic('manage_integrations'));
             $r->post('/integrations/{id}/sync', [$I, 'sync'], 'ecommerce.integrations.sync', $iv);
             $r->post('/integrations/{id}/schedule', [$I, 'saveSchedule'], 'ecommerce.integrations.schedule', $ic('manage_sync_jobs'));
+        });
+
+        // Phase 9A — sales order management (no invoices, dispatch, returns, refunds or settlements).
+        $r->group(['prefix' => 'sales'], static function (Router $r): void {
+            $O = SalesOrderController::class;
+            $C = SalesCustomerController::class;
+            $X = SalesImportController::class;
+            $s = static fn (string $a): array => ['can:sales_orders.' . $a];
+            $r->get('', [$O, 'dashboard'], 'sales.dashboard', $s('view_dashboard'));
+            $r->get('/orders', [$O, 'index'], 'sales.orders.index', $s('view'));
+            $r->get('/orders/export', [$O, 'export'], 'sales.orders.export', $s('export'));
+            $r->get('/orders/create', [$O, 'create'], 'sales.orders.create', $s('create'));
+            $r->post('/orders', [$O, 'store'], 'sales.orders.store', $s('create'));
+            $r->get('/orders/{id}', [$O, 'show'], 'sales.orders.show', $s('view'));
+            $r->get('/orders/{id}/edit', [$O, 'edit'], 'sales.orders.edit', $s('edit_draft'));
+            $r->post('/orders/{id}', [$O, 'update'], 'sales.orders.update', $s('edit_draft'));
+            $r->get('/orders/{id}/change', [$O, 'changeForm'], 'sales.orders.change', $s('edit_confirmed'));
+            $r->post('/orders/{id}/change', [$O, 'change'], 'sales.orders.change.store', $s('edit_confirmed'));
+            $r->post('/orders/{id}/confirm', [$O, 'confirm'], 'sales.orders.confirm', $s('confirm'));
+            $r->post('/orders/{id}/status', [$O, 'status'], 'sales.orders.status', $s('manage_status'));
+            $r->post('/orders/{id}/payment', [$O, 'payment'], 'sales.orders.payment', $s('manage_status'));
+            $r->post('/orders/{id}/hold', [$O, 'hold'], 'sales.orders.hold', $s('hold'));
+            $r->post('/orders/{id}/release-hold', [$O, 'releaseHold'], 'sales.orders.release-hold', $s('release_hold'));
+            $r->post('/orders/{id}/cancel', [$O, 'cancel'], 'sales.orders.cancel', $s('cancel'));
+            $r->post('/orders/{id}/reopen', [$O, 'reopen'], 'sales.orders.reopen', $s('edit_draft'));
+            $r->post('/orders/{id}/allocations/{item}', [$O, 'allocate'], 'sales.orders.allocate', $s('manage_warehouse_allocation'));
+            $r->post('/orders/{id}/reserve', [$O, 'reserve'], 'sales.orders.reserve', $s('reserve_stock'));
+            $r->post('/orders/{id}/release', [$O, 'release'], 'sales.orders.release', $s('release_reservation'));
+            $r->post('/orders/{id}/notes', [$O, 'note'], 'sales.orders.notes', $s('view'));
+            $r->post('/orders/{id}/documents', [$O, 'upload'], 'sales.orders.documents', $s('manage_documents'));
+            $r->get('/documents/{doc}', [$O, 'document'], 'sales.documents.show', $s('view'));
+            $r->post('/documents/{doc}/archive', [$O, 'archiveDocument'], 'sales.documents.archive', $s('manage_documents'));
+
+            $r->get('/customers', [$C, 'index'], 'sales.customers.index', $s('view_customer_details'));
+            $r->get('/customers/create', [$C, 'create'], 'sales.customers.create', $s('manage_customers'));
+            $r->post('/customers', [$C, 'store'], 'sales.customers.store', $s('manage_customers'));
+            $r->get('/customers/{id}', [$C, 'show'], 'sales.customers.show', $s('view_customer_details'));
+            $r->get('/customers/{id}/addresses', [$C, 'addresses'], 'sales.customers.addresses', $s('view'));
+            $r->get('/customers/{id}/edit', [$C, 'edit'], 'sales.customers.edit', $s('manage_customers'));
+            $r->post('/customers/{id}', [$C, 'update'], 'sales.customers.update', $s('manage_customers'));
+            $r->post('/customers/{id}/address', [$C, 'address'], 'sales.customers.address', $s('manage_customers'));
+            $r->post('/customers/{id}/merge', [$C, 'merge'], 'sales.customers.merge', $s('manage_customers'));
+
+            $r->get('/imports', [$X, 'index'], 'sales.imports.index', $s('view_import_errors'));
+            $r->post('/imports/run', [$X, 'run'], 'sales.imports.run', $s('import_marketplace_orders'));
+            $r->post('/imports/errors/{id}/retry', [$X, 'retry'], 'sales.imports.retry', $s('retry_import'));
+            $r->post('/imports/errors/{id}/ignore', [$X, 'ignore'], 'sales.imports.ignore', $s('retry_import'));
+            $r->get('/settings', [$X, 'settings'], 'sales.settings', $s('view'));
+            $r->post('/settings', [$X, 'saveSettings'], 'sales.settings.save', ['can:settings.edit']);
         });
 
         $r->group(['prefix' => 'help'], static function (Router $r): void {

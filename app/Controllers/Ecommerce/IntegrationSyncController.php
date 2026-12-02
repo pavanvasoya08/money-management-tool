@@ -182,7 +182,7 @@ final class IntegrationSyncController extends Controller
         $this->integration((int) $o['integration_id']);
         $ok = $svc->revalidate($o);
         return $this->redirectRoute('ecommerce.integrations.orders.show', ['order' => $o['id']])
-            ->with($ok ? 'success' : 'error', $ok ? 'The order now passes validation and waits for order management (Phase 9).' : 'The order still needs review — see the reasons below.');
+            ->with($ok ? 'success' : 'error', $ok ? 'The order now passes validation. It becomes a sales order on the next import run (Sales → Order Imports).' : 'The order still needs review — see the reasons below.');
     }
 
     public function ignoreOrder(Request $request, string $order): Response

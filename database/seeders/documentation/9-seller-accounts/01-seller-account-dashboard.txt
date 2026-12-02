@@ -16,6 +16,6 @@ Go to **E-commerce → Seller Account Dashboard**. Filter by platform, status or
 === result
 You can see at a glance which accounts are ready, which wait for approval and what needs fixing.
 === notes
-- There are **no orders, sales or revenue** here — those arrive with Phase 9. Nothing is estimated.
+- There are **no orders, sales or revenue** here. Orders of each account are in **Sales → Sales Orders** (filter by seller account). Nothing is estimated.
 - **Connected** counts only verified marketplace connections, which need the Phase 8C integrations, so it stays at zero for now.
 - The expiry warning period is set in **Seller Account Settings** (30 days by default).

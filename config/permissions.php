@@ -47,6 +47,8 @@ return [
             'is_super_admin' => false,
             'grants' => [
                 'dashboard.view',
+                // Phase 9A: order values and tax breakdowns, read-only; customer contact details stay hidden.
+                'sales_orders.view_dashboard', 'sales_orders.view', 'sales_orders.view_all', 'sales_orders.view_customer_details', 'sales_orders.export', 'sales_orders.view_history',
                 'expenses.view', 'expenses.view_assigned', 'expenses.create', 'expenses.edit', 'expenses.export',
                 'purchases.view', 'purchases.view_assigned', 'purchases.create',
                 'accounting.view', 'accounting.view_assigned', 'accounting.create', 'accounting.export',
@@ -82,7 +84,12 @@ return [
             'is_super_admin' => false,
             'grants' => [
                 'dashboard.view', 'users.view', 'users.view_all', 'users.view_login_history', 'activity_logs.view',
-                'sales_orders.view', 'sales_orders.view_assigned', 'sales_orders.create', 'sales_orders.edit',
+                // Phase 9A: run orders of assigned seller accounts and orders they created. No approvals, overrides, sensitive customer fields or reservation release.
+                'sales_orders.view_dashboard', 'sales_orders.view', 'sales_orders.view_own', 'sales_orders.view_assigned', 'sales_orders.create', 'sales_orders.edit_draft',
+                'sales_orders.confirm', 'sales_orders.manage_status', 'sales_orders.hold', 'sales_orders.release_hold', 'sales_orders.cancel', 'sales_orders.manage_customers',
+                'sales_orders.view_customer_details', 'sales_orders.manage_order_items', 'sales_orders.manage_discounts', 'sales_orders.manage_warehouse_allocation',
+                'sales_orders.reserve_stock', 'sales_orders.import_marketplace_orders', 'sales_orders.view_import_errors', 'sales_orders.manage_documents',
+                'sales_orders.export', 'sales_orders.view_history',
                 // Phase 3: partner directory only — no capital figures, no profit sharing.
                 'partners.view', 'partners.view_all',
                 // Phase 4: GST register, read-only.

@@ -2,7 +2,7 @@
 
 A secure, modular ERP for multi-partner e-commerce businesses, built on a lightweight custom PHP MVC framework (no Laravel/WordPress).
 
-**Current status: Phase 8C of 15 — marketplace integration & synchronization.**
+**Current status: Phase 9A of 15 — sales order management.**
 
 | | |
 |---|---|
@@ -18,6 +18,7 @@ A secure, modular ERP for multi-partner e-commerce businesses, built on a lightw
 - ✅ [Phase 4 report](docs/PHASE-4.md) — update steps, GST registrations, GSTIN validation, mappings, documents, approvals, reports, test results
 - ✅ [Phase 5 report](docs/PHASE-5.md) — **update steps (incl. `key:generate`)**, bank accounts, ledger, transfers, statements, CSV import, reconciliation, reports, test results
 - ✅ [Phase 7 report](docs/PHASE-7.md) — **update steps**, warehouses, locations, stock ledger, opening stock, inward/outward, transfers, adjustments, batches, serials, reservations, FIFO / weighted average, reports, test results
+- ✅ [Phase 9A report](docs/PHASE-9A.md) — **update steps**, customers, manual and marketplace orders, server-side pricing and GST, statuses, approvals, stock reservation, cancellation, imports and exceptions, test results
 - ✅ [Phase 8C report](docs/PHASE-8C.md) — **update steps (cron worker, HTTPS, APP_URL)**, Shopify / WooCommerce / Amazon SP-API adapters, authorization, mapping, inventory and order sync, webhooks, jobs and retries, test results
 - ✅ [Phase 8B report](docs/PHASE-8B.md) — **update steps (incl. `key:generate --credentials`)**, seller accounts, mappings and defaults, encrypted credentials and rotation, user assignments, activation approval, test results
 - ✅ [Phase 8A report](docs/PHASE-8A.md) — **update steps**, platform master, categories, configuration and capabilities, GST / business / warehouse mappings, documents, notes, history, test results
@@ -143,9 +144,20 @@ Open http://127.0.0.1:8000 and sign in.
 - **Order sync:** idempotent, validated imports with encrypted buyer data and raw payloads, waiting in a pending-import queue for the Phase 9 ingestion interface.
 - **Webhooks, jobs and errors:** signed, deduplicated webhooks; background jobs via cron with locks, cancel, retry and recovery; a failed-sync queue, retry management, logs with filters and export.
 
+## What Phase 9A adds
+
+- **One sales order system** for manual, marketplace, website, offline and other orders, using the existing platforms, seller accounts, GST registrations, warehouses, products and variants.
+- **Customers:** individuals, businesses, marketplace buyers and guests with several billing / shipping addresses, GSTIN checks, a configurable duplicate check and merge only after confirmation; contact data masked by permission.
+- **Orders:** item snapshots (name, SKU, HSN, unit, price, tax), line and order discounts, shipping and other charges, rounding — all recalculated on the server with exact decimal arithmetic; browser totals are ignored.
+- **Tax:** rates from the Phase 6 tax configuration, CGST + SGST or IGST by place of supply; missing configuration blocks confirmation until fixed or overridden with approval. Not a GST compliance engine.
+- **Statuses and approvals:** separate order, payment and fulfillment statuses with controlled transitions and full history; exception, high-value, modification and cancellation approvals with no self-approval.
+- **Stock:** confirming reserves stock through the Phase 7 reservations (multi-warehouse, never twice, released on cancellation) — no stock deduction and no second ledger.
+- **Marketplace imports:** validated Phase 8C imports become orders idempotently; unmapped SKUs and missing defaults go to an exception queue with retry; marketplace updates never overwrite ERP corrections.
+- **Dashboard and list:** counts and order value (never called revenue), channel and seller-account summaries, search, filters and masked CSV / Excel export.
+
 ## Help & User Guide
 
-An in-app manual for Phases 1–8C (136 guides, annotated screenshots, search, FAQs) is available to every signed-in user under **Help & User Guide**. Managing it uses the `documentation.*` permissions. See [docs/HELP-GUIDE.md](docs/HELP-GUIDE.md).
+An in-app manual for Phases 1–9A (148 guides, annotated screenshots, search, FAQs) is available to every signed-in user under **Help & User Guide**. Managing it uses the `documentation.*` permissions. See [docs/HELP-GUIDE.md](docs/HELP-GUIDE.md).
 
 ## Commands
 
@@ -165,4 +177,4 @@ php tests/run.php [filter]              # automated tests (needs pdo_sqlite + cu
 1. Project setup & authentication ✅
 2. Super Admin complete control system ✅
 3. Partner management & capital ✅
-4. GST registrations ✅ · 5. Bank accounts ✅ · 6. Products & suppliers ✅ · 7. Inventory ✅ · 8. **E-commerce platforms** (8A platform master ✅, 8B seller accounts ✅, 8C integrations ✅ ← current) · 9. Sales & orders · 10. Returns, refunds & settlements · 11. Expenses & purchases · 12. Accounting · 13. GST & tax · 14. Dashboard & financial reports · 15. Automation, audit & deployment
+4. GST registrations ✅ · 5. Bank accounts ✅ · 6. Products & suppliers ✅ · 7. Inventory ✅ · 8. E-commerce platforms (8A platform master ✅, 8B seller accounts ✅, 8C integrations ✅) · 9. **Sales & orders** (9A sales order management ✅ ← current, 9B fulfillment & invoices, 9C delivery) · 10. Returns, refunds & settlements · 11. Expenses & purchases · 12. Accounting · 13. GST & tax · 14. Dashboard & financial reports · 15. Automation, audit & deployment

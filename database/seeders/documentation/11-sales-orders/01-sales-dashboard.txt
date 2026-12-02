@@ -1,0 +1,24 @@
+title: The sales dashboard
+slug: sales-dashboard
+section: Sales orders
+featured: yes
+keywords: sales dashboard orders today this month draft pending confirmed processing on hold cancelled order value discounts tax shipping channel seller account
+related: order-details, order-reports
+summary: Count and value of orders from every channel, filtered your way — without calling order value revenue.
+=== what
+**Sales → Sales Dashboard** shows all orders you may see: how many there are (total, today, this month) and how many are in each status, plus the quantity, order value, discounts, tax and shipping of the orders that are not cancelled or rejected. Below are the figures per channel and per seller account, the payment statuses recorded on orders and the latest orders.
+=== why
+It answers "what came in and where does it stand?" for manual, marketplace, website and offline orders in one place.
+=== who
+Anyone with **sales_orders.view_dashboard**. You only see orders in your record scope (all, your own, or the seller accounts assigned to you). Amounts follow the *order amount* field rule — users who may not see amounts get a masked value.
+=== step: Filter the dashboard | so-dashboard
+Filter by dates, source, platform, seller account, GST registration, warehouse, customer and the order, payment and fulfillment statuses. Every tile opens the order list with the same filter. The yellow bar lists drafts that need a tax review, orders waiting for approval and open import exceptions.
+=== step: Read the channel figures | so-dashboard-channels
+*By channel* and *By seller account* show order count and value. *Payment status* is only what was recorded on the orders.
+=== result
+Figures come only from saved orders. Cancelled and rejected orders are counted in their status tiles but left out of the value totals.
+=== notes
+- **Order value is not revenue.** Invoiced amounts appear once invoices exist (Phase 9B); paid and outstanding amounts need payment records, which come in later phases.
+- *Dispatched* counts orders marked fulfilled by dispatch (Phase 9B) and *Delivered* shows a dash until delivery tracking exists.
+=== mistakes
+- Reading the order value as sales revenue or profit.

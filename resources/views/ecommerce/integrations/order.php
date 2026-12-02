@@ -18,7 +18,7 @@ $cur = (string) $o['currency'];
         <dl class="detail-stack">
             <div><dt>Status</dt><dd><?= V::order((string) $o['import_status']) ?></dd></div>
             <div><dt>Idempotency key</dt><dd class="text-mono small fw-normal text-break"><?= e($o['idempotency_key']) ?></dd></div>
-            <div><dt>Order management (Phase 9)</dt><dd class="fw-normal small"><?= $o['ingestion_ref'] ? e($o['ingestion_ref']) : 'Not installed yet — the order waits in this queue.' ?></dd></div>
+            <div><dt>Sales order</dt><dd class="fw-normal small"><?= $o['ingestion_ref'] ? e($o['ingestion_ref']) : ($o['import_status'] === 'pending_ingestion' ? 'Not created yet — run Sales → Order Imports.' : '—') ?></dd></div>
         </dl>
         <?php if ($o['import_status'] !== 'ingested' && $o['import_status'] !== 'ignored'): ?><div class="d-grid gap-2 mt-3">
             <form method="post" action="<?= e(route('ecommerce.integrations.orders.revalidate', ['order' => $o['id']])) ?>"><?= csrf_field() ?><button class="btn btn-light w-100" type="submit"><i data-lucide="refresh-cw" class="icon-sm"></i>Check again (after mapping SKUs)</button></form>
