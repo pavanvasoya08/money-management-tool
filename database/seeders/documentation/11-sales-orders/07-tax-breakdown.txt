@@ -17,4 +17,4 @@ When a product has no tax configuration, the place of supply is unknown or the c
 Each line keeps a copy of its tax rate and split, so later rate changes do not alter saved orders.
 === notes
 - Rates are never hard-coded.
-- This is the order's tax estimate, **not a GST invoice or a compliance check** — invoices come in Phase 9B and GST compliance in Phase 13.
+- This is the order's tax estimate, **not a GST invoice or a compliance check** — the GST invoice is created from the order's Invoices tab, and GST filing is Phase 13.

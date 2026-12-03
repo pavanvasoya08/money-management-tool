@@ -399,3 +399,22 @@ details.card > summary::-webkit-details-marker { display: none; }
 .capability-table select { min-width: 8.5rem; }
 .capability-table input { min-width: 10rem; }
 .placeholder-panel { border: 1px dashed var(--ui-border); border-radius: 12px; padding: 1.5rem; background: var(--ui-fill); }
+
+/* Phase 9B — printable picking lists and package labels */
+.print-body { background: #fff; }
+.print-sheet { max-width: 900px; margin: 24px auto; padding: 0 16px; color: #111827; }
+.print-sheet table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.print-sheet th, .print-sheet td { border: 1px solid #d1d5db; padding: 6px 8px; text-align: left; vertical-align: top; }
+.print-sheet .tick { width: 22px; height: 22px; border: 1.5px solid #6b7280; display: inline-block; border-radius: 3px; }
+@media print { .print-sheet .no-print { display: none !important; } .print-sheet { margin: 0; } }
+.qty-ladder { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.qty-ladder > div { background: var(--surface-2, #f8fafc); border-radius: 8px; padding: 6px 8px; }
+.qty-ladder .k { font-size: 11px; color: var(--text-muted, #64748b); display: block; }
+.qty-ladder .v { font-weight: 600; }
+@media (max-width: 768px) { .qty-ladder { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.qty-col { min-width: 8rem; }
+.rate-input { max-width: 6rem; }
+.label-sheet .label { border: 1.5px dashed #6b7280; border-radius: 6px; padding: 14px; margin-bottom: 16px; page-break-inside: avoid; }
+.label-sheet .awb { font-family: ui-monospace, monospace; font-size: 22px; letter-spacing: 2px; }
+.item-col { min-width: 12rem; }
+.loc-col { min-width: 7.5rem; }

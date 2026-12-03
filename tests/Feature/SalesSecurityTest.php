@@ -84,7 +84,7 @@ final class SalesSecurityTest extends HttpTestCase
             }
         }
         $this->assertContains('not revenue', $b->get('/sales')['body']);
-        $this->assertContains('Phase 9B', $b->get('/sales/orders/' . $this->confirmed . '?tab=fulfillment')['body']);
+        $this->assertContains('Create picking list', $b->get('/sales/orders/' . $this->confirmed . '?tab=fulfillment')['body']);
         $this->assertContains('9876543210', $b->get('/sales/customers/' . $this->customer)['body'], 'super admin sees contact data');
         $csv = $b->get('/sales/orders/export');
         $this->assertSame(200, $csv['status']);

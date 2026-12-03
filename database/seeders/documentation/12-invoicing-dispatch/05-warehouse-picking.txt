@@ -1,0 +1,27 @@
+title: Warehouse picking
+slug: warehouse-picking
+section: Fulfillment
+featured: yes
+keywords: picking list pick picker location batch expiry fefo serial sku scan verify short pick discrepancy assign warehouse operator
+related: packing, partial-fulfillment, stock-reservation
+summary: Turn reserved order lines into a picking list, pick by location, confirm quantities, batches and serials, then verify.
+=== what
+A picking list (PK-000001) is made for one order in one warehouse from its reserved stock. Each line suggests the location and batch to take, following the inventory removal policy (first-expiry-first-out for batches, otherwise first-in-first-out). Lists move through **Open → Picking → Picked / Partially picked → Verified**.
+=== who
+- Seeing lists needs **sales_fulfillment.view**; warehouse operators see only the warehouses assigned to them.
+- **create_picking** makes lists, **assign_picking** assigns a picker, **confirm_picking** records and verifies picks. A list assigned to someone is picked by that person.
+=== prerequisites
+The order is confirmed and its stock is reserved in that warehouse.
+=== step: Find work | ff-dashboard
+**Fulfillment & Dispatch → Fulfillment** shows reserved orders waiting to be picked, open lists and packed goods. **Create picking list** makes the list (also from the order's Picking tab).
+=== step: Open your lists | ff-picking-list
+**Picking Lists** — filter by status or warehouse, or tick *Assigned to me*. **Print list** gives a paper list with tick boxes.
+=== step: Pick | ff-picking
+Lines are sorted by shelf location. Enter what you actually took, choose the batch, type the serial numbers (one per unit) and scan or type the SKU to confirm it is the right product. If you take less than required, give the reason. Save.
+=== result
+**Verify pick** closes the list so the goods can be packed. A short pick needs the *Fulfillment discrepancy* approval first. Picking does not move stock — stock stays reserved until the dispatch is confirmed.
+=== notes
+- Expired or on-hold batches are refused. If an expired batch must go, tick *Expired batch — request exception*; it needs the *Expired batch dispatch override* approval.
+- A serial already on another open list is refused.
+=== mistakes
+- Leaving the picked quantity at 0 and verifying — record the pick first.

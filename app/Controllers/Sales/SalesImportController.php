@@ -60,18 +60,18 @@ final class SalesImportController extends SalesBaseController
 
     public function settings(Request $request): Response
     {
-        $defs = array_filter(SettingsService::definitions(), static fn ($d) => $d['group'] === 'sales');
+        $defs = array_filter(SettingsService::definitions(), static fn ($d) => in_array($d['group'], ['sales', 'sales_invoicing'], true));
         $values = [];
         foreach (array_keys($defs) as $k) {
             $values[$k] = App::settings()->get($k);
         }
         return $this->view('sales/settings', ['title' => 'Sales settings', 'breadcrumbs' => self::CRUMB + ['Settings' => null], 'defs' => $defs, 'values' => $values,
-            'workflows' => App::db()->select("SELECT id, workflow_key, name, is_active FROM approval_workflows WHERE workflow_key LIKE 'sales_order%' ORDER BY id")]);
+            'workflows' => App::db()->select("SELECT id, workflow_key, name, is_active FROM approval_workflows WHERE workflow_key LIKE 'sales_%' ORDER BY id")]);
     }
 
     public function saveSettings(Request $request): Response
     {
-        App::settings()->update($request->all(), (int) $this->user()['id'], ['sales']);
+        App::settings()->update($request->all(), (int) $this->user()['id'], ['sales', 'sales_invoicing']);
         return $this->back(route('sales.settings'), 'Sales settings saved.');
     }
 

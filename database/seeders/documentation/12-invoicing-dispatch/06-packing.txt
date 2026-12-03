@@ -1,0 +1,19 @@
+title: Packing orders
+slug: packing
+section: Fulfillment
+featured: no
+keywords: package pack box weight dimensions package reference label photo images multiple packages partial packing confirm unpack
+related: warehouse-picking, dispatch, partial-fulfillment
+summary: Pack verified picks into one or more packages with type, weight and dimensions, then confirm them for dispatch.
+=== what
+A package (PKG-000001) holds picked items of one order from one warehouse, with package number, type (box, envelope, pouch, pallet, crate), weight, dimensions, contents, packing date, packed by and notes. An order can have many packages, and you may pack only part of what was picked.
+=== who
+**sales_fulfillment.manage_packing** creates and edits packages; **confirm_packing** confirms them.
+=== step: See what is packed | ff-packing
+**Fulfillment & Dispatch → Packing** lists verified picks waiting to be packed and every package. **New package** opens the packing form with what is still available to pack.
+=== step: Fill and confirm the package | ff-package
+Enter the quantities that go in (0 leaves a line out), type, weight and dimensions. Attach photos if useful. **Confirm packed** when it is sealed — then it can be dispatched. **Unpack** (with a reason) returns its items to the packable quantity while it is not on a dispatch.
+=== result
+Confirmed packages appear under *Packed — waiting for dispatch* and on the order's Packing tab. Packing never moves stock.
+=== notes
+- **Package labels** on a dispatch print one label per package with sender, recipient, AWB and package number.

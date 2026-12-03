@@ -1,0 +1,22 @@
+title: Invoice numbering and series
+slug: invoice-numbering
+section: Invoicing
+featured: no
+keywords: invoice number series prefix suffix financial year fy reset sequence gstin padding duplicate concurrency approval
+related: invoice-generation, invoice-cancellation
+summary: Each GSTIN has its own numbering series per financial year; numbers are given at posting and never reused.
+=== what
+**Invoicing → Invoice Series** holds the numbering series. Each series belongs to one GSTIN and one document type (tax invoice or bill of supply) and has a prefix, a suffix, a number of digits, a start number and a restart rule (every financial year, 1 April, or never). `{FY}` and `{FY2}` in the prefix or suffix become 2026-27 and 2627. Example: `MHS/{FY2}/` with 4 digits gives **MHS/2627/0001**.
+=== why
+GST requires consecutive, unique invoice numbers per GSTIN and financial year, at most 16 characters of letters, digits, “/” and “-”.
+=== who
+Only users with **sales_invoices.manage_numbering** see and change series.
+=== step: Set up a series | iv-series
+Choose the GSTIN, name the series, enter prefix, suffix and digits, and mark it as the default for that GSTIN. The list shows the next number each series will give and how many invoices it has posted. **Counters** show the last number used per financial year.
+=== result
+A number is taken only when an approved invoice is **posted**, inside a database transaction with a lock on the counter, so two people posting at the same moment get different numbers. A posted number is never reused — not even after cancellation.
+=== notes
+- Changing the prefix, suffix, digits, restart rule or start number of a series that already posted invoices needs the *Invoice numbering change* approval and a reason. It applies to new numbers only. Every change is kept in the series history.
+- There is no single global sequence: two GSTINs number independently.
+=== mistakes
+- A prefix so long that the number exceeds 16 characters — the series is refused.

@@ -110,7 +110,7 @@ $line = function (array $l, string $n, bool $template = false) use ($itemOptions
         <div class="col-6 col-md-2"><label class="form-label" for="shipping_charges">Shipping (₹)</label><input class="form-control<?= invalid('shipping_charges') ?>" id="shipping_charges" name="shipping_charges" value="<?= e((string) old('shipping_charges', $money('shipping_charges'))) ?>" inputmode="decimal"><?= $err('shipping_charges') ?></div>
         <div class="col-6 col-md-2"><label class="form-label" for="other_charges">Other charges (₹)</label><input class="form-control<?= invalid('other_charges') ?>" id="other_charges" name="other_charges" value="<?= e((string) old('other_charges', $money('other_charges'))) ?>" inputmode="decimal"><?= $err('other_charges') ?></div>
         <div class="col-md-2"><label class="form-label" for="other_charges_label">Charge label</label><input class="form-control" id="other_charges_label" name="other_charges_label" value="<?= $v('other_charges_label') ?>" maxlength="100" placeholder="e.g. Packing"></div>
-        <div class="col-12"><p class="form-text mb-0">Shipping and other charges are added without tax in Phase 9A. GST invoices and their exact charge taxation come with Phase 9B / 13.</p></div>
+        <div class="col-12"><p class="form-text mb-0">Shipping and other charges are added without tax in Phase 9A. The order's charges go onto its first invoice; GST compliance checks are Phase 13.</p></div>
     </div></div>
 
     <div class="card app-card mb-4"><div class="card-header">Notes</div><div class="card-body row g-3">

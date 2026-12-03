@@ -1,10 +1,13 @@
 <?php
 /**
- * Sales order page: summary card with the actions allowed for the status and the user, and tabs.
- * Fulfillment and Invoices are Phase 9B — those tabs say so and show no data or buttons.
+ * Sales order page: summary card with the actions allowed for the status and the user, and tabs. Invoices,
+ * picking, packing, dispatch and shipment tracking (Phase 9B) are tabs of the order; each needs its own permission.
  * @var array<string, mixed> $o @var string $tab @var list<array<string, mixed>> $items @var array<string, mixed> $calc
  */
 use App\Controllers\Sales\SalesOrderController;
+use App\Services\Sales\DispatchService;
+use App\Services\Sales\FulfillmentService;
+use App\Services\Sales\InvoiceService;
 use App\Services\Sales\SalesDocumentService;
 use App\Services\Sales\SalesOrderImportService;
 use App\Services\Sales\SalesOrderService;
@@ -33,7 +36,8 @@ $reasonForm = static fn (string $routeName, string $summary, string $icon, strin
     <div class="col-xl-4 col-xxl-3">
         <div class="card app-card profile-card">
             <div class="profile-top"><span class="avatar avatar-xl tone-blue" aria-hidden="true"><i data-lucide="receipt"></i></span>
-                <div class="min-w-0"><h1 class="product-title text-mono"><?= e($o['order_number']) ?></h1><div class="sub d-flex flex-wrap gap-1"><?= SalesView::status($st) ?> <?= SalesView::payment((string) $o['payment_status']) ?> <?= SalesView::fulfillment((string) $o['fulfillment_status']) ?></div></div></div>
+                <div class="min-w-0"><h1 class="product-title text-mono"><?= e($o['order_number']) ?></h1><div class="sub d-flex flex-wrap gap-1"><?= SalesView::status($st) ?> <?= SalesView::payment((string) $o['payment_status']) ?> <?= SalesView::fulfillment((string) $o['fulfillment_status']) ?></div>
+                    <?php if (!in_array((string) ($o['fulfillment_stage'] ?? 'not_started'), ['not_started', 'cancelled'], true)): ?><div class="small text-secondary mt-1">Stage: <?= e(FulfillmentService::STAGES[$o['fulfillment_stage']] ?? $o['fulfillment_stage']) ?></div><?php endif; ?></div></div>
             <dl class="detail-stack">
                 <div><dt>Total</dt><dd class="fs-5 fw-semibold"><?= $amt($o['grand_total']) ?></dd></div>
                 <div><dt>Source</dt><dd><?= e(SalesOrderService::SOURCES[$o['order_source']] ?? $o['order_source']) ?><?php if ($o['platform_name']): ?><span class="d-block small"><?= e($o['platform_name'] . ($o['account_name'] ? ' · ' . $o['account_name'] : '')) ?></span><?php endif; ?></dd></div>
@@ -57,6 +61,9 @@ $reasonForm = static fn (string $routeName, string $summary, string $icon, strin
                 <?php if (in_array($st, ['confirmed', 'processing', 'ready_for_fulfillment'], true) && can($M . 'hold')): ?><?= $reasonForm('sales.orders.hold', 'Put on hold', 'circle-pause', 'The order stops moving; its stock stays reserved.', 'Put on hold') ?><?php endif; ?>
                 <?php if ($st === 'on_hold' && can($M . 'release_hold')): ?><?= $post('sales.orders.release-hold', 'Release hold', 'circle-play') ?><?php endif; ?>
                 <?php if ($open && can($M . 'edit_confirmed') && $o['approval_stage'] === null && (string) setting('sales_confirmed_edit_policy', 'approval') === 'approval'): ?><a class="btn btn-light w-100" href="<?= e(route('sales.orders.change', ['id' => $id])) ?>"><i data-lucide="file-pen-line"></i>Request change</a><?php endif; ?>
+                <?php if (in_array($st, InvoiceService::ELIGIBLE_ORDER, true) && $uninvoiced && can('sales_invoices.create') && $o['tax_status'] !== 'review_required'): ?><a class="btn btn-light w-100" href="<?= e(route('sales.invoices.create', ['order' => $id])) ?>"><i data-lucide="file-plus"></i>Create invoice</a><?php endif; ?>
+                <?php if (in_array($st, FulfillmentService::FULFILLABLE, true) && can('sales_fulfillment.view')): ?><a class="btn btn-light w-100" href="<?= e($tabUrl('picking')) ?>"><i data-lucide="clipboard-list"></i>Pick &amp; pack</a><?php endif; ?>
+                <?php if (in_array($st, FulfillmentService::FULFILLABLE, true) && can('sales_dispatch.create_dispatch')): ?><a class="btn btn-light w-100" href="<?= e(route('sales.dispatches.create', ['order' => $id])) ?>"><i data-lucide="truck"></i>Create dispatch</a><?php endif; ?>
                 <?php if (!in_array($st, ['cancelled', 'fulfilled', 'partially_fulfilled'], true) && can($M . 'cancel') && $o['approval_stage'] !== 'cancellation'): ?>
                     <?= $reasonForm('sales.orders.cancel', 'Cancel order', 'circle-x', $open ? 'A confirmed order is cancelled after the cancellation approval. Reservations are then released. No refund is created and nothing is deleted.' : 'The order is kept with its history; nothing is deleted.', 'Cancel order', 'reason', 'text-danger') ?>
                 <?php endif; ?>
@@ -71,7 +78,7 @@ $reasonForm = static fn (string $routeName, string $summary, string $icon, strin
         <?php if ((int) $o['external_cancelled'] && !in_array($st, ['cancelled', 'rejected'], true)): ?><div class="alert alert-warning small"><i data-lucide="store" class="icon-sm"></i> The marketplace reports this order as cancelled. Cancel it here if that is right — the ERP order was not changed automatically.</div><?php endif; ?>
         <?php if ($st === 'cancelled'): ?><div class="alert alert-secondary small"><i data-lucide="circle-x" class="icon-sm"></i> Cancelled <?= e(format_datetime($o['cancelled_at'])) ?><?= $o['cancelled_by_name'] ? ' by ' . e($o['cancelled_by_name']) : '' ?>: <?= e($o['cancel_reason'] ?? '') ?>. Reservations were released; no refund was created.</div><?php endif; ?>
         <div class="card app-card tabs-card">
-            <ul class="nav app-tabs" role="tablist"><?php foreach (SalesOrderController::TABS as $key => $label): if ($key === 'history' && !can($M . 'view_history')) { continue; } ?>
+            <ul class="nav app-tabs" role="tablist"><?php foreach (SalesOrderController::TABS as $key => $label): if (isset(SalesOrderController::TAB_PERMISSIONS[$key]) && !can(SalesOrderController::TAB_PERMISSIONS[$key])) { continue; } ?>
                 <li class="nav-item"><a class="nav-link <?= $tab === $key ? 'active' : '' ?>" href="<?= e($tabUrl($key)) ?>" <?= $tab === $key ? 'aria-current="page"' : '' ?>><?= e($label) ?><?= $key === 'items' ? ' <span class="tab-count">' . count($items) . '</span>' : '' ?></a></li>
             <?php endforeach; ?></ul>
             <div class="tab-body">
@@ -104,6 +111,11 @@ $reasonForm = static fn (string $routeName, string $summary, string $icon, strin
             <?php endif; ?>
         </div>
     </div>
+
+    <h2 class="h6 mt-4">Quantities</h2>
+    <?php foreach ($quantities as $q): ?><div class="mb-2"><div class="small fw-semibold mb-1"><?= (int) $q['item']['line_no'] ?>. <?= e($q['item']['product_name']) ?> <span class="text-mono text-secondary fw-normal"><?= e($q['item']['sku'] ?? '') ?></span></div>
+        <div class="qty-ladder"><?php foreach (['ordered' => 'Ordered', 'reserved' => 'Reserved', 'picked' => 'Picked', 'packed' => 'Packed', 'dispatched' => 'Dispatched', 'delivered' => 'Delivered', 'pending' => 'Pending'] as $k => $l): ?><div><span class="k"><?= e($l) ?></span><span class="v"><?= e(Qty::format($q[$k])) ?></span></div><?php endforeach; ?></div></div><?php endforeach; ?>
+    <p class="small text-secondary mt-2 mb-0">Pending = ordered − dispatched. Reserved is stock still held for the order; it falls as goods are dispatched. An order counts as fulfilled only when everything is dispatched.</p>
 
 <?php elseif ($tab === 'customer'): ?>
     <?php if (empty($customer)): ?><?= $view->partial('partials/empty', ['icon' => 'user-round', 'text' => 'No customer on this order yet.']) ?><?php else: ?>
@@ -161,7 +173,7 @@ $reasonForm = static fn (string $routeName, string $summary, string $icon, strin
                 <?php foreach ($items as $i): ?><tr><td><?= (int) $i['line_no'] ?></td><td class="small"><?= e(['config' => 'Tax configuration', 'override' => 'Override: ' . ($i['tax_override_reason'] ?? ''), 'missing' => 'Missing configuration'][$i['tax_source']] ?? $i['tax_source']) ?><span class="d-block text-secondary"><?= e(ucfirst(str_replace('_', ' ', (string) $i['tax_applicability']))) ?> · price <?= e($i['price_inclusion']) ?> of tax</span></td>
                     <td class="small"><?php foreach ($taxes[(int) $i['id']] ?? [] as $x): ?><?= e(strtoupper($x['tax_type'])) ?> <?= SalesView::rate($x['rate']) ?> = <?= $amt($x['amount']) ?><br><?php endforeach; ?><?= empty($taxes[(int) $i['id']]) ? '—' : '' ?></td><td class="text-end"><?= $amt($i['tax_amount']) ?></td></tr><?php endforeach; ?>
             </tbody></table></div>
-            <p class="small text-secondary mt-3 mb-0"><i data-lucide="info" class="icon-sm"></i> Amounts are calculated with exact decimal arithmetic and rounded to the paisa per line<?= ($calc['rounding'] ?? '') === 'nearest_rupee' ? '; the total is rounded to the rupee' : '' ?>. This is the order's tax estimate from the Phase 6 tax configuration — it is not a GST invoice or a compliance check (Phase 9B / 13).</p>
+            <p class="small text-secondary mt-3 mb-0"><i data-lucide="info" class="icon-sm"></i> Amounts are calculated with exact decimal arithmetic and rounded to the paisa per line<?= ($calc['rounding'] ?? '') === 'nearest_rupee' ? '; the total is rounded to the rupee' : '' ?>. This is the order's tax estimate from the Phase 6 tax configuration — the GST invoice is created from the Invoices tab; GST filing is Phase 13.</p>
         </div>
     </div>
 
@@ -195,11 +207,10 @@ $reasonForm = static fn (string $routeName, string $summary, string $icon, strin
             <form method="post" action="<?= e(route('sales.orders.release', ['id' => $id])) ?>" class="inline-edit-body"><?= csrf_field() ?><p class="small text-secondary mb-2">The stock becomes free for other orders. The order itself is not changed.</p>
                 <input class="form-control form-control-sm mb-2" name="reason" placeholder="Reason (required)" required maxlength="255" aria-label="Reason"><button class="btn btn-sm btn-outline-secondary w-100" type="submit">Release</button></form></details><?php endif; ?>
     </div>
-    <p class="small text-secondary mt-3 mb-0"><i data-lucide="info" class="icon-sm"></i> Reservations use the inventory module's reservations — no separate stock is kept. Physical stock is only reduced at dispatch (Phase 9B).</p>
+    <p class="small text-secondary mt-3 mb-0"><i data-lucide="info" class="icon-sm"></i> Reservations use the inventory module's reservations — no separate stock is kept. Physical stock is reduced only when a dispatch is confirmed.</p>
 
-<?php elseif ($tab === 'fulfillment' || $tab === 'invoices'): ?>
-    <?= $view->partial('partials/empty', ['icon' => $tab === 'fulfillment' ? 'truck' : 'file-text', 'text' => ($tab === 'fulfillment' ? 'Picking, packing and dispatch' : 'GST invoices') . ' are part of Phase 9B and are not available yet.']) ?>
-    <p class="small text-secondary text-center mb-0">Fulfillment status of this order: <?= SalesView::fulfillment((string) $o['fulfillment_status']) ?></p>
+<?php elseif ($tab === 'invoices' || $tab === 'picking' || $tab === 'packing' || $tab === 'dispatch' || $tab === 'tracking'): ?>
+    <?= $view->partial('sales/orders/_fulfillment_tabs', get_defined_vars()) ?>
 
 <?php elseif ($tab === 'documents'): ?>
     <?php if (can($M . 'manage_documents') && $st !== 'cancelled'): ?>

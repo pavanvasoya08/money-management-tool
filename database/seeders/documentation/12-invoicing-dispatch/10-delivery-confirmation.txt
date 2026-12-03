@@ -1,0 +1,22 @@
+title: Delivery confirmation
+slug: delivery-confirmation
+section: Dispatch
+featured: no
+keywords: delivered proof of delivery pod receiver name delivery date confirm document upload signed
+related: shipment-tracking, dispatch
+summary: Confirm that a shipment was delivered, with the date, receiver and proof of delivery.
+=== what
+A shipment is marked delivered only when a user confirms it. The confirmation stores the delivery date, receiver name, notes and, optionally, a proof-of-delivery file (photo, signed copy or PDF).
+=== who
+**sales_dispatch.confirm_delivery**. The receiver's name follows the *receiver details* field rule.
+=== step: Find shipments to confirm | ds-delivery
+**All Dispatches → Delivery confirmation** lists dispatched and failed shipments not yet confirmed.
+=== step: Confirm | ds-tracking-add
+In **Delivery confirmation** on the shipment page enter the delivery date (between the dispatch date and today), the receiver's name and notes, attach the proof and choose **Confirm delivery**.
+=== step: See the result | ds-detail
+The shipment shows *Delivered* with who confirmed it; the file is listed under Documents.
+=== result
+The dispatch and its items are delivered; when every shipment of an order is delivered, the order's stage becomes *Delivered*.
+=== notes
+- Nothing is ever marked delivered automatically.
+- Shipments returned to origin or lost cannot be confirmed as delivered.

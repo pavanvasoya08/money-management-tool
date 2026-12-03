@@ -38,6 +38,10 @@ final class SalesDashboardService
         foreach ($this->db->select("SELECT o.status, COUNT(*) AS n {$from} GROUP BY o.status", $p) as $r) {
             $byStatus[$r['status']] = (int) $r['n'];
         }
+        $stages = [];
+        foreach ($this->db->select("SELECT o.fulfillment_stage, COUNT(*) AS n {$from} AND o.status NOT IN ('cancelled', 'rejected') GROUP BY o.fulfillment_stage", $p) as $r) {
+            $stages[(string) $r['fulfillment_stage']] = (int) $r['n'];
+        }
         $live = " AND o.status NOT IN ('cancelled', 'rejected')";
         $t = $this->db->first("SELECT COALESCE(SUM(o.total_quantity), 0) AS qty, COALESCE(SUM(o.grand_total), 0) AS value, COALESCE(SUM(o.item_discount_total + o.order_discount_amount), 0) AS discount,
             COALESCE(SUM(o.tax_total), 0) AS tax, COALESCE(SUM(o.shipping_charges), 0) AS shipping, COUNT(*) AS n {$from}{$live}", $p);
@@ -46,7 +50,7 @@ final class SalesDashboardService
             $payments[$r['payment_status']] = ['n' => (int) $r['n'], 'value' => Money::fromDb($r['value'])];
         }
         return [
-            'counts' => $counts, 'status' => $byStatus,
+            'counts' => $counts, 'status' => $byStatus, 'stages' => $stages,
             'totals' => ['quantity' => $t['qty'], 'value' => Money::fromDb($t['value']), 'discount' => Money::fromDb($t['discount']), 'tax' => Money::fromDb($t['tax']),
                 'shipping' => Money::fromDb($t['shipping']), 'orders' => (int) $t['n']],
             'payments' => $payments,

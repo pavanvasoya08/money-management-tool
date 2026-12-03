@@ -1,0 +1,20 @@
+title: Shipment tracking
+slug: shipment-tracking
+section: Dispatch
+featured: no
+keywords: tracking status in transit out for delivery failed rto returned lost expected delivery manual update history courier link
+related: dispatch, delivery-confirmation
+summary: Record the courier's tracking updates by hand and follow every shipment's status.
+=== what
+Each dispatch has a shipment with a tracking status: Label created, Ready for pickup, Picked up, In transit, Out for delivery, Delivered, Delivery attempt failed, RTO initiated, Returned to origin, Lost or Cancelled. Every update is kept with its time, location, notes and who entered it.
+=== who
+**sales_dispatch.update_tracking** adds updates; everyone with **view** sees them for their warehouses.
+=== step: Follow all shipments | ds-tracking
+**All Dispatches → Tracking** lists the latest status of every shipment; filter by tracking status or provider.
+=== step: Add an update | ds-tracking-add
+Open the shipment, choose the status the courier reports, when it happened (your local time), the location and notes, and optionally a new expected date. A failed attempt, RTO or loss marks the dispatch as failed.
+=== result
+The order's Shipment tracking tab shows the same history. *Delivered* is not a tracking update — it is recorded with **Confirm delivery**.
+=== notes
+- Updates are copied from the courier's site or messages; **Open the courier's tracking page** uses the provider's link with the AWB. Nothing is fetched automatically.
+- Times cannot be in the future.

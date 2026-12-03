@@ -32,7 +32,10 @@ use App\Controllers\Product\ProductCatalogController;
 use App\Controllers\Product\ProductController;
 use App\Controllers\Product\ProductDetailController;
 use App\Controllers\Product\ProductReportController;
+use App\Controllers\Sales\DispatchController;
+use App\Controllers\Sales\FulfillmentController;
 use App\Controllers\Sales\SalesCustomerController;
+use App\Controllers\Sales\SalesInvoiceController;
 use App\Controllers\Sales\SalesImportController;
 use App\Controllers\Sales\SalesOrderController;
 use App\Controllers\Supplier\SupplierController;
@@ -726,6 +729,70 @@ return static function (Router $r): void {
             $r->post('/imports/errors/{id}/retry', [$X, 'retry'], 'sales.imports.retry', $s('retry_import'));
             $r->post('/imports/errors/{id}/ignore', [$X, 'ignore'], 'sales.imports.ignore', $s('retry_import'));
             $r->get('/settings', [$X, 'settings'], 'sales.settings', $s('view'));
+
+            // Phase 9B — invoices
+            $V = SalesInvoiceController::class;
+            $iv = static fn (string $a): array => ['can:sales_invoices.' . $a];
+            $r->get('/invoices', [$V, 'dashboard'], 'sales.invoices.dashboard', $iv('view_dashboard'));
+            $r->get('/invoices/all', [$V, 'index'], 'sales.invoices.index', $iv('view'));
+            $r->get('/invoices/export', [$V, 'export'], 'sales.invoices.export', $iv('export'));
+            $r->get('/invoices/create', [$V, 'create'], 'sales.invoices.create', $iv('create'));
+            $r->post('/invoices', [$V, 'store'], 'sales.invoices.store', $iv('create'));
+            $r->get('/invoices/series', [$V, 'series'], 'sales.invoices.series', $iv('manage_numbering'));
+            $r->post('/invoices/series', [$V, 'saveSeries'], 'sales.invoices.series.save', $iv('manage_numbering'));
+            $r->get('/invoices/templates', [$V, 'templates'], 'sales.invoices.templates', $iv('manage_templates'));
+            $r->post('/invoices/templates', [$V, 'saveTemplate'], 'sales.invoices.templates.save', $iv('manage_templates'));
+            $r->get('/invoices/{id}', [$V, 'show'], 'sales.invoices.show', $iv('view'));
+            $r->get('/invoices/{id}/edit', [$V, 'edit'], 'sales.invoices.edit', $iv('edit_draft'));
+            $r->post('/invoices/{id}', [$V, 'update'], 'sales.invoices.update', $iv('edit_draft'));
+            $r->post('/invoices/{id}/submit', [$V, 'submit'], 'sales.invoices.submit', $iv('create'));
+            $r->post('/invoices/{id}/post', [$V, 'post'], 'sales.invoices.post', $iv('post'));
+            $r->post('/invoices/{id}/cancel', [$V, 'cancel'], 'sales.invoices.cancel', $iv('cancel'));
+            $r->post('/invoices/{id}/reverse', [$V, 'reverse'], 'sales.invoices.reverse', $iv('reverse'));
+            $r->get('/invoices/{id}/pdf', [$V, 'pdf'], 'sales.invoices.pdf', $iv('download_pdf'));
+
+            // Phase 9B — picking and packing
+            $F = FulfillmentController::class;
+            $fu = static fn (string $a): array => ['can:sales_fulfillment.' . $a];
+            $r->get('/fulfillment', [$F, 'dashboard'], 'sales.fulfillment.dashboard', $fu('view'));
+            $r->get('/fulfillment/reports', [$F, 'reports'], 'sales.fulfillment.reports', $fu('view_reports'));
+            $r->get('/picking', [$F, 'picking'], 'sales.picking.index', $fu('view'));
+            $r->post('/orders/{id}/picking', [$F, 'createPicking'], 'sales.picking.create', $fu('create_picking'));
+            $r->get('/picking/{id}', [$F, 'showPicking'], 'sales.picking.show', $fu('view'));
+            $r->get('/picking/{id}/print', [$F, 'printPicking'], 'sales.picking.print', $fu('view'));
+            $r->post('/picking/{id}/pick', [$F, 'recordPick'], 'sales.picking.pick', $fu('confirm_picking'));
+            $r->post('/picking/{id}/verify', [$F, 'verify'], 'sales.picking.verify', $fu('confirm_picking'));
+            $r->post('/picking/{id}/assign', [$F, 'assign'], 'sales.picking.assign', $fu('assign_picking'));
+            $r->post('/picking/{id}/cancel', [$F, 'cancelPicking'], 'sales.picking.cancel', $fu('create_picking'));
+            $r->get('/packing', [$F, 'packing'], 'sales.packing.index', $fu('view'));
+            $r->get('/orders/{id}/packages/create', [$F, 'createPackage'], 'sales.packages.create', $fu('manage_packing'));
+            $r->post('/orders/{id}/packages', [$F, 'storePackage'], 'sales.packages.store', $fu('manage_packing'));
+            $r->get('/packages/{id}', [$F, 'showPackage'], 'sales.packages.show', $fu('view'));
+            $r->get('/packages/{id}/edit', [$F, 'editPackage'], 'sales.packages.edit', $fu('manage_packing'));
+            $r->post('/packages/{id}', [$F, 'updatePackage'], 'sales.packages.update', $fu('manage_packing'));
+            $r->post('/packages/{id}/confirm', [$F, 'confirmPackage'], 'sales.packages.confirm', $fu('confirm_packing'));
+            $r->post('/packages/{id}/cancel', [$F, 'cancelPackage'], 'sales.packages.cancel', $fu('manage_packing'));
+            $r->post('/packages/{id}/documents', [$F, 'uploadPackageDocument'], 'sales.packages.documents', $fu('manage_packing'));
+            $r->get('/fulfillment/documents/{doc}', [$F, 'document'], 'sales.fulfillment.document', $fu('view'));
+
+            // Phase 9B — dispatch, shipments, tracking, delivery, providers
+            $D = DispatchController::class;
+            $ds = static fn (string $a): array => ['can:sales_dispatch.' . $a];
+            $r->get('/dispatch', [$D, 'dashboard'], 'sales.dispatch.dashboard', $ds('view'));
+            $r->get('/dispatches', [$D, 'index'], 'sales.dispatches.index', $ds('view'));
+            $r->get('/dispatches/create', [$D, 'create'], 'sales.dispatches.create', $ds('create_dispatch'));
+            $r->post('/dispatches', [$D, 'store'], 'sales.dispatches.store', $ds('create_dispatch'));
+            $r->get('/shipping-providers', [$D, 'providers'], 'sales.providers.index', $ds('view'));
+            $r->post('/shipping-providers', [$D, 'saveProvider'], 'sales.providers.save', $ds('manage_providers'));
+            $r->get('/dispatches/{id}', [$D, 'show'], 'sales.dispatches.show', $ds('view'));
+            $r->get('/dispatches/{id}/labels', [$D, 'label'], 'sales.dispatches.labels', $ds('view'));
+            $r->post('/dispatches/{id}', [$D, 'update'], 'sales.dispatches.update', $ds('create_dispatch'));
+            $r->post('/dispatches/{id}/confirm', [$D, 'confirm'], 'sales.dispatches.confirm', $ds('post_dispatch'));
+            $r->post('/dispatches/{id}/cancel', [$D, 'cancel'], 'sales.dispatches.cancel', $ds('cancel_dispatch'));
+            $r->post('/dispatches/{id}/tracking', [$D, 'tracking'], 'sales.dispatches.tracking', $ds('update_tracking'));
+            $r->post('/dispatches/{id}/deliver', [$D, 'deliver'], 'sales.dispatches.deliver', $ds('confirm_delivery'));
+            $r->post('/dispatches/{id}/documents', [$D, 'upload'], 'sales.dispatches.documents', $ds('update_tracking'));
+            $r->get('/dispatch-documents/{doc}', [$F, 'document'], 'sales.dispatches.document', $ds('view'));
             $r->post('/settings', [$X, 'saveSettings'], 'sales.settings.save', ['can:settings.edit']);
         });
 

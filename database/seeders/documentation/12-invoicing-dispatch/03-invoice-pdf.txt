@@ -1,0 +1,22 @@
+title: Invoice PDF and templates
+slug: invoice-pdf
+section: Invoicing
+featured: no
+keywords: pdf print download template bank details signature terms amount in words hsn layout logo accent
+related: invoice-generation, invoice-numbering
+summary: Print or download the invoice PDF, built from the invoice's stored data, and set how it looks with templates.
+=== what
+Every invoice has a PDF with the seller, GSTIN, invoice number and date, customer and addresses, items with SKU and HSN, quantity, rate, discount, taxable value, CGST/SGST or IGST, shipping, round-off, total, amount in words, optional bank details, terms and signature.
+=== who
+Viewing and downloading needs **sales_invoices.download_pdf**; templates need **manage_templates**. Bank details on screen follow the *bank details* field rule.
+=== step: View, print or download | iv-detail
+**View / print PDF** opens it in the browser to print; **Download PDF** saves it. Each download is recorded in the invoice history.
+=== step: Check the lines and totals | iv-items
+The invoice page shows the same lines, tax split, totals and amount in words as the PDF.
+=== step: Templates | iv-templates
+**Invoicing → Invoice Templates**: title, accent colour, header note (e.g. *Original for recipient*), terms, footer, signature label and whether to print the bank details of a chosen account. Mark one template as the default.
+=== result
+When an invoice is posted its PDF is generated once from the stored snapshots and saved with a checksum. Opening it later returns exactly the same file, even if the template, product or customer changes afterwards.
+=== notes
+- Drafts and approved invoices show a preview marked DRAFT.
+- Only the account number, IFSC and branch are printed — never passwords, PINs or card data.

@@ -23,4 +23,4 @@ Order, payment and fulfillment statuses are separate, and only allowed status ch
 === notes
 - Thresholds and approvers are set in Control Center → Approval workflows (*Sales order confirmation*, *exception*, *modification*, *cancellation*). An inactive workflow approves automatically.
 - Changing a confirmed order uses **Request change** and the modification approval; the order is never changed silently.
-- *Partially fulfilled* and *Fulfilled* are set by dispatch in Phase 9B.
+- *Partially fulfilled* and *Fulfilled* are set by confirmed dispatches.

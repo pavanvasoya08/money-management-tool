@@ -1,6 +1,6 @@
 <?php
 /**
- * Sales dashboard. Order value is NOT revenue — invoices are Phase 9B and payment records come later.
+ * Sales dashboard. Order value is NOT revenue — invoices are on the invoice dashboard and payment records come later.
  * @var array<string, mixed> $s @var array<string, mixed> $f @var array<string, int>|null $imports
  */
 use App\Services\Sales\SalesOrderService;
@@ -18,9 +18,10 @@ $tiles = [
     ['Pending confirmation', $st['pending_confirmation'], 'hourglass', 'tone-violet', $list(['status' => 'pending_confirmation']), 'Waiting for approval'],
     ['Confirmed', $st['confirmed'], 'circle-check', 'tone-green', $list(['status' => 'confirmed']), 'Stock reserved'],
     ['Processing', $st['processing'], 'loader', 'tone-blue', $list(['status' => 'processing']), null],
-    ['Ready for fulfillment', $st['ready_for_fulfillment'], 'package-check', 'tone-green', $list(['status' => 'ready_for_fulfillment']), 'Picking and dispatch are Phase 9B'],
-    ['Dispatched', $st['partially_fulfilled'] + $st['fulfilled'], 'truck', 'tone-slate', $list(['status' => 'fulfilled']), 'Dispatch is recorded from Phase 9B'],
-    ['Delivered', null, 'house', 'tone-slate', null, 'Delivery tracking is Phase 9C'],
+    ['Ready for fulfillment', $st['ready_for_fulfillment'], 'package-check', 'tone-green', $list(['status' => 'ready_for_fulfillment']), null],
+    ['Partially dispatched', $st['partially_fulfilled'], 'truck', 'tone-amber', $list(['status' => 'partially_fulfilled']), 'Some quantities still to dispatch'],
+    ['Dispatched', $st['fulfilled'], 'truck', 'tone-slate', $list(['status' => 'fulfilled']), 'Everything dispatched'],
+    ['Delivered', $s['stages']['delivered'] ?? 0, 'house', 'tone-green', can('sales_dispatch.view') ? route('sales.dispatches.index', ['status' => 'delivered']) : null, 'Delivery confirmed by a user for every shipment'],
     ['On hold', $st['on_hold'], 'circle-pause', 'tone-amber', $list(['status' => 'on_hold']), null],
     ['Cancelled', $st['cancelled'], 'circle-x', 'tone-red', $list(['status' => 'cancelled']), null],
 ];
@@ -61,7 +62,7 @@ $t = $s['totals'];
             <div class="stat-card"><span class="stat-icon tone-violet"><i data-lucide="percent"></i></span><span class="stat-label">Tax on orders</span><span class="stat-value"><?= SalesView::amount(auth_user(), Money::toDb($t['tax'])) ?></span></div>
             <div class="stat-card"><span class="stat-icon tone-slate"><i data-lucide="truck"></i></span><span class="stat-label">Shipping charged</span><span class="stat-value"><?= SalesView::amount(auth_user(), Money::toDb($t['shipping'])) ?></span></div>
         </div>
-        <p class="small text-secondary mt-3 mb-0"><i data-lucide="info" class="icon-sm"></i> Order value is what customers ordered — it is <b>not revenue</b>. Invoiced amounts appear once invoices exist (Phase 9B); paid and outstanding amounts need payment records (later phases). The payment status below is only what was recorded on the orders.</p>
+        <p class="small text-secondary mt-3 mb-0"><i data-lucide="info" class="icon-sm"></i> Order value is what customers ordered — it is <b>not revenue</b>. Invoiced amounts are on the invoice dashboard; paid and outstanding amounts need payment records (later phases). The payment status below is only what was recorded on the orders.</p>
     </div>
 </div>
 

@@ -74,8 +74,15 @@ final class SalesOrderService
     {
     }
 
+    /** Registered once per process, even when the approval engine is rebuilt. */
+    private static bool $listening = false;
+
     public static function registerApprovalListener(): void
     {
+        if (self::$listening) {
+            return;
+        }
+        self::$listening = true;
         foreach ([self::SUBJECT, self::SUBJECT_CHANGE, self::SUBJECT_CANCEL] as $subject) {
             ApprovalEngine::onDecision($subject, static function (array $request, string $status): void {
                 (new self(App::db()))->applyDecision($request, $status);
@@ -598,8 +605,9 @@ final class SalesOrderService
         $decider = $this->db->first("SELECT u.* FROM approval_actions a JOIN users u ON u.id = a.acted_by WHERE a.request_id = ? AND a.action IN ('approved', 'rejected', 'approve', 'reject') ORDER BY a.id DESC LIMIT 1", [$request['id']]) ?? $actor;
         $note = (string) ($this->db->scalar("SELECT comment FROM approval_actions WHERE request_id = ? AND comment IS NOT NULL ORDER BY id DESC LIMIT 1", [$request['id']]) ?? '');
         if ($request['subject_type'] === self::SUBJECT) {
-            if ($order['status'] !== 'pending_confirmation') {
-                return;
+            $expected = $order['approval_stage'] === 'exception' ? 'sales_order_exception' : 'sales_order_confirmation';
+            if ($order['status'] !== 'pending_confirmation' || DispatchService::workflowOf($this->db, $request) !== $expected) {
+                return; // a decision on an earlier stage, already handled
             }
             if ($status === 'rejected') {
                 $this->transition($order, 'rejected', 'Approval rejected' . ($note !== '' ? ': ' . $note : ''), $decider);
@@ -663,7 +671,7 @@ final class SalesOrderService
         $this->db->transaction(function () use ($order, $actor): void {
             $this->ensureAllocations($order);
             $this->reserveAllocations($order, $actor);
-            $n = $this->db->execute("UPDATE sales_orders SET status = 'confirmed', fulfillment_status = 'pending', approval_stage = NULL, confirmed_by = ?, confirmed_at = ?, updated_at = ?, version = version + 1
+            $n = $this->db->execute("UPDATE sales_orders SET status = 'confirmed', fulfillment_status = 'pending', fulfillment_stage = 'pending', approval_stage = NULL, confirmed_by = ?, confirmed_at = ?, updated_at = ?, version = version + 1
                 WHERE id = ? AND status IN ('draft', 'pending_confirmation')", [$actor['id'] ?? null, now(), now(), $order['id']]);
             if ($n !== 1) {
                 throw new DomainRuleException('The order was changed by someone else.');
@@ -771,6 +779,7 @@ final class SalesOrderService
         if (Qty::fromDb($this->db->scalar('SELECT COALESCE(SUM(fulfilled_quantity), 0) FROM sales_order_items WHERE order_id = ?', [$order['id']])) > 0) {
             throw new DomainRuleException('Part of this order was already fulfilled; returns are handled in Phase 10.');
         }
+        $this->assertNoDownstream($order, 'cancelled');
         if (in_array($order['status'], ['draft', 'rejected'], true)) {
             $this->doCancel($order, $reason, $user);
             return 'cancelled';
@@ -803,6 +812,26 @@ final class SalesOrderService
         return 'cancelled';
     }
 
+    /**
+     * Phase 9B guard: an order with active invoices or dispatches cannot be cancelled or changed silently — cancel
+     * the invoice / dispatch first. Picking lists and packages are cancelled together with the order (no stock moved).
+     * @param array<string, mixed> $order
+     */
+    private function assertNoDownstream(array $order, string $what): void
+    {
+        $inv = $this->db->scalar("SELECT COALESCE(invoice_number, 'a draft invoice') FROM sales_invoices WHERE order_id = ? AND status IN ('draft', 'pending_approval', 'approved', 'posted') ORDER BY id LIMIT 1", [$order['id']]);
+        if ($inv !== null) {
+            throw new DomainRuleException("The order has invoice {$inv}. Cancel or reverse the invoice before the order can be {$what}.");
+        }
+        $dsp = $this->db->scalar("SELECT dispatch_no FROM sales_dispatches WHERE order_id = ? AND status <> 'cancelled' ORDER BY id LIMIT 1", [$order['id']]);
+        if ($dsp !== null) {
+            throw new DomainRuleException("The order has dispatch {$dsp}. Cancel the dispatch before the order can be {$what}.");
+        }
+        if ($what === 'changed' && $this->db->scalar("SELECT 1 FROM sales_picking_tasks WHERE order_id = ? AND status <> 'cancelled'", [$order['id']])) {
+            throw new DomainRuleException('Picking has started for this order. Cancel the picking lists before changing it.');
+        }
+    }
+
     /** @param array<string, mixed> $order @param array<string, mixed> $actor */
     private function doCancel(array $order, string $reason, array $actor): void
     {
@@ -813,6 +842,9 @@ final class SalesOrderService
             $this->db->update('sales_orders', ['fulfillment_status' => 'cancelled', 'approval_stage' => null, 'cancelled_by' => $actor['id'] ?? null, 'cancelled_at' => now(),
                 'cancel_reason' => mb_substr($reason, 0, 255)], ['id' => $order['id']]);
             $this->statusLog((int) $order['id'], 'fulfillment', (string) $order['fulfillment_status'], 'cancelled', $reason, $actor);
+            $this->db->execute("UPDATE sales_picking_tasks SET status = 'cancelled', cancel_reason = ?, updated_at = ? WHERE order_id = ? AND status <> 'cancelled'", ['Order cancelled', now(), $order['id']]);
+            $this->db->execute("UPDATE sales_packing_records SET status = 'cancelled', cancel_reason = ?, updated_at = ? WHERE order_id = ? AND status IN ('open', 'packed')", ['Order cancelled', now(), $order['id']]);
+            $this->db->update('sales_orders', ['fulfillment_stage' => 'cancelled'], ['id' => $order['id']]);
             $this->activityLog((int) $order['id'], 'cancelled', 'Order cancelled: ' . $reason . ($released > 0 ? " ({$released} reservation(s) released)" : '') . '. No refund is created.', $actor);
         });
     }
@@ -839,6 +871,7 @@ final class SalesOrderService
         if (Qty::fromDb($this->db->scalar('SELECT COALESCE(SUM(fulfilled_quantity), 0) FROM sales_order_items WHERE order_id = ?', [$order['id']])) > 0) {
             throw new DomainRuleException('Part of this order was already fulfilled.');
         }
+        $this->assertNoDownstream($order, 'changed');
         if ($order['order_source'] === 'marketplace') {
             foreach (['order_source', 'platform_id', 'seller_account_id', 'external_order_id'] as $k) {
                 $data[$k] = $order[$k];

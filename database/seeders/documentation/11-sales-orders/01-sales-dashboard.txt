@@ -18,7 +18,7 @@ Filter by dates, source, platform, seller account, GST registration, warehouse, 
 === result
 Figures come only from saved orders. Cancelled and rejected orders are counted in their status tiles but left out of the value totals.
 === notes
-- **Order value is not revenue.** Invoiced amounts appear once invoices exist (Phase 9B); paid and outstanding amounts need payment records, which come in later phases.
-- *Dispatched* counts orders marked fulfilled by dispatch (Phase 9B) and *Delivered* shows a dash until delivery tracking exists.
+- **Order value is not revenue.** Invoiced amounts are on the Invoice dashboard; paid and outstanding amounts need payment records, which come in later phases.
+- *Partially dispatched* and *Dispatched* count orders by their confirmed dispatches; *Delivered* counts orders whose shipments were all confirmed as delivered by a user.
 === mistakes
 - Reading the order value as sales revenue or profit.

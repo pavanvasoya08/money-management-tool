@@ -14,5 +14,5 @@ The **Inventory reservation** tab shows, per line, physical stock, all reserved 
 === result
 An order is never reserved twice. Reservation and free-stock checks happen under a lock, so two orders cannot reserve the same last units.
 === notes
-- Physical stock is not reduced by a reservation — that happens at dispatch (Phase 9B). There is no separate sales stock ledger.
+- Physical stock is not reduced by a reservation — that happens when a dispatch is confirmed. There is no separate sales stock ledger.
 - Reservations of orders do not expire unless *Order reservations expire after* is set in Sales settings.

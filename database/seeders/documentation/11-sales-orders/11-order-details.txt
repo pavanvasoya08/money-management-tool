@@ -16,5 +16,5 @@ Every status change (order, payment, fulfillment) with who and why, and every ot
 === result
 Documents (customer PO, marketplace documents, supporting and internal files) are stored securely outside the web folder; uploads, views and downloads are logged. Notes are comments or internal notes.
 === notes
-- **Fulfillment** and **Invoices** belong to Phase 9B. Those tabs say so and show no data or buttons.
+- **Invoices**, **Picking**, **Packing**, **Dispatch** and **Shipment tracking** tabs show the order's invoices and warehouse work (see the Phase 9B guides). Each tab needs its own permission.
 - Customer contact details on the Customer tab follow your customer permissions.

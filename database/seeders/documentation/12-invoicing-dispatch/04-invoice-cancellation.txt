@@ -1,0 +1,20 @@
+title: Cancelling and reversing invoices
+slug: invoice-cancellation
+section: Invoicing
+featured: no
+keywords: cancel reverse posted invoice credit note approval immutable history number reuse
+related: invoice-generation, invoice-numbering
+summary: Posted invoices are never edited or deleted — cancel or reverse them through an approval.
+=== what
+Drafts, pending and approved invoices can be cancelled with a reason. A **posted** invoice is immutable: it can only be **cancelled** (needs the *Posted invoice cancellation* approval) or **reversed** (needs approval and records a credit note reference for Phase 10).
+=== who
+**sales_invoices.cancel** and **reverse**. The approver cannot be the person who asked.
+=== step: Cancel or reverse | iv-detail
+Open the posted invoice and choose **Cancel posted invoice** or **Reverse invoice**, give the reason and send it. The invoice page shows that it is waiting for approval.
+=== result
+The invoice stays in the list with its number, status and full history. Its quantities become free to invoice again. A reversal stores a credit note reference such as `CN-PENDING/MHS/2627/0001`; the credit note document and refunds are Phase 10.
+=== notes
+- A posted invoice against which goods were already dispatched cannot be cancelled — reverse it instead.
+- The number of a cancelled invoice is never given to another invoice.
+=== mistakes
+- Cancelling to correct a price — that needs a credit note (reversal) and a new invoice.

@@ -49,6 +49,9 @@ return [
                 'dashboard.view',
                 // Phase 9A: order values and tax breakdowns, read-only; customer contact details stay hidden.
                 'sales_orders.view_dashboard', 'sales_orders.view', 'sales_orders.view_all', 'sales_orders.view_customer_details', 'sales_orders.export', 'sales_orders.view_history',
+                // Phase 9B: all invoices read-only with PDFs; dispatch costs read-only. Cannot create, post, cancel or reverse.
+                'sales_invoices.view_dashboard', 'sales_invoices.view', 'sales_invoices.view_all', 'sales_invoices.download_pdf', 'sales_invoices.export', 'sales_invoices.view_history',
+                'sales_dispatch.view', 'sales_dispatch.view_all', 'sales_dispatch.export',
                 'expenses.view', 'expenses.view_assigned', 'expenses.create', 'expenses.edit', 'expenses.export',
                 'purchases.view', 'purchases.view_assigned', 'purchases.create',
                 'accounting.view', 'accounting.view_assigned', 'accounting.create', 'accounting.export',
@@ -90,6 +93,14 @@ return [
                 'sales_orders.view_customer_details', 'sales_orders.manage_order_items', 'sales_orders.manage_discounts', 'sales_orders.manage_warehouse_allocation',
                 'sales_orders.reserve_stock', 'sales_orders.import_marketplace_orders', 'sales_orders.view_import_errors', 'sales_orders.manage_documents',
                 'sales_orders.export', 'sales_orders.view_history',
+                // Phase 9B: draft invoices for own / assigned GSTINs (no approval, posting, cancellation or numbering); picking, packing and
+                // dispatch in assigned warehouses (no dispatch approval, cancellation or provider management).
+                'sales_invoices.view_dashboard', 'sales_invoices.view', 'sales_invoices.view_own', 'sales_invoices.view_assigned', 'sales_invoices.create', 'sales_invoices.edit_draft',
+                'sales_invoices.download_pdf', 'sales_invoices.export', 'sales_invoices.view_history',
+                'sales_fulfillment.view', 'sales_fulfillment.view_assigned', 'sales_fulfillment.create_picking', 'sales_fulfillment.assign_picking', 'sales_fulfillment.confirm_picking',
+                'sales_fulfillment.manage_packing', 'sales_fulfillment.confirm_packing', 'sales_fulfillment.view_reports', 'sales_fulfillment.view_history',
+                'sales_dispatch.view', 'sales_dispatch.view_assigned', 'sales_dispatch.create_dispatch', 'sales_dispatch.post_dispatch', 'sales_dispatch.update_tracking',
+                'sales_dispatch.confirm_delivery', 'sales_dispatch.export', 'sales_dispatch.view_history',
                 // Phase 3: partner directory only — no capital figures, no profit sharing.
                 'partners.view', 'partners.view_all',
                 // Phase 4: GST register, read-only.

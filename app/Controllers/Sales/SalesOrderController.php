@@ -13,6 +13,9 @@ use App\Exceptions\HttpException;
 use App\Exceptions\ValidationException;
 use App\Services\Export\TableExport;
 use App\Services\Sales\CustomerService;
+use App\Services\Sales\DispatchService;
+use App\Services\Sales\FulfillmentService;
+use App\Services\Sales\InvoiceService;
 use App\Services\Sales\SalesDashboardService;
 use App\Services\Sales\SalesDocumentService;
 use App\Services\Sales\SalesOrderImportService;
@@ -30,7 +33,11 @@ use App\Support\SalesView;
 final class SalesOrderController extends SalesBaseController
 {
     public const TABS = ['overview' => 'Overview', 'customer' => 'Customer', 'items' => 'Order items', 'pricing' => 'Pricing & taxes', 'inventory' => 'Inventory reservation',
-        'fulfillment' => 'Fulfillment', 'invoices' => 'Invoices', 'documents' => 'Documents', 'notes' => 'Notes', 'history' => 'Activity history'];
+        'invoices' => 'Invoices', 'picking' => 'Picking', 'packing' => 'Packing', 'dispatch' => 'Dispatch', 'tracking' => 'Shipment tracking', 'documents' => 'Documents', 'notes' => 'Notes',
+        'history' => 'Activity history'];
+    /** Phase 9B tabs and the permission each needs. */
+    public const TAB_PERMISSIONS = ['invoices' => 'sales_invoices.view', 'picking' => 'sales_fulfillment.view', 'packing' => 'sales_fulfillment.view', 'dispatch' => 'sales_dispatch.view',
+        'tracking' => 'sales_dispatch.view', 'history' => 'sales_orders.view_history'];
 
     private SalesOrderService $orders;
 
@@ -90,7 +97,7 @@ final class SalesOrderController extends SalesBaseController
         }
         App::activity()->log('sales.orders_exported', 'Exported ' . count($out) . ' sales orders', module: self::M, newValues: ['filters' => array_filter($f), 'columns' => array_keys($cols)]);
         $format = $request->string('format', 'csv') === 'xlsx' ? 'xlsx' : 'csv';
-        return (new TableExport('Sales orders', $cols, $out, ['Order value is not revenue: invoices are created in Phase 9B.']))->response($format, 'sales-orders');
+        return (new TableExport('Sales orders', $cols, $out, ['Order value is not revenue: see sales invoices for invoiced amounts.']))->response($format, 'sales-orders');
     }
 
     public function create(Request $request): Response
@@ -144,7 +151,8 @@ final class SalesOrderController extends SalesBaseController
     {
         $o = $this->find($id);
         $tab = $request->string('tab', 'overview');
-        $tab = isset(self::TABS[$tab]) ? $tab : 'overview';
+        $tab = $tab === 'fulfillment' ? 'picking' : $tab;
+        $tab = isset(self::TABS[$tab]) && (!isset(self::TAB_PERMISSIONS[$tab]) || $tab === 'history' || can(self::TAB_PERMISSIONS[$tab])) ? $tab : 'overview';
         $me = $this->user();
         $data = ['title' => $o['order_number'], 'breadcrumbs' => self::CRUMB + ['Orders' => route('sales.orders.index'), $o['order_number'] => null], 'o' => $o, 'tab' => $tab,
             'items' => $this->orders->items((int) $o['id']), 'calc' => (array) json_decode((string) $o['calculation'], true), 'warehouses' => $this->options()['warehouses'],
@@ -156,6 +164,44 @@ final class SalesOrderController extends SalesBaseController
         if ($tab === 'inventory') {
             $data['allocations'] = $this->orders->allocations((int) $o['id']);
             $data['stock'] = $this->orders->stock($o);
+        }
+        $data['uninvoiced'] = (bool) App::db()->scalar("SELECT 1 FROM sales_order_items oi WHERE oi.order_id = ? AND oi.quantity > (SELECT COALESCE(SUM(ii.quantity), 0) FROM sales_invoice_items ii
+            JOIN sales_invoices v ON v.id = ii.invoice_id WHERE ii.order_item_id = oi.id AND v.status IN ('draft', 'pending_approval', 'approved', 'posted')) LIMIT 1", [$o['id']]);
+        if ($tab === 'overview') {
+            $data['quantities'] = (new FulfillmentService(App::db()))->quantities((int) $o['id']);
+        }
+        if ($tab === 'invoices') {
+            $inv = new InvoiceService(App::db());
+            $data['invoices'] = $inv->forOrder((int) $o['id'], $me);
+            $data['invoiceable'] = $inv->invoiceable((int) $o['id']);
+            $data['ineligible'] = $inv->ineligibility($o);
+        }
+        if (in_array($tab, ['picking', 'packing'], true)) {
+            $fs = new FulfillmentService(App::db());
+            $data['quantities'] = $fs->quantities((int) $o['id']);
+            $data['tasks'] = $fs->tasks($me, ['order' => (int) $o['id']]);
+            $data['packages'] = $fs->packages($me, ['order' => (int) $o['id']]);
+            $whs = [];
+            [$w, $p] = FulfillmentService::scopeSql($me, 'w.id');
+            foreach (App::db()->select("SELECT DISTINCT w.id, w.code, w.name FROM sales_order_warehouse_allocations a JOIN warehouses w ON w.id = a.warehouse_id WHERE a.order_id = ? AND {$w} ORDER BY w.code", array_merge([$o['id']], $p)) as $wh) {
+                $wh['pickable'] = $fs->pickable($o, (int) $wh['id']);
+                $wh['packable'] = $fs->packable((int) $o['id'], (int) $wh['id']);
+                $whs[] = $wh;
+            }
+            $data['fwarehouses'] = $whs;
+            $data['pickers'] = can('sales_fulfillment.assign_picking') && $whs !== [] ? $fs->pickers((int) $whs[0]['id']) : [];
+        }
+        if (in_array($tab, ['dispatch', 'tracking'], true)) {
+            $ds = new DispatchService(App::db());
+            $data['dispatches'] = $ds->list($me, ['order' => (int) $o['id']]);
+            $data['dispatchable'] = $ds->dispatchablePackages((int) $o['id']);
+            if ($tab === 'tracking') {
+                $data['events'] = [];
+                foreach ($data['dispatches'] as $d) {
+                    $sid = App::db()->scalar('SELECT id FROM sales_shipments WHERE dispatch_id = ?', [$d['id']]);
+                    $data['events'][(int) $d['id']] = $sid !== null ? $ds->tracking((int) $sid) : [];
+                }
+            }
         }
         if ($tab === 'customer') {
             $data['customer'] = $o['customer_id'] !== null ? (new CustomerService(App::db()))->find((int) $o['customer_id']) : null;

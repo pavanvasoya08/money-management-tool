@@ -6,12 +6,14 @@ $choices = ['sales_rounding' => ['nearest_rupee' => 'Round the total to the near
     'sales_customer_duplicate_rule' => ['mobile_or_email' => 'Same mobile or e-mail', 'mobile' => 'Same mobile', 'email' => 'Same e-mail', 'gstin_mobile_email' => 'Same GSTIN, mobile or e-mail', 'none' => 'Do not check'],
     'sales_confirmed_edit_policy' => ['approval' => 'Allowed with modification approval', 'not_allowed' => 'Not allowed — cancel and re-create']];
 ?>
-<div class="page-head"><div><h1>Sales settings</h1><p>Order numbering, discount limit, rounding, duplicate customers, reservations and imports. Approval steps and thresholds are set in Control Center → Approval workflows.</p></div></div>
+<div class="page-head"><div><h1>Sales settings</h1><p>Order numbering, discount limit, rounding, duplicate customers, reservations, imports, invoicing and dispatch. Approval steps and thresholds are set in Control Center → Approval workflows.</p></div></div>
 <div class="row g-4">
     <div class="col-xl-7"><form class="card app-card" method="post" action="<?= e(route('sales.settings.save')) ?>" data-loading><?= csrf_field() ?><div class="card-header">Rules</div><div class="card-body">
         <?php foreach ($defs as $k => $d): $val = $values[$k]; ?>
             <div class="mb-3"><?php if ($d['type'] === 'boolean'): ?>
                 <input type="hidden" name="<?= e($k) ?>" value="0"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="s-<?= e($k) ?>" name="<?= e($k) ?>" value="1" <?= $val ? 'checked' : '' ?><?= $dis ?>><label class="form-check-label" for="s-<?= e($k) ?>"><?= e($d['label']) ?></label></div>
+            <?php elseif ($d['type'] === 'text'): ?>
+                <label class="form-label" for="s-<?= e($k) ?>"><?= e($d['label']) ?></label><textarea class="form-control<?= invalid($k) ?>" id="s-<?= e($k) ?>" name="<?= e($k) ?>" rows="3"<?= $dis ?>><?= e((string) old($k, (string) $val)) ?></textarea>
             <?php elseif (isset($choices[$k])): ?>
                 <label class="form-label" for="s-<?= e($k) ?>"><?= e($d['label']) ?></label><select class="form-select<?= invalid($k) ?>" id="s-<?= e($k) ?>" name="<?= e($k) ?>"<?= $dis ?>><?php foreach ($choices[$k] as $ck => $cl): ?><option value="<?= e($ck) ?>" <?= (string) $val === $ck ? 'selected' : '' ?>><?= e($cl) ?></option><?php endforeach; ?></select>
             <?php else: ?>

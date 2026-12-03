@@ -417,6 +417,50 @@ return [
         'data' => ['table' => 'sales_orders', 'owner_column' => 'created_by', 'resource' => 'seller_account', 'resource_column' => 'seller_account_id',
             'columns' => ['platform' => 'platform_id', 'seller_account' => 'seller_account_id', 'gst_registration' => 'gst_registration_id', 'warehouse' => 'warehouse_id']],
     ],
+    // Phase 9B. Invoices: record scope by creator or assigned GST registration. Fulfillment and dispatch: records are
+    // warehouses (all / own / assigned warehouses) — warehouse operators only see their warehouses' picking, packing and dispatch.
+    'sales_invoices' => [
+        'name' => 'Sales Invoices', 'icon' => 'file-text', 'phase' => 9,
+        'actions' => [
+            'view_dashboard' => 'View the invoice dashboard', 'view' => 'View invoices', 'view_all' => 'View all invoices', 'view_own' => 'View own invoices',
+            'view_assigned' => 'View invoices of assigned GST registrations', 'create' => 'Create invoices from orders', 'edit_draft' => 'Edit draft invoices',
+            'approve' => 'Approve invoices, cancellations, corrections, numbering and tax overrides', 'post' => 'Post invoices (assign the number)',
+            'cancel' => 'Cancel invoices', 'reverse' => 'Reverse posted invoices (correction)', 'manage_numbering' => 'Manage invoice series and numbering',
+            'manage_templates' => 'Manage invoice templates', 'download_pdf' => 'Download and print invoice PDFs', 'export' => 'Export invoices', 'view_history' => 'View invoice history',
+        ],
+        'fields' => [
+            'invoice_amount' => $f('Invoice amounts'),
+            'customer_gstin' => $f('Customer GSTIN on invoices', true),
+            'bank_details' => $f('Bank details printed on invoices', true, 'last4', 'masked'),
+        ],
+        'data' => ['table' => 'sales_invoices', 'owner_column' => 'created_by', 'resource' => 'gst_registration', 'resource_column' => 'gst_registration_id',
+            'columns' => ['gst_registration' => 'gst_registration_id', 'seller_account' => 'seller_account_id', 'platform' => 'platform_id']],
+    ],
+    'sales_fulfillment' => [
+        'name' => 'Fulfillment (Picking & Packing)', 'icon' => 'package-check', 'phase' => 9,
+        'actions' => [
+            'view' => 'View fulfillment', 'view_all' => 'All warehouses', 'view_own' => 'Warehouses created by me', 'view_assigned' => 'Assigned warehouses only',
+            'create_picking' => 'Create picking lists', 'assign_picking' => 'Assign pickers', 'confirm_picking' => 'Record and verify picked quantities',
+            'manage_packing' => 'Create and edit packages', 'confirm_packing' => 'Confirm packed packages', 'approve_exceptions' => 'Approve expired-batch picks and discrepancies',
+            'view_reports' => 'View fulfillment reports', 'view_history' => 'View fulfillment history',
+        ],
+        'fields' => [],
+        'data' => ['table' => 'warehouses', 'owner_column' => 'created_by', 'resource' => 'warehouse', 'columns' => ['warehouse' => 'id']],
+    ],
+    'sales_dispatch' => [
+        'name' => 'Dispatch & Shipments', 'icon' => 'truck', 'phase' => 9,
+        'actions' => [
+            'view' => 'View dispatches and shipments', 'view_all' => 'All warehouses', 'view_own' => 'Warehouses created by me', 'view_assigned' => 'Assigned warehouses only',
+            'create_dispatch' => 'Create dispatches', 'approve_dispatch' => 'Approve dispatches, shipping adjustments and dispatch exceptions',
+            'post_dispatch' => 'Confirm dispatch (deducts stock)', 'update_tracking' => 'Update shipment tracking', 'confirm_delivery' => 'Confirm delivery',
+            'cancel_dispatch' => 'Cancel dispatches', 'manage_providers' => 'Manage shipping providers', 'export' => 'Export dispatch reports', 'view_history' => 'View dispatch history',
+        ],
+        'fields' => [
+            'shipping_charges' => $f('Shipping charges'),
+            'receiver_details' => $f('Receiver name and delivery notes', true, 'full', 'masked'),
+        ],
+        'data' => ['table' => 'warehouses', 'owner_column' => 'created_by', 'resource' => 'warehouse', 'columns' => ['warehouse' => 'id']],
+    ],
     'returns_refunds' => [
         'name' => 'Returns & Refunds', 'icon' => 'undo-2', 'phase' => 10,
         'actions' => $std + $approvals,

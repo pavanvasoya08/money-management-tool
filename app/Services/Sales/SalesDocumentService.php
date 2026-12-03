@@ -29,6 +29,18 @@ final class SalesDocumentService
         return new SecureFileStore(App::basePath('storage/uploads/sales-order-documents'));
     }
 
+    /** Posted invoice PDFs (Phase 9B): generated once at posting, served only after the permission checks. */
+    public static function invoiceStore(): SecureFileStore
+    {
+        return new SecureFileStore(App::basePath('storage/uploads/sales-invoices'));
+    }
+
+    /** Package images and delivery documents (Phase 9B). */
+    public static function fulfillmentStore(): SecureFileStore
+    {
+        return new SecureFileStore(App::basePath('storage/uploads/sales-fulfillment'));
+    }
+
     /** @return list<array<string, mixed>> */
     public function list(int $orderId, bool $withArchived = false): array
     {

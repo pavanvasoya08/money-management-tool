@@ -63,6 +63,17 @@ final class WorkflowSeeder extends Seeder
         'sales_order_exception' => ['Sales order exception approval', 'sales_orders', 'Approve orders with discounts beyond the limit, price overrides below the minimum price or tax overrides.', ['approve_orders', 'approve_orders']],
         'sales_order_modification' => ['Confirmed order modification approval', 'sales_orders', 'Approve changes to confirmed orders, including manual corrections of marketplace orders.', ['approve_orders', 'approve_orders']],
         'sales_order_cancellation' => ['Sales order cancellation approval', 'sales_orders', 'Approve cancelling confirmed orders (reservations are released after approval).', ['approve_cancellation', 'approve_cancellation']],
+        // Phase 9B
+        'sales_invoice_approval' => ['Sales invoice approval', 'sales_invoices', 'Approve invoices before they can be posted — add amount steps to approve only high-value invoices.', ['approve', 'approve']],
+        'sales_invoice_tax_override' => ['Invoice tax override approval', 'sales_invoices', 'Approve manually overridden tax rates on invoice lines.', ['approve', 'approve']],
+        'sales_invoice_cancellation' => ['Posted invoice cancellation approval', 'sales_invoices', 'Approve cancelling a posted invoice (the number is never reused).', ['approve', 'approve']],
+        'sales_invoice_correction' => ['Posted invoice reversal (correction) approval', 'sales_invoices', 'Approve reversing a posted invoice; a credit note reference is prepared for Phase 10.', ['approve', 'approve']],
+        'sales_invoice_numbering' => ['Invoice numbering change approval', 'sales_invoices', 'Approve changes to an invoice series that already has posted invoices.', ['approve', 'approve']],
+        'sales_dispatch_approval' => ['Manual dispatch approval', 'sales_dispatch', 'Approve dispatches before stock is deducted — add amount steps for high-value dispatches.', ['approve_dispatch', 'approve_dispatch']],
+        'sales_shipping_adjustment' => ['Shipping charge approval', 'sales_dispatch', 'Approve shipping charges on a dispatch above the step amount.', ['approve_dispatch', 'approve_dispatch']],
+        'sales_dispatch_exception' => ['Stock dispatch exception approval', 'sales_dispatch', 'Approve dispatching items whose stock reservation is no longer open.', ['approve_dispatch', 'approve_dispatch']],
+        'sales_expired_dispatch_override' => ['Expired batch dispatch override', 'sales_fulfillment', 'Approve picking stock from an expired batch.', ['approve_exceptions', 'approve_exceptions']],
+        'sales_fulfillment_discrepancy' => ['Fulfillment discrepancy approval', 'sales_fulfillment', 'Approve closing a picking list with short-picked quantities.', ['approve_exceptions', 'approve_exceptions']],
     ];
 
     public function run(): void

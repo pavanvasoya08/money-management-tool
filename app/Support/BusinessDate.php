@@ -43,6 +43,17 @@ final class BusinessDate
         return $d === false ? $date : $d->format($fmt);
     }
 
+    /** A local business date-time ("Y-m-d H:i[:s]" or "Y-m-dTH:i") as a UTC timestamp for storage; null if invalid. */
+    public static function localToUtc(string $local): ?string
+    {
+        $local = str_replace('T', ' ', trim($local));
+        $d = DateTimeImmutable::createFromFormat('!Y-m-d H:i:s', strlen($local) === 16 ? $local . ':00' : $local, self::tz());
+        if ($d === false || $d->format('Y-m-d H:i:s') !== (strlen($local) === 16 ? $local . ':00' : $local)) {
+            return null;
+        }
+        return $d->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d H:i:s');
+    }
+
     private static function tz(): DateTimeZone
     {
         try {

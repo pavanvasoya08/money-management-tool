@@ -4899,7 +4899,7 @@
    },
    {
     "x": 50.1,
-    "y": 51.59,
+    "y": 49.18,
     "label": "Inter-state: IGST. Same state: CGST + SGST."
    },
    {
@@ -5076,6 +5076,524 @@
     "x": 84.33,
     "y": 19.18,
     "label": "Which sales approvals are active."
+   }
+  ]
+ },
+ "iv-dashboard": {
+  "caption": "Invoicing → Invoice Dashboard.",
+  "width": 1366,
+  "height": 950,
+  "markers": [
+   {
+    "x": 25.4,
+    "y": 38.86,
+    "label": "Invoices by status — click a tile to open the list."
+   },
+   {
+    "x": 23.06,
+    "y": 68.62,
+    "label": "Invoiced value this month (not payments received)."
+   },
+   {
+    "x": 60.4,
+    "y": 97.04,
+    "label": "Confirmed orders with quantities not yet invoiced."
+   }
+  ]
+ },
+ "iv-create": {
+  "caption": "Creating an invoice from a confirmed order.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 24.82,
+    "y": 34.91,
+    "label": "The invoice date decides which tax rates apply."
+   },
+   {
+    "x": 42.72,
+    "y": 34.91,
+    "label": "The series of the order's GSTIN. The number is given only at posting."
+   },
+   {
+    "x": 60.61,
+    "y": 34.91,
+    "label": "The PDF template."
+   },
+   {
+    "x": 41.03,
+    "y": 72.45,
+    "label": "Quantities already on other invoices are never invoiced twice."
+   },
+   {
+    "x": 98.98,
+    "y": 72.45,
+    "label": "Only if the tax configuration is missing or wrong — needs a reason and approval."
+   }
+  ]
+ },
+ "iv-pending": {
+  "caption": "A draft invoice waiting for approval.",
+  "width": 1366,
+  "height": 950,
+  "markers": [
+   {
+    "x": 48.27,
+    "y": 14.54,
+    "label": "Invoices from ₹2,500 need accounts approval before posting."
+   },
+   {
+    "x": 46.0,
+    "y": 83.95,
+    "label": "Preview the PDF; drafts are watermarked DRAFT."
+   },
+   {
+    "x": 81.36,
+    "y": 38.52,
+    "label": "Place of supply and CGST/SGST or IGST come from the addresses and GSTIN."
+   }
+  ]
+ },
+ "iv-detail": {
+  "caption": "A posted invoice.",
+  "width": 1366,
+  "height": 1100,
+  "markers": [
+   {
+    "x": 41.99,
+    "y": 24.83,
+    "label": "The invoice number, given when it was posted."
+   },
+   {
+    "x": 46.0,
+    "y": 82.27,
+    "label": "The stored PDF — the same file every time."
+   },
+   {
+    "x": 46.0,
+    "y": 91.73,
+    "label": "Posted invoices are never deleted: cancel or reverse with approval."
+   },
+   {
+    "x": 48.34,
+    "y": 67.39,
+    "label": "Taxable value, CGST/SGST or IGST, shipping, round-off and total."
+   }
+  ]
+ },
+ "iv-items": {
+  "caption": "Invoice items with HSN and tax split.",
+  "width": 1366,
+  "height": 1000,
+  "markers": [
+   {
+    "x": 65.95,
+    "y": 16.77,
+    "label": "HSN, quantity, rate, discount, taxable value and tax per line."
+   },
+   {
+    "x": 48.34,
+    "y": 92.88,
+    "label": "The amount in words, as printed on the PDF."
+   }
+  ]
+ },
+ "iv-list": {
+  "caption": "Invoicing → All Invoices.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 24.82,
+    "y": 29.26,
+    "label": "Search by invoice, order or customer."
+   },
+   {
+    "x": 42.57,
+    "y": 29.26,
+    "label": "Filter by status, GSTIN and date."
+   },
+   {
+    "x": 98.39,
+    "y": 16.04,
+    "label": "Export for review — not a GST return."
+   }
+  ]
+ },
+ "iv-series": {
+  "caption": "Invoicing → Invoice Series.",
+  "width": 1366,
+  "height": 1000,
+  "markers": [
+   {
+    "x": 24.82,
+    "y": 35.88,
+    "label": "One series per GSTIN — no single global sequence."
+   },
+   {
+    "x": 69.06,
+    "y": 52.23,
+    "label": "Prefix and suffix may use {FY} or {FY2}."
+   },
+   {
+    "x": 69.06,
+    "y": 61.6,
+    "label": "Restart every financial year or never."
+   },
+   {
+    "x": 67.3,
+    "y": 82.73,
+    "label": "The last number used per financial year."
+   }
+  ]
+ },
+ "iv-templates": {
+  "caption": "Invoicing → Invoice Templates.",
+  "width": 1366,
+  "height": 1000,
+  "markers": [
+   {
+    "x": 76.41,
+    "y": 31.32,
+    "label": "Title, colour, notes and terms printed on the PDF."
+   },
+   {
+    "x": 76.41,
+    "y": 69.51,
+    "label": "Print bank details of the chosen account (never passwords or PINs)."
+   },
+   {
+    "x": 56.42,
+    "y": 69.51,
+    "label": "Signature block."
+   }
+  ]
+ },
+ "ff-dashboard": {
+  "caption": "Fulfillment & Dispatch → Fulfillment.",
+  "width": 1366,
+  "height": 950,
+  "markers": [
+   {
+    "x": 25.4,
+    "y": 31.54,
+    "label": "Work waiting in your warehouses."
+   },
+   {
+    "x": 23.06,
+    "y": 61.3,
+    "label": "Confirmed orders with reserved stock not yet on a picking list."
+   },
+   {
+    "x": 98.32,
+    "y": 61.3,
+    "label": "Lists being picked."
+   }
+  ]
+ },
+ "ff-picking-list": {
+  "caption": "Fulfillment & Dispatch → Picking Lists.",
+  "width": 1366,
+  "height": 800,
+  "markers": [
+   {
+    "x": 24.82,
+    "y": 32.91,
+    "label": "Filter by status and warehouse."
+   },
+   {
+    "x": 60.32,
+    "y": 33.76,
+    "label": "Only the lists assigned to you."
+   },
+   {
+    "x": 24.82,
+    "y": 49.59,
+    "label": "Open a picking list."
+   }
+  ]
+ },
+ "ff-picking": {
+  "caption": "A picking list, opened by the assigned picker.",
+  "width": 1366,
+  "height": 1000,
+  "markers": [
+   {
+    "x": 23.06,
+    "y": 27.41,
+    "label": "Lines are sorted by shelf location."
+   },
+   {
+    "x": 59.99,
+    "y": 39.09,
+    "label": "Enter what you actually took from the shelf."
+   },
+   {
+    "x": 72.41,
+    "y": 37.5,
+    "label": "Serial-numbered items: one serial per unit picked."
+   },
+   {
+    "x": 84.99,
+    "y": 33.57,
+    "label": "Scan or type the SKU to check the right product."
+   },
+   {
+    "x": 42.13,
+    "y": 70.65,
+    "label": "Save. Picking does not move stock yet."
+   }
+  ]
+ },
+ "ff-packing": {
+  "caption": "Fulfillment & Dispatch → Packing.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 24.82,
+    "y": 29.26,
+    "label": "Filter packages by status and warehouse."
+   },
+   {
+    "x": 24.82,
+    "y": 43.99,
+    "label": "Every package with its reference, type, weight and status."
+   }
+  ]
+ },
+ "ff-package": {
+  "caption": "A package still being packed (partial fulfillment).",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 98.39,
+    "y": 16.19,
+    "label": "Confirm when it is sealed — then it can be dispatched."
+   },
+   {
+    "x": 24.82,
+    "y": 45.08,
+    "label": "Weight and dimensions for the courier."
+   },
+   {
+    "x": 48.34,
+    "y": 46.84,
+    "label": "Attach photos of the packed goods."
+   }
+  ]
+ },
+ "ds-dashboard": {
+  "caption": "Fulfillment & Dispatch → Dispatch.",
+  "width": 1366,
+  "height": 1000,
+  "markers": [
+   {
+    "x": 25.4,
+    "y": 32.13,
+    "label": "Dispatches by status."
+   },
+   {
+    "x": 98.32,
+    "y": 59.13,
+    "label": "Shipments past their expected date."
+   },
+   {
+    "x": 23.06,
+    "y": 79.82,
+    "label": "Shipped, delivered and failed per provider."
+   }
+  ]
+ },
+ "ds-create": {
+  "caption": "Creating a dispatch from packed packages.",
+  "width": 1366,
+  "height": 1000,
+  "markers": [
+   {
+    "x": 27.6,
+    "y": 32.54,
+    "label": "Tick the packed packages leaving now (partial dispatch is fine)."
+   },
+   {
+    "x": 24.82,
+    "y": 55.95,
+    "label": "Courier or provider — details are entered by hand."
+   },
+   {
+    "x": 24.82,
+    "y": 65.32,
+    "label": "AWB from the courier receipt."
+   },
+   {
+    "x": 72.55,
+    "y": 65.32,
+    "label": "Shipping charges (above the limit need approval)."
+   },
+   {
+    "x": 72.55,
+    "y": 55.95,
+    "label": "Link the invoice."
+   }
+  ]
+ },
+ "ds-detail": {
+  "caption": "A delivered shipment.",
+  "width": 1366,
+  "height": 1300,
+  "markers": [
+   {
+    "x": 24.82,
+    "y": 66.03,
+    "label": "The outward stock document posted when the dispatch was confirmed."
+   },
+   {
+    "x": 24.82,
+    "y": 37.74,
+    "label": "Opens the courier's public tracking page."
+   },
+   {
+    "x": 48.34,
+    "y": 47.28,
+    "label": "Tracking updates entered by hand."
+   },
+   {
+    "x": 48.34,
+    "y": 87.56,
+    "label": "Delivered on, received by and who confirmed it."
+   }
+  ]
+ },
+ "ds-partial": {
+  "caption": "Partial dispatch: 6 of 10 mugs shipped.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 34.29,
+    "y": 33.47,
+    "label": "The order stays partially fulfilled until everything is dispatched."
+   },
+   {
+    "x": 51.85,
+    "y": 36.05,
+    "label": "The first dispatch."
+   }
+  ]
+ },
+ "ds-quantities": {
+  "caption": "Order quantities after a partial dispatch.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 50.1,
+    "y": 40.08,
+    "label": "Ordered, reserved, picked, packed, dispatched, delivered and pending per item."
+   }
+  ]
+ },
+ "ds-tracking-add": {
+  "caption": "A failed delivery attempt and the tracking form.",
+  "width": 1366,
+  "height": 1300,
+  "markers": [
+   {
+    "x": 22.99,
+    "y": 16.71,
+    "label": "The courier reported a failed attempt."
+   },
+   {
+    "x": 50.76,
+    "y": 53.08,
+    "label": "Add the next status the courier reports."
+   },
+   {
+    "x": 61.86,
+    "y": 53.08,
+    "label": "When it happened."
+   },
+   {
+    "x": 65.34,
+    "y": 99.7,
+    "label": "Confirm the delivery once it really happened."
+   }
+  ]
+ },
+ "ds-tracking": {
+  "caption": "Fulfillment & Dispatch → Shipment tracking.",
+  "width": 1366,
+  "height": 800,
+  "markers": [
+   {
+    "x": 54.4,
+    "y": 32.91,
+    "label": "Filter by tracking status."
+   },
+   {
+    "x": 66.06,
+    "y": 42.91,
+    "label": "Latest tracking status and when it was recorded."
+   }
+  ]
+ },
+ "ds-delivery": {
+  "caption": "Delivery confirmation list.",
+  "width": 1366,
+  "height": 800,
+  "markers": [
+   {
+    "x": 35.16,
+    "y": 12.26,
+    "label": "Open the shipment to confirm delivery."
+   }
+  ]
+ },
+ "ds-providers": {
+  "caption": "Fulfillment & Dispatch → Shipping Providers.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 22.99,
+    "y": 26.26,
+    "label": "No live courier integration — tracking is entered by hand."
+   },
+   {
+    "x": 69.06,
+    "y": 67.74,
+    "label": "Tracking page link with {awb}."
+   }
+  ]
+ },
+ "ff-reports": {
+  "caption": "Fulfillment & Dispatch → Fulfillment Reports.",
+  "width": 1366,
+  "height": 800,
+  "markers": [
+   {
+    "x": 98.39,
+    "y": 19.4,
+    "label": "Export the report."
+   },
+   {
+    "x": 90.2,
+    "y": 52.61,
+    "label": "Picked, packed, dispatched, delivered, failed and short picks per warehouse."
+   }
+  ]
+ },
+ "so-invoices-tab": {
+  "caption": "The Invoices tab of an order.",
+  "width": 1366,
+  "height": 800,
+  "markers": [
+   {
+    "x": 50.1,
+    "y": 48.24,
+    "label": "How much of each item is on invoices."
    }
   ]
  }

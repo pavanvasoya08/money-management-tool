@@ -1,0 +1,20 @@
+title: Partial fulfillment
+slug: partial-fulfillment
+section: Fulfillment
+featured: no
+keywords: partial pick partial pack partial dispatch remaining reserved pending quantities partially fulfilled order status backorder
+related: warehouse-picking, packing, dispatch
+summary: Pick, pack and dispatch part of an order; the rest stays reserved and the order stays partially fulfilled.
+=== what
+Every step can cover part of an order: a short pick, a package with part of the picked goods, a dispatch with some of the packages. The order page shows per item what is **Ordered, Reserved, Picked, Packed, Dispatched, Delivered and Pending** (ordered − dispatched).
+=== step: See the quantities | ds-quantities
+The **Overview** tab of the order shows the quantity table; the Picking and Packing tabs show the same figures as totals.
+=== step: Dispatch part of the order | ds-partial
+Dispatch the packages that are ready. The order becomes **Partially fulfilled** and its stage *Partially dispatched*; create further dispatches as the rest is packed.
+=== step: Reports | ff-reports
+**Fulfillment Reports** shows per warehouse and period what was picked, packed, dispatched and delivered, failed deliveries and short picks. Export it as CSV.
+=== result
+Only the dispatched quantity is deducted and taken off the reservation — the remainder stays reserved for the order. An order is **Fulfilled** only when everything is dispatched, never earlier.
+=== notes
+- Partial invoicing is a separate setting (*Allow partial invoicing* in Sales settings).
+- A partially fulfilled order cannot be cancelled; returns are Phase 10.

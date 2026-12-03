@@ -69,6 +69,14 @@ final class TemplateSeeder extends Seeder
                 'sales_orders.manage_customers', 'sales_orders.view_customer_details', 'sales_orders.view_customer_sensitive_fields', 'sales_orders.manage_order_items',
                 'sales_orders.manage_warehouse_allocation', 'sales_orders.cancel', 'sales_orders.manage_documents', 'sales_orders.view_history',
             ]],
+            'warehouse-operator' => ['Warehouse Operator', 'Picks, packs and updates shipment tracking for assigned warehouses; cannot create dispatches, deduct stock or approve.', [
+                'dashboard.view', 'sales_fulfillment.view', 'sales_fulfillment.view_assigned', 'sales_fulfillment.confirm_picking', 'sales_fulfillment.manage_packing',
+                'sales_fulfillment.confirm_packing', 'sales_dispatch.view', 'sales_dispatch.view_assigned', 'sales_dispatch.update_tracking', 'sales_dispatch.confirm_delivery',
+            ]],
+            'billing-clerk' => ['Billing Clerk', 'Prepares draft invoices from orders of assigned GST registrations and prints posted invoices; cannot approve, post, cancel or change numbering.', [
+                'dashboard.view', 'sales_invoices.view_dashboard', 'sales_invoices.view', 'sales_invoices.view_assigned', 'sales_invoices.create', 'sales_invoices.edit_draft',
+                'sales_invoices.download_pdf', 'sales_invoices.view_history', 'sales_orders.view', 'sales_orders.view_all',
+            ]],
             'partner-limited' => ['Partner Limited Access', 'A partner\'s own profile, capital and reports.', [
                 'dashboard.view', 'partners.view', 'partners.view_own', 'capital_contributions.view', 'capital_contributions.view_own',
                 'financial_reports.view', 'financial_reports.view_assigned',

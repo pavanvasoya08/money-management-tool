@@ -21,7 +21,12 @@ final class SalesView
         'unpaid' => 'secondary', 'partially_paid' => 'warning', 'paid' => 'success', 'payment_pending' => 'warning', 'failed' => 'danger', 'refunded' => 'secondary', 'partially_refunded' => 'secondary',
         'not_started' => 'secondary', 'pending' => 'warning', 'reserved' => 'success', 'planned' => 'info', 'released' => 'secondary', 'not_reserved' => 'secondary',
         'calculated' => 'success', 'review_required' => 'danger', 'overridden' => 'warning', 'open' => 'danger', 'resolved' => 'success', 'ignored' => 'secondary',
-        'created' => 'success', 'already_imported' => 'secondary', 'update_recorded' => 'info', 'exception' => 'warning', 'active' => 'success', 'inactive' => 'secondary', 'merged' => 'secondary'];
+        'created' => 'success', 'already_imported' => 'secondary', 'update_recorded' => 'info', 'exception' => 'warning', 'active' => 'success', 'inactive' => 'secondary', 'merged' => 'secondary',
+        // Phase 9B
+        'pending_approval' => 'warning', 'approved' => 'info', 'posted' => 'success', 'reversed' => 'secondary', 'verified' => 'success', 'open' => 'info', 'picking' => 'info', 'partially_picked' => 'warning',
+        'picked' => 'primary', 'packing' => 'info', 'packed' => 'primary', 'ready_for_dispatch' => 'primary', 'partially_dispatched' => 'warning', 'dispatched' => 'success', 'delivered' => 'success',
+        'label_created' => 'secondary', 'ready_for_pickup' => 'info', 'picked_up' => 'primary', 'in_transit' => 'primary', 'out_for_delivery' => 'info', 'delivery_failed' => 'danger', 'rto_initiated' => 'danger',
+        'returned_to_origin' => 'danger', 'lost' => 'danger', 'expired_pending' => 'warning', 'expired_approved' => 'warning', 'review_required_invoice' => 'danger'];
 
     public static function pill(string $key, ?string $label = null): string
     {
@@ -55,7 +60,14 @@ final class SalesView
 
     public static function rate(mixed $v): string
     {
-        return e(Percent::format(Percent::fromDb($v))) . '%';
+        return e(Percent::format(Percent::fromDb($v)));
+    }
+
+    /** An amount that follows another module's amount field rule (e.g. sales_invoices.invoice_amount). @param array<string, mixed> $user */
+    public static function amountFor(array $user, string $module, string $field, mixed $v, string $currency = 'INR'): string
+    {
+        $a = App::fields()->access($user, $module, $field);
+        return $a->showsRealValue() ? self::money($v, $currency) : ($a->canView() ? '₹ ••••••' : '');
     }
 
     /** @param array<string, mixed> $user */

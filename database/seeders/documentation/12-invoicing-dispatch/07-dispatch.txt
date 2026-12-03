@@ -1,0 +1,25 @@
+title: Dispatching orders
+slug: dispatch
+section: Dispatch
+featured: yes
+keywords: dispatch shipment courier awb tracking number shipping charges confirm stock deduction reservation outward inventory approval provider
+related: packing, shipment-tracking, partial-fulfillment, delivery-confirmation
+summary: Create a dispatch from packed packages, enter the courier details and confirm it — that deducts the stock once.
+=== what
+A dispatch (DSP-000001) sends one or more packed packages of an order from one warehouse. It records provider, mode, AWB, tracking number, dates, shipping charges and the invoice. **Confirming** posts an outward stock document in the inventory module, fulfils exactly the dispatched part of the reservation and updates the order.
+=== who
+**sales_dispatch.create_dispatch** creates drafts; **post_dispatch** confirms; **approve_dispatch** approves when a workflow asks for it. Shipping charges follow their field rule.
+=== step: Watch the dispatch desk | ds-dashboard
+**Fulfillment & Dispatch → Dispatch**: dispatches by status, packed orders ready to ship, shipments past their expected date and results per provider.
+=== step: Create the dispatch | ds-create
+Tick the packed packages leaving now, choose the provider and mode, and copy the AWB and tracking number from the courier receipt. Link the invoice. Save the draft.
+=== step: Confirm | ds-detail
+**Confirm dispatch** runs the approvals that apply (dispatch approval, shipping charges above the limit, exceptions), then deducts the stock. The page then shows the stock document (OUT-…) and the tracking starts at *Picked up*.
+=== step: Providers | ds-providers
+**Shipping Providers** keeps your couriers with an optional tracking-page link containing `{awb}`.
+=== result
+Stock is deducted once — confirming again, or two people confirming at the same time, cannot deduct twice. If the deduction fails (for example stock is short), nothing is changed and the dispatch stays approved until it is retried.
+=== notes
+- **There is no live courier integration.** Booking, courier labels and tracking are entered by hand; the system never invents tracking data.
+- With *Require a posted invoice before dispatch* in Sales settings, a posted invoice must be linked.
+- A dispatch can be cancelled while the courier has not moved it; the stock document is then reversed and the reservation restored.

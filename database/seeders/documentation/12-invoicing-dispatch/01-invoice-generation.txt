@@ -1,0 +1,36 @@
+title: Generating invoices from orders
+slug: invoice-generation
+section: Invoicing
+featured: yes
+keywords: invoice tax invoice bill of supply create draft approve post gst cgst sgst igst place of supply partial invoicing duplicate order
+related: invoice-numbering, invoice-pdf, invoice-cancellation, tax-breakdown
+summary: Create a GST invoice from a confirmed order, send it for approval and post it to assign the number.
+=== what
+An invoice is created from a confirmed sales order — never typed from scratch. The server copies the order's customer, addresses, items, prices and discounts, takes the tax rates from the Phase 6 tax configuration **on the invoice date**, and calculates CGST + SGST (same state) or IGST (other state) from the GSTIN and the place of supply. An invoice goes through **Draft → Pending approval → Approved → Posted**; it can also end as **Cancelled** or **Reversed**.
+=== why
+The invoice is the legal sales document. Building it from the order keeps it identical to what was sold and prevents typing errors in amounts and tax.
+=== who
+- Creating and editing drafts needs **sales_invoices.create** / **edit_draft**; approving needs **approve** (never your own invoice); posting needs **post**.
+- Amounts follow the *invoice amounts* field rule, so some roles see them masked.
+=== prerequisites
+- The order is confirmed (or processing / fulfilled) and has no tax review open.
+- An active invoice series exists for the order's GSTIN (see *Invoice numbering*).
+=== step: Find orders to invoice | iv-dashboard
+**Invoicing → Invoice Dashboard** shows invoices by status, what was posted this month and the confirmed orders that still have quantities without an invoice.
+=== step: Create the draft | iv-create
+On the order choose **Create invoice** (or the button on the dashboard). Check the invoice date, series and template. With *Allow partial invoicing* switched on in Sales settings you may invoice only part of each line; otherwise all remaining quantities are invoiced. Save the draft — every total is recalculated by the server.
+=== step: Send for approval | iv-pending
+**Send for approval** starts the *Sales invoice approval* workflow (for example invoices from ₹2,500). While the workflow is inactive the draft is approved at once. Preview the PDF at any time; drafts carry a DRAFT watermark.
+=== step: Post | iv-detail
+**Post & assign number** takes the next number of the series and stores the PDF. A posted invoice can no longer be edited.
+=== step: Find invoices | iv-list
+**Invoicing → All Invoices** — search by invoice, order or customer and filter by status, GSTIN and date. **Export CSV** gives the filtered list for review (not a GST return).
+=== step: Invoices on the order | so-invoices-tab
+The order's **Invoices** tab lists its invoices and how much of each item is already invoiced.
+=== result
+The invoice is linked to its order. Its quantities count against the order, so the same quantity can never be invoiced twice — drafts and pending invoices count too.
+=== notes
+- Shipping and other charges of the order go onto its first invoice.
+- Invoiced amounts are not payments; payment collection and GST returns (GSTR-1/3B, e-invoicing) are later phases.
+=== mistakes
+- Editing the product's tax configuration after the draft was saved — save the draft again so it is recalculated.

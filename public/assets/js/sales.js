@@ -24,3 +24,12 @@
             .catch(() => {});
     });
 })();
+
+/* Print buttons (picking lists, package labels): [data-print] opens the browser print dialog. */
+document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-print]');
+    if (b) {
+        e.preventDefault();
+        window.print();
+    }
+});
