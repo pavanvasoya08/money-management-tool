@@ -77,6 +77,14 @@ final class TemplateSeeder extends Seeder
                 'dashboard.view', 'sales_invoices.view_dashboard', 'sales_invoices.view', 'sales_invoices.view_assigned', 'sales_invoices.create', 'sales_invoices.edit_draft',
                 'sales_invoices.download_pdf', 'sales_invoices.view_history', 'sales_orders.view', 'sales_orders.view_all',
             ]],
+            'sales-analyst' => ['Sales Analyst', 'Sales dashboards and reports for all orders with values and tax, exports and saved filters; no customer names, costs or margins.', [
+                'dashboard.view', 'sales_analytics.view', 'sales_analytics.view_all', 'sales_analytics.view_dashboard', 'sales_analytics.view_reports', 'sales_analytics.view_sales_values',
+                'sales_analytics.view_tax_values', 'sales_analytics.view_product_analytics', 'sales_analytics.view_platform_analytics', 'sales_analytics.view_seller_analytics',
+                'sales_analytics.export_csv', 'sales_analytics.export_excel', 'sales_analytics.export_pdf', 'sales_analytics.print', 'sales_analytics.manage_saved_reports',
+            ]],
+            'product-sales-viewer' => ['Product Sales Viewer', 'Product, category and brand quantities sold (ordered, invoiced, cancelled) without any amounts — e.g. for inventory managers.', [
+                'dashboard.view', 'sales_analytics.view', 'sales_analytics.view_all', 'sales_analytics.view_reports', 'sales_analytics.view_product_analytics', 'sales_analytics.print',
+            ]],
             'partner-limited' => ['Partner Limited Access', 'A partner\'s own profile, capital and reports.', [
                 'dashboard.view', 'partners.view', 'partners.view_own', 'capital_contributions.view', 'capital_contributions.view_own',
                 'financial_reports.view', 'financial_reports.view_assigned',

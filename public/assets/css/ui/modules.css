@@ -418,3 +418,4 @@ details.card > summary::-webkit-details-marker { display: none; }
 .label-sheet .awb { font-family: ui-monospace, monospace; font-size: 22px; letter-spacing: 2px; }
 .item-col { min-width: 12rem; }
 .loc-col { min-width: 7.5rem; }
+.recipient-list { max-height: 240px; overflow-y: auto; }

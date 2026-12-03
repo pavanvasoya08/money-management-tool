@@ -52,6 +52,11 @@ return [
                 // Phase 9B: all invoices read-only with PDFs; dispatch costs read-only. Cannot create, post, cancel or reverse.
                 'sales_invoices.view_dashboard', 'sales_invoices.view', 'sales_invoices.view_all', 'sales_invoices.download_pdf', 'sales_invoices.export', 'sales_invoices.view_history',
                 'sales_dispatch.view', 'sales_dispatch.view_all', 'sales_dispatch.export',
+                'sales_analytics.view', 'sales_analytics.view_all', 'sales_analytics.view_dashboard', 'sales_analytics.view_reports', 'sales_analytics.view_sales_values',
+                'sales_analytics.view_tax_values', 'sales_analytics.view_product_analytics', 'sales_analytics.view_platform_analytics', 'sales_analytics.view_seller_analytics',
+                'sales_analytics.view_profitability', 'sales_analytics.view_cost_data', 'sales_analytics.view_estimated_margins', 'sales_analytics.export_csv',
+                'sales_analytics.export_excel', 'sales_analytics.export_pdf', 'sales_analytics.print', 'sales_analytics.manage_saved_reports', 'sales_analytics.view_reconciliation',
+                'sales_analytics.view_history',
                 'expenses.view', 'expenses.view_assigned', 'expenses.create', 'expenses.edit', 'expenses.export',
                 'purchases.view', 'purchases.view_assigned', 'purchases.create',
                 'accounting.view', 'accounting.view_assigned', 'accounting.create', 'accounting.export',
@@ -101,6 +106,10 @@ return [
                 'sales_fulfillment.manage_packing', 'sales_fulfillment.confirm_packing', 'sales_fulfillment.view_reports', 'sales_fulfillment.view_history',
                 'sales_dispatch.view', 'sales_dispatch.view_assigned', 'sales_dispatch.create_dispatch', 'sales_dispatch.post_dispatch', 'sales_dispatch.update_tracking',
                 'sales_dispatch.confirm_delivery', 'sales_dispatch.export', 'sales_dispatch.view_history',
+                'sales_analytics.view', 'sales_analytics.view_assigned', 'sales_analytics.view_own', 'sales_analytics.view_dashboard', 'sales_analytics.view_reports',
+                'sales_analytics.view_sales_values', 'sales_analytics.view_customer_analytics', 'sales_analytics.view_product_analytics', 'sales_analytics.view_platform_analytics',
+                'sales_analytics.view_seller_analytics', 'sales_analytics.export_csv', 'sales_analytics.print', 'sales_analytics.manage_saved_reports', 'sales_analytics.schedule_reports',
+                'sales_analytics.view_history',
                 // Phase 3: partner directory only — no capital figures, no profit sharing.
                 'partners.view', 'partners.view_all',
                 // Phase 4: GST register, read-only.

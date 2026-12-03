@@ -1,0 +1,23 @@
+title: Seller account reports
+slug: seller-account-reports
+section: Sales Analytics
+featured: no
+keywords: seller account marketplace account amazon flipkart orders value invoiced cancellation contribution report
+related: platform-performance, report-filters, exporting-reports
+summary: The same performance figures per seller account, with the platform each account belongs to.
+=== what
+**Sales Analytics → Seller Accounts** shows orders, values, invoiced value, cancellations, average order value and contribution for each seller account (Phase 8B), with its platform.
+=== why
+When you sell through several accounts on the same platform, this shows which account performs and where cancellations come from.
+=== who
+- Needs **sales_analytics.view_seller_analytics**. With *view assigned*, only the accounts assigned to you appear.
+=== prerequisites
+- Orders linked to seller accounts.
+=== step: Open the account report | an-accounts
+Filter by platform to compare its accounts. Select an account name to open its orders; from there continue to invoices and dispatches.
+=== result
+Per-account figures for the period, exportable as the *Seller account-wise sales* report.
+=== notes
+- Account settlements, payouts and commissions are not shown — no verified settlement records exist yet (Phase 10).
+=== mistakes
+- Expecting orders without a seller account here — they appear under *No seller account* or on the platform page by source.

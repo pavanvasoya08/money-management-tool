@@ -1,0 +1,31 @@
+title: The sales analytics dashboard
+slug: sales-analytics-dashboard
+section: Sales Analytics
+featured: yes
+keywords: sales dashboard analytics kpi orders sales value aov average order value cancellation rate fulfillment rate payments outstanding top products platforms customers
+related: sales-trends, report-filters, platform-performance, sales-reconciliation
+summary: One page with order counts, sales values, invoices, recorded payments, fulfillment and the top products, platforms and customers for any period.
+=== what
+**Sales Analytics → Analytics Dashboard** summarises the sales records of a period: order counts by status, the values of committed orders, invoiced value, payment status as recorded on orders, dispatch and delivery figures, rates and top lists. Every figure is calculated on the server from the stored orders, invoices and dispatches — nothing is typed in or estimated, and an empty period shows zeros.
+=== why
+To see in one place how much was ordered, invoiced and shipped, what is still pending and where the business comes from, without exporting the order list to a spreadsheet.
+=== who
+- Opening the dashboard needs **sales_analytics.view_dashboard**. Values need **view_sales_values**; without it only counts and quantities are shown.
+- Record scope applies: with *view assigned* you only see orders of your assigned seller accounts. Your filters and results are never shared with other users.
+=== prerequisites
+- Confirmed orders exist (Phase 9A); invoices and dispatches (Phase 9B) add the invoiced and fulfillment figures.
+=== step: Choose the period | an-dashboard
+Pick a ready period (this month, last quarter, this financial year…), a financial year (April – March) or exact **From / To** dates, then narrow by source, platform, seller account, GSTIN, activity or warehouse. Orders are counted by **order date**, invoices by **invoice date** and dispatches by **dispatch date**.
+=== step: Read the order and sales figures | an-dashboard
+**Orders** counts orders by status. **Sales (committed orders)** adds up confirmed, on-hold, processing and fulfilled orders only — drafts, pending, cancelled and rejected orders are never part of a value. Gross value is before discounts; taxable value is after item and order discounts; average order value is order value ÷ committed orders.
+=== step: Payments and fulfillment | an-payments
+**Payments as recorded on orders** shows the payment status someone recorded on each order. No receipts are booked in the system yet, so these are not cash or bank figures; a marketplace order is never treated as money received. **Outstanding invoice value** is posted invoices whose order is not marked paid. **Fulfillment** shows dispatched, partly dispatched and delivered orders, failures, average fulfillment time (confirmation → last dispatch) and average delivery time (dispatch → delivery).
+=== step: Rates and top lists | an-dashboard-top
+Cancellation rate = cancelled or rejected ÷ (committed + cancelled). Fulfillment rate = fully dispatched ÷ committed orders. The top lists rank products, categories, platforms, seller accounts and customers for the same period and filters.
+=== result
+A consistent picture of the period. Open **How these figures are calculated** on the page for the exact definition of every figure.
+=== notes
+- Order value is not revenue and tax is not income. Marketplace commissions and settlements are not deducted (Phase 10); final profit and loss is Phase 12.
+- Customer names follow the *customer name* field rule of Sales Analytics and may be masked for your role.
+=== mistakes
+- Comparing the dashboard with the bank balance — payment figures come from the order's recorded status, not from bank entries.

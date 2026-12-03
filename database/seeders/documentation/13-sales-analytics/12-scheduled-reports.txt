@@ -1,0 +1,26 @@
+title: Scheduled reports
+slug: scheduled-reports
+section: Sales Analytics
+featured: no
+keywords: schedule scheduled report automatic daily weekly monthly quarterly recipients run now execution history cron download email notice
+related: exporting-reports, report-filters, sales-analytics-dashboard
+summary: Produce a report automatically for a fixed period — previous day, week, month, quarter or financial year — for chosen internal users.
+=== what
+A schedule names a report, the period each run covers, how often it runs (daily, weekly, monthly or quarterly, at a day and hour in business time), the file format, optional filters and the recipients. Each run builds the report **separately for every recipient with that recipient's own permissions** and stores the file; recipients download it from **Execution History**.
+=== why
+So that, for example, the monthly sales summary is ready on the 1st without anyone remembering to export it.
+=== who
+- Creating schedules needs **sales_analytics.schedule_reports**. Only users who may open the report and export the chosen format can be recipients; this is checked again at every run and a recipient who lost access is skipped with the reason.
+=== prerequisites
+- Your server's cron runs `php bin/console reports:run` regularly (see the installation guide). **Run now** works without cron.
+=== step: Create a schedule | an-schedules
+Choose **New schedule**, the report, reporting period, frequency, day and hour, format, filters, status and recipients, then **Save schedule**. **Run now** produces the files at once.
+=== step: Download the files | an-history
+**Sales Analytics → Execution History** lists each run per recipient with period, format, rows and result — delivered, skipped or failed with the reason — and your own exports and prints. Only the recipient can download a file.
+=== result
+Files are produced on time and kept privately in the application.
+=== notes
+- No e-mail is sent unless a mail service is configured (MAIL_DRIVER = mail). Even then the e-mail is only a notice with a link — never the report data.
+- Recipients are internal users only.
+=== mistakes
+- Adding a recipient without the export permission for the chosen format — the schedule cannot be saved until the format or the recipient changes.

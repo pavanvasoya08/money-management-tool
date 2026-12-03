@@ -163,6 +163,9 @@ php tests/run.php Gate    # filter by class name
    `* * * * * php /path/to/bin/console integrations:run >> /path/to/storage/logs/integrations.log 2>&1`
 12. Sales orders (Phase 9A): nothing extra to install. The same worker also turns validated marketplace imports into sales orders. Activate and configure the sales approval workflows (exception, confirmation threshold, modification, cancellation) in Control Center → Approval workflows, and review **Sales → Sales Settings** (order prefix, discount limit, rounding).
 13. Invoicing, dispatch & fulfillment (Phase 9B): nothing extra to install (no new packages or environment variables). Create one **invoice series per GSTIN** (Invoicing → Invoice Series) before posting invoices, optionally an invoice template and shipping providers, review the three new options in **Sales → Sales Settings**, activate the Phase 9B approval workflows you need, and assign warehouses to warehouse operators. Invoice PDFs and proof-of-delivery files are stored under `storage/uploads/` like other documents — include it in backups.
+14. Sales analytics & reports (Phase 9C): nothing extra to install. Add the report scheduler to cron, every 15 minutes:
+   `*/15 * * * * php /path/to/bin/console reports:run >> /path/to/storage/logs/reports.log 2>&1`
+   Scheduled report files are stored under `storage/uploads/sales-reports` (include it in backups). E-mail notices are only sent with `MAIL_DRIVER=mail`. Review **Settings → Sales analytics** (customer segment rules, slow-mover quantity).
 
 ### Nginx example
 

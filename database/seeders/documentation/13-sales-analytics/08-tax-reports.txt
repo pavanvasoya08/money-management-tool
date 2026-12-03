@@ -1,0 +1,25 @@
+title: Tax reports
+slug: tax-reports
+section: Sales Analytics
+featured: no
+keywords: tax summary gst cgst sgst igst cess hsn sac rate gstin registration-wise taxable value snapshot
+related: invoice-reports, report-filters, exporting-reports
+summary: CGST, SGST, IGST and cess by GST registration and tax rate, and the HSN-wise summary — from the tax stored on each invoice.
+=== what
+**Sales Analytics → Tax Summary** adds up the tax rows stored on posted invoices by GST registration or by rate; a third view shows the tax on committed orders. The **HSN-wise sales summary** groups posted invoice lines by HSN / SAC code and rate with quantity, taxable value and tax.
+=== why
+To review output tax per GSTIN and HSN for a period before your accountant prepares returns.
+=== who
+- Needs **sales_analytics.view_tax_values**.
+=== prerequisites
+- Posted invoices with HSN codes from the product tax configuration (Phase 6).
+=== step: Tax by registration or rate | an-tax
+Choose the GSTIN and period. Switch the grouping between GST registration, tax rate and committed orders.
+=== step: HSN summary | an-hsn
+One row per HSN code and rate. Quantities are in the units of the invoice lines.
+=== result
+Tax figures that never change after posting: they are read from the invoice's stored tax rows and are **never recalculated** with today's tax settings.
+=== notes
+- These reports are for review only. They are not a GST return and nothing is filed from them; returns and portal reconciliation come in Phase 13.
+=== mistakes
+- Expecting a changed tax rate to update old invoices — posted invoices keep the tax that applied on their invoice date.

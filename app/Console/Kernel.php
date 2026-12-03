@@ -39,6 +39,7 @@ final class Kernel
                 'integrations:schedule' => $this->integrations(true, false, $options),
                 'integrations:work' => $this->integrations(false, true, $options),
                 'integrations:ingest' => $this->ingestOrders(),
+                'reports:run' => $this->runReports(),
                 'help', '--help', '-h' => $this->help(),
                 default => $this->fail("Unknown command [{$command}]. Run: php bin/console help"),
             };
@@ -267,6 +268,14 @@ final class Kernel
         return 0;
     }
 
+    /** Phase 9C: produce the scheduled sales reports that are due (run every few minutes from cron). */
+    private function runReports(): int
+    {
+        $n = (new \App\Services\Sales\Analytics\ReportScheduleService(App::db()))->runDue(null, fn (string $l) => $this->line('  ' . $l));
+        $this->line("[OK] {$n} scheduled report(s) run.");
+        return 0;
+    }
+
     private function check(): int
     {
         $ok = true;
@@ -310,6 +319,7 @@ final class Kernel
               integrations:schedule   Only queue due scheduled / retry jobs
               integrations:work       Only run queued jobs
               integrations:ingest     Hand imported orders to order management (needs Phase 9)
+              reports:run             Produce scheduled sales reports that are due (cron, e.g. every 15 minutes)
               migrate:status          Show migration status
               migrate:rollback        Roll back the last batch   [--step=N]
               migrate:fresh           Drop all tables and re-run migrations (blocked in production unless --force)

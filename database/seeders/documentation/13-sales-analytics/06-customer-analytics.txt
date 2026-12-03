@@ -1,0 +1,23 @@
+title: Customer analytics
+slug: customer-analytics
+section: Sales Analytics
+featured: no
+keywords: customer new returning repeat frequency segment high value frequent dormant one time cancellations masking privacy
+related: sales-analytics-dashboard, report-filters, exporting-reports
+summary: New and returning customers, order frequency, cancellations and segments from configurable rules — with customer names masked where your role requires it.
+=== what
+**Sales Analytics → Customer Analytics** counts the customers who ordered in the period, how many were **new** (first committed order in the period) or **returning**, the average number of orders per customer and customers with cancellations. **Segments** sort customers by rules you set in **Settings → Sales analytics**: high value (order value at or above an amount), frequent (at least a number of orders), one-time, new and dormant (no order for a number of days).
+=== why
+To know how much of the business comes from repeat customers and which customers to look after.
+=== who
+- Needs **sales_analytics.view_customer_analytics**. Names follow the *customer name* field rule (hidden, masked or visible); customer codes stay visible. Phone numbers, e-mail addresses and addresses are never part of analytics or exports.
+=== prerequisites
+- Customers with committed orders.
+=== step: Read the customer figures | an-customers
+The tiles show the totals; the segment list shows how many customers fall into each rule; the table lists customers with orders, committed and cancelled orders, value and average order value.
+=== result
+Customer figures that respect your permissions on screen and in every export.
+=== notes
+- Segments are recalculated from the records whenever you open the page — changing a rule changes the result immediately.
+=== mistakes
+- Using guest orders for repeat-customer analysis — each walk-in guest record counts as its own customer.

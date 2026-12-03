@@ -5596,5 +5596,394 @@
     "label": "How much of each item is on invoices."
    }
   ]
+ },
+ "an-dashboard": {
+  "caption": "Sales Analytics → Dashboard.",
+  "width": 1366,
+  "height": 1250,
+  "markers": [
+   {
+    "x": 24.82,
+    "y": 27.28,
+    "label": "Pick a period, a financial year or exact dates."
+   },
+   {
+    "x": 98.32,
+    "y": 51.81,
+    "label": "Order counts by status in the period."
+   },
+   {
+    "x": 23.06,
+    "y": 85.76,
+    "label": "Values of confirmed orders — order value is not revenue."
+   },
+   {
+    "x": 23.06,
+    "y": 45.26,
+    "label": "Open to read how every figure is calculated."
+   }
+  ]
+ },
+ "an-dashboard-top": {
+  "caption": "Top lists on the dashboard.",
+  "width": 1366,
+  "height": 1000,
+  "markers": [
+   {
+    "x": 73.62,
+    "y": 10.22,
+    "label": "Cancellation, fulfillment and invoicing rates."
+   },
+   {
+    "x": 23.06,
+    "y": 47.61,
+    "label": "Products ranked by quantity."
+   },
+   {
+    "x": 23.06,
+    "y": 92.84,
+    "label": "Platforms ranked by order value."
+   }
+  ]
+ },
+ "an-trends": {
+  "caption": "Sales Analytics → Trends.",
+  "width": 1366,
+  "height": 1150,
+  "markers": [
+   {
+    "x": 72.15,
+    "y": 24.78,
+    "label": "Day, week, month, quarter or financial year."
+   },
+   {
+    "x": 36.65,
+    "y": 38.29,
+    "label": "Compare with another date range."
+   },
+   {
+    "x": 4.39,
+    "y": 1.6,
+    "label": "Order value and invoiced value per period."
+   }
+  ]
+ },
+ "an-compare": {
+  "caption": "Comparing November with October.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 23.06,
+    "y": 11.38,
+    "label": "Each measure side by side with the change."
+   }
+  ]
+ },
+ "an-platforms": {
+  "caption": "Sales Analytics → Platform Performance.",
+  "width": 1366,
+  "height": 1250,
+  "markers": [
+   {
+    "x": 98.98,
+    "y": 92.84,
+    "label": "Contribution to total order value."
+   },
+   {
+    "x": 50.77,
+    "y": 92.84,
+    "label": "Cancellation rate per platform."
+   },
+   {
+    "x": 23.06,
+    "y": 69.09,
+    "label": "Platform → seller account → order → invoice → dispatch."
+   }
+  ]
+ },
+ "an-accounts": {
+  "caption": "Sales Analytics → Seller Accounts.",
+  "width": 1366,
+  "height": 1100,
+  "markers": [
+   {
+    "x": 72.15,
+    "y": 25.91,
+    "label": "Narrow to one platform's accounts."
+   },
+   {
+    "x": 23.06,
+    "y": 46.34,
+    "label": "Order value per seller account."
+   }
+  ]
+ },
+ "an-products": {
+  "caption": "Sales Analytics → Products.",
+  "width": 1366,
+  "height": 1250,
+  "markers": [
+   {
+    "x": 65.36,
+    "y": 91.05,
+    "label": "Ordered, invoiced, dispatched and cancelled quantities."
+   },
+   {
+    "x": 48.34,
+    "y": 48.62,
+    "label": "Products selling no more than the slow-mover threshold."
+   }
+  ]
+ },
+ "an-customers": {
+  "caption": "Sales Analytics → Customers.",
+  "width": 1366,
+  "height": 1150,
+  "markers": [
+   {
+    "x": 98.32,
+    "y": 44.32,
+    "label": "New and returning customers, order frequency."
+   },
+   {
+    "x": 23.06,
+    "y": 79.05,
+    "label": "Segments come from the rules in Settings."
+   }
+  ]
+ },
+ "an-invoices": {
+  "caption": "Sales Analytics → Invoices.",
+  "width": 1366,
+  "height": 1150,
+  "markers": [
+   {
+    "x": 73.62,
+    "y": 86.16,
+    "label": "Invoices by status and invoice date."
+   },
+   {
+    "x": 36.65,
+    "y": 31.54,
+    "label": "Posted, cancelled or all invoice statuses."
+   }
+  ]
+ },
+ "an-outstanding": {
+  "caption": "Outstanding invoices report.",
+  "width": 1366,
+  "height": 850,
+  "markers": [
+   {
+    "x": 84.55,
+    "y": 75.84,
+    "label": "Payment status recorded on the order."
+   }
+  ]
+ },
+ "an-tax": {
+  "caption": "Sales Analytics → Tax.",
+  "width": 1366,
+  "height": 1050,
+  "markers": [
+   {
+    "x": 48.49,
+    "y": 42.86,
+    "label": "One GST registration or all."
+   },
+   {
+    "x": 76.48,
+    "y": 101.26,
+    "label": "CGST, SGST and IGST from the invoice snapshots."
+   }
+  ]
+ },
+ "an-hsn": {
+  "caption": "HSN summary report.",
+  "width": 1366,
+  "height": 800,
+  "markers": [
+   {
+    "x": 23.06,
+    "y": 80.58,
+    "label": "Quantities and values per HSN code."
+   }
+  ]
+ },
+ "an-discounts": {
+  "caption": "Discount analysis by platform.",
+  "width": 1366,
+  "height": 950,
+  "markers": [
+   {
+    "x": 59.86,
+    "y": 90.28,
+    "label": "Item discounts and order discounts separately."
+   }
+  ]
+ },
+ "an-profit": {
+  "caption": "Sales Analytics → Profitability (estimate).",
+  "width": 1366,
+  "height": 1150,
+  "markers": [
+   {
+    "x": 22.99,
+    "y": 15.01,
+    "label": "Estimates only — not net profit."
+   },
+   {
+    "x": 56.11,
+    "y": 91.25,
+    "label": "Inventory cost of the dispatched goods."
+   },
+   {
+    "x": 98.98,
+    "y": 91.25,
+    "label": "Gross margin on costed lines."
+   }
+  ]
+ },
+ "an-reports": {
+  "caption": "Sales Analytics → All Reports.",
+  "width": 1366,
+  "height": 1150,
+  "markers": [
+   {
+    "x": 58.64,
+    "y": 44.82,
+    "label": "Period reports."
+   }
+  ]
+ },
+ "an-report-monthly": {
+  "caption": "The monthly sales report.",
+  "width": 1366,
+  "height": 1000,
+  "markers": [
+   {
+    "x": 80.88,
+    "y": 58.52,
+    "label": "CSV, Excel or PDF — with the active filters."
+   },
+   {
+    "x": 89.41,
+    "y": 58.52,
+    "label": "A printable version."
+   }
+  ]
+ },
+ "an-filters": {
+  "caption": "Report filters.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 72.15,
+    "y": 37.89,
+    "label": "Order source: marketplace, website, offline…"
+   },
+   {
+    "x": 48.49,
+    "y": 46.52,
+    "label": "Category, brand, product and variant."
+   },
+   {
+    "x": 83.6,
+    "y": 59.41,
+    "label": "Save the filters for later."
+   }
+  ]
+ },
+ "an-saved": {
+  "caption": "Sales Analytics → Saved Reports.",
+  "width": 1366,
+  "height": 700,
+  "markers": [
+   {
+    "x": 40.3,
+    "y": 42.22,
+    "label": "A saved filter set; the default opens automatically."
+   }
+  ]
+ },
+ "an-schedules": {
+  "caption": "Sales Analytics → Scheduled Reports.",
+  "width": 1366,
+  "height": 1250,
+  "markers": [
+   {
+    "x": 76.41,
+    "y": 36.06,
+    "label": "The report to produce."
+   },
+   {
+    "x": 56.42,
+    "y": 43.55,
+    "label": "The period covered by each run."
+   },
+   {
+    "x": 69.75,
+    "y": 43.55,
+    "label": "How often it runs."
+   },
+   {
+    "x": 56.42,
+    "y": 70.54,
+    "label": "Only users allowed to see the report can receive it."
+   }
+  ]
+ },
+ "an-history": {
+  "caption": "Sales Analytics → Execution History.",
+  "width": 1366,
+  "height": 800,
+  "markers": [
+   {
+    "x": 78.63,
+    "y": 29.66,
+    "label": "Delivered, skipped or failed — with the reason."
+   }
+  ]
+ },
+ "an-reconciliation": {
+  "caption": "Sales Analytics → Reconciliation.",
+  "width": 1366,
+  "height": 1250,
+  "markers": [
+   {
+    "x": 37.24,
+    "y": 57.84,
+    "label": "Each check explains what it compares."
+   },
+   {
+    "x": 34.89,
+    "y": 46.42,
+    "label": "Run the checks for the filtered orders."
+   },
+   {
+    "x": 34.16,
+    "y": 46.42,
+    "label": "Keep a record of the run."
+   }
+  ]
+ },
+ "an-payments": {
+  "caption": "Payments and fulfillment on the dashboard.",
+  "width": 1366,
+  "height": 1000,
+  "markers": [
+   {
+    "x": 23.06,
+    "y": 10.23,
+    "label": "Payment status as recorded — not cash received."
+   },
+   {
+    "x": 23.06,
+    "y": 60.48,
+    "label": "Dispatch, delivery and timing figures."
+   }
+  ]
  }
 }

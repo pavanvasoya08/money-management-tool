@@ -34,6 +34,7 @@ use App\Controllers\Product\ProductDetailController;
 use App\Controllers\Product\ProductReportController;
 use App\Controllers\Sales\DispatchController;
 use App\Controllers\Sales\FulfillmentController;
+use App\Controllers\Sales\SalesAnalyticsController;
 use App\Controllers\Sales\SalesCustomerController;
 use App\Controllers\Sales\SalesInvoiceController;
 use App\Controllers\Sales\SalesImportController;
@@ -729,6 +730,39 @@ return static function (Router $r): void {
             $r->post('/imports/errors/{id}/retry', [$X, 'retry'], 'sales.imports.retry', $s('retry_import'));
             $r->post('/imports/errors/{id}/ignore', [$X, 'ignore'], 'sales.imports.ignore', $s('retry_import'));
             $r->get('/settings', [$X, 'settings'], 'sales.settings', $s('view'));
+
+            // Phase 9C — sales analytics, reports, saved filters, schedules, history, reconciliation
+            $A = SalesAnalyticsController::class;
+            $an = static fn (string $a): array => ['can:sales_analytics.' . $a];
+            $r->get('/analytics', [$A, 'dashboard'], 'sales.analytics.dashboard', $an('view_dashboard'));
+            $r->get('/analytics/overview', [$A, 'overview'], 'sales.analytics.overview', $an('view_reports'));
+            $r->get('/analytics/trends', [$A, 'trends'], 'sales.analytics.trends', $an('view_reports'));
+            $r->get('/analytics/platforms', [$A, 'platforms'], 'sales.analytics.platforms', $an('view_platform_analytics'));
+            $r->get('/analytics/seller-accounts', [$A, 'accounts'], 'sales.analytics.accounts', $an('view_seller_analytics'));
+            $r->get('/analytics/products', [$A, 'products'], 'sales.analytics.products', $an('view_product_analytics'));
+            $r->get('/analytics/categories', [$A, 'categories'], 'sales.analytics.categories', $an('view_product_analytics'));
+            $r->get('/analytics/customers', [$A, 'customers'], 'sales.analytics.customers', $an('view_customer_analytics'));
+            $r->get('/analytics/invoices', [$A, 'invoices'], 'sales.analytics.invoices', $an('view_reports'));
+            $r->get('/analytics/discounts', [$A, 'discounts'], 'sales.analytics.discounts', $an('view_sales_values'));
+            $r->get('/analytics/tax', [$A, 'tax'], 'sales.analytics.tax', $an('view_tax_values'));
+            $r->get('/analytics/fulfillment', [$A, 'fulfillment'], 'sales.analytics.fulfillment', $an('view_reports'));
+            $r->get('/analytics/dispatch', [$A, 'dispatch'], 'sales.analytics.dispatch', $an('view_reports'));
+            $r->get('/analytics/profitability', [$A, 'profitability'], 'sales.analytics.profitability', $an('view_profitability'));
+            $r->get('/analytics/reconciliation', [$A, 'reconciliation'], 'sales.analytics.reconciliation', $an('view_reconciliation'));
+            $r->post('/analytics/reconciliation', [$A, 'logReconciliation'], 'sales.analytics.reconciliation.log', $an('view_reconciliation'));
+            $r->get('/analytics/reports', [$A, 'reportIndex'], 'sales.analytics.reports', $an('view_reports'));
+            $r->get('/analytics/reports/{report}', [$A, 'report'], 'sales.analytics.report', $an('view_reports'));
+            $r->get('/analytics/reports/{report}/export', [$A, 'export'], 'sales.analytics.export', $an('view_reports'));
+            $r->get('/analytics/reports/{report}/print', [$A, 'printReport'], 'sales.analytics.print', $an('print'));
+            $r->get('/analytics/saved', [$A, 'saved'], 'sales.analytics.saved', $an('view'));
+            $r->post('/analytics/saved', [$A, 'saveFilter'], 'sales.analytics.saved.save', $an('manage_saved_reports'));
+            $r->get('/analytics/saved/{id}/open', [$A, 'openSaved'], 'sales.analytics.saved.open', $an('view'));
+            $r->post('/analytics/saved/{id}', [$A, 'savedAction'], 'sales.analytics.saved.action', $an('manage_saved_reports'));
+            $r->get('/analytics/schedules', [$A, 'schedules'], 'sales.analytics.schedules', $an('schedule_reports'));
+            $r->post('/analytics/schedules', [$A, 'saveSchedule'], 'sales.analytics.schedules.save', $an('schedule_reports'));
+            $r->post('/analytics/schedules/{id}', [$A, 'scheduleAction'], 'sales.analytics.schedules.action', $an('schedule_reports'));
+            $r->get('/analytics/history', [$A, 'history'], 'sales.analytics.history', $an('view'));
+            $r->get('/analytics/history/{id}/download', [$A, 'download'], 'sales.analytics.download', $an('view'));
 
             // Phase 9B — invoices
             $V = SalesInvoiceController::class;

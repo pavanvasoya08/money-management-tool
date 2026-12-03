@@ -1,0 +1,25 @@
+title: Product sales reports
+slug: product-sales-reports
+section: Sales Analytics
+featured: no
+keywords: product sales best seller slow moving cancellations category brand variant quantity invoiced dispatched discount report
+related: report-filters, profitability-analysis, exporting-reports
+summary: Ordered, invoiced, dispatched and cancelled quantities and values per product, category, brand and variant, with best and slow sellers and discounts.
+=== what
+**Sales Analytics → Product Performance** lists every product sold in the period with ordered, invoiced, dispatched and cancelled quantities, gross value, discounts, taxable value, tax and share of the taxable total. It also shows best sellers, **slow-selling products** (sold no more than the slow-mover quantity set in Settings → Sales analytics) and products with frequent cancellations. **Category Performance** rolls subcategories up into their category.
+=== why
+To plan stock and promotions from what actually sells — and to find products that are often cancelled.
+=== who
+- Needs **sales_analytics.view_product_analytics**; values need **view_sales_values**, tax needs **view_tax_values**.
+=== prerequisites
+- Committed orders in the period.
+=== step: Read product performance | an-products
+Filter by category, brand, product or variant. Product names come from the snapshot stored on each order line, so later renames do not change history.
+=== step: Discounts by product or channel | an-discounts
+**Discount Analytics** separates item discounts from order discounts and groups them by product, platform, seller account, category or customer, with the discount rate and the number of discounted lines.
+=== result
+Product, variant, category and brand reports with the same filters, ready to export.
+=== notes
+- Quantities follow the order lines: invoiced from posted invoices, dispatched from posted dispatches.
+=== mistakes
+- Setting the slow-mover quantity very high — every product then looks slow.

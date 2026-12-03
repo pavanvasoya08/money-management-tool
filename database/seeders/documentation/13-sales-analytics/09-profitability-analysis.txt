@@ -1,0 +1,24 @@
+title: Estimated profitability
+slug: profitability-analysis
+section: Sales Analytics
+featured: no
+keywords: profitability gross profit margin cost of goods cogs estimate inventory cost dispatched product category platform
+related: product-sales-reports, platform-performance, sales-analytics-dashboard
+summary: Estimated gross profit and margin on dispatched goods — sales value against the inventory cost posted for them — by product, category, brand, platform or account.
+=== what
+**Sales Analytics → Profitability** compares, for goods that were dispatched, the **sales value excluding tax** (the order line's taxable value for the dispatched quantity) with the **cost of goods** the inventory ledger (Phase 7) posted when they left the warehouse. Gross profit = sales value − cost; margin = gross profit ÷ sales value, both on costed lines only.
+=== why
+To see which products and channels earn the most per rupee of sales, using the cost the stock system actually recorded.
+=== who
+- Needs **sales_analytics.view_profitability**. The cost column needs **view_cost_data**; profit and margin need **view_estimated_margins**.
+=== prerequisites
+- Posted dispatches whose stock movement carries a cost (opening stock or inward entries with unit cost).
+=== step: Read the estimate | an-profit
+Group by product, category, brand, platform or seller account. **Quantity without cost** shows dispatched quantity with no cost on its stock movement — those lines are left out of the margin instead of being counted at zero cost.
+=== result
+An estimate clearly marked as such on screen and in every export.
+=== notes
+- This is **not** net profit. Marketplace commissions and fees, courier costs, returns and overheads are not deducted because no verified records exist yet; shipping charges entered on dispatches are unverified and shown separately elsewhere. Tax is not income. Profit and loss statements come in Phase 12.
+- The selling price is never used as cost.
+=== mistakes
+- Quoting the margin as the business's profit — it is a gross estimate on dispatched goods only.

@@ -1,0 +1,23 @@
+title: Platform performance
+slug: platform-performance
+section: Sales Analytics
+featured: no
+keywords: platform marketplace amazon flipkart meesho website channel contribution share drill down cancellation rate seller account order invoice dispatch
+related: seller-account-reports, sales-analytics-dashboard, report-filters
+summary: Compare platforms and channels by orders, value, invoiced value, cancellations and contribution, and drill down to the orders behind a figure.
+=== what
+**Sales Analytics → Platform Performance** shows, per platform, the orders, committed orders, cancellations, fulfilled orders, quantities, gross, discount, taxable, tax and order value, invoiced value, average order value, cancellation rate and **contribution** (share of the total order value). Orders without a platform are grouped by their source — manual, offline or other.
+=== why
+To see which channels bring the business, where cancellations are high and how much of each platform's orders has already been invoiced.
+=== who
+- Needs **sales_analytics.view_platform_analytics** (values need **view_sales_values**).
+=== prerequisites
+- Orders with a platform (imported marketplace orders, or orders entered with a platform and seller account).
+=== step: Compare platforms | an-platforms
+The chart ranks platforms by order value; the table holds every figure with a total row. **Drill down** opens the platform's seller accounts, then their orders, and from an order its invoices and dispatches.
+=== result
+A comparison that adds up to the dashboard totals for the same filters.
+=== notes
+- Marketplace commissions, fees and settlements are **not** deducted — they are not recorded yet (Phase 10). Platform figures are order values, not payouts.
+=== mistakes
+- Reading contribution as profit share — it is the share of order value only.

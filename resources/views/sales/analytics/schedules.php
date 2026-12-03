@@ -1,0 +1,54 @@
+<?php
+/**
+ * Scheduled reports. @var list<array<string, mixed>> $rows @var array<string, mixed>|null $edit @var list<int> $recipients @var bool $new @var array<string, array<int, mixed>> $reports
+ * @var bool $mail @var list<array<string, mixed>> $users @var array<string, mixed> $opts
+ */
+use App\Services\Sales\Analytics\ReportScheduleService as RS;
+use App\Services\Sales\SalesOrderService;
+use App\Support\SalesView;
+
+$form = $edit !== null || $new;
+$e = $edit ?? ['id' => 0, 'name' => '', 'report_key' => 'monthly', 'period' => 'previous_month', 'frequency' => 'monthly', 'run_day' => 1, 'run_hour' => 7, 'format' => 'pdf', 'filters' => '{}', 'email_notice' => 0, 'status' => 'active'];
+$v = static fn (string $k): string => (string) old($k, (string) ($e[$k] ?? ''));
+$ef = (array) json_decode((string) ($e['filters'] ?? '{}'), true);
+$rec = array_map('intval', (array) old('recipients', $recipients));
+?>
+<div class="page-head"><div><h1>Scheduled Reports</h1><p>Reports produced automatically for a reporting period and handed to internal users. Each recipient receives the report built with their own permissions.</p></div>
+    <div class="page-actions"><a class="btn btn-primary" href="<?= e(route('sales.analytics.schedules', ['new' => 1])) ?>"><i data-lucide="plus" class="icon-sm"></i>New schedule</a></div></div>
+<div class="alert alert-info small"><i data-lucide="info" class="icon-sm"></i> Runs when the server's cron calls <code>php bin/console reports:run</code> (e.g. every 15 minutes), or with "Run now". Files appear in <a href="<?= e(route('sales.analytics.history')) ?>">Report Execution History</a> for each recipient.
+    <?= $mail ? 'A notice e-mail (without the report) is sent when "E-mail notice" is on.' : 'No mail service is configured (MAIL_DRIVER is not "mail"), so no e-mail is ever sent — recipients download the file in the app.' ?></div>
+<div class="row g-4">
+    <div class="col-xl-<?= $form ? '5' : '12' ?>"><div class="card app-card list-card">
+        <?php if ($rows === []): ?><div class="card-body"><?= $view->partial('partials/empty', ['icon' => 'calendar-clock', 'text' => 'No schedules yet.']) ?></div><?php else: ?>
+        <div class="table-responsive"><table class="table app-table mb-0 table-stack"><thead><tr><th>Schedule</th><th>When</th><th>Next run</th><th>Last run</th><th>Status</th></tr></thead><tbody>
+            <?php foreach ($rows as $r): ?><tr class="<?= $edit !== null && (int) $edit['id'] === (int) $r['id'] ? 'table-active' : '' ?>">
+                <td data-label="Schedule"><a class="fw-semibold" href="<?= e(route('sales.analytics.schedules', ['edit' => $r['id']])) ?>"><?= e($r['name']) ?></a><span class="d-block small text-secondary"><?= e(\App\Services\Sales\Analytics\SalesReportService::REPORTS[$r['report_key']][0] ?? $r['report_key']) ?> · <?= e(RS::PERIODS[$r['period']]) ?> · <?= e(strtoupper($r['format'])) ?> · <?= (int) $r['recipients'] ?> recipient(s)</span></td>
+                <td data-label="When" class="small"><?= e(RS::FREQUENCIES[$r['frequency']]) ?><?= $r['frequency'] === 'weekly' ? ' · ' . e(RS::WEEKDAYS[(int) $r['run_day']] ?? '') : ($r['run_day'] !== null ? ' · day ' . (int) $r['run_day'] : '') ?> · <?= sprintf('%02d:00', (int) $r['run_hour']) ?></td>
+                <td data-label="Next run" class="small"><?= $r['next_run_at'] ? e(format_datetime($r['next_run_at'])) : '—' ?></td>
+                <td data-label="Last run" class="small"><?= $r['last_run_at'] ? e(format_datetime($r['last_run_at'])) . ' · ' . e((string) $r['last_status']) : '—' ?></td>
+                <td data-label="Status"><?= SalesView::pill((string) $r['status']) ?></td></tr><?php endforeach; ?>
+        </tbody></table></div><?php endif; ?>
+    </div></div>
+    <?php if ($form): ?><div class="col-xl-7"><div class="card app-card"><div class="card-header d-flex justify-content-between"><span><?= $edit === null ? 'New schedule' : 'Edit ' . e($edit['name']) ?></span>
+        <?php if ($edit !== null): ?><span class="d-flex gap-2"><form method="post" action="<?= e(route('sales.analytics.schedules.action', ['id' => $edit['id']])) ?>"><?= csrf_field() ?><input type="hidden" name="action" value="run"><button class="btn btn-sm btn-light" type="submit"><i data-lucide="play" class="icon-sm"></i>Run now</button></form>
+            <form method="post" action="<?= e(route('sales.analytics.schedules.action', ['id' => $edit['id']])) ?>" data-confirm="Delete this schedule?"><?= csrf_field() ?><input type="hidden" name="action" value="delete"><button class="btn btn-sm btn-light text-danger" type="submit">Delete</button></form></span><?php endif; ?></div><div class="card-body">
+        <form method="post" action="<?= e(route('sales.analytics.schedules.save')) ?>" class="row g-3"><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int) $e['id'] ?>">
+            <div class="col-md-6"><label class="form-label" for="s-name">Name</label><input class="form-control<?= invalid('name') ?>" id="s-name" name="name" value="<?= e($v('name')) ?>" maxlength="100" required><?= $view->partial('partials/field-error', ['field' => 'name']) ?></div>
+            <div class="col-md-6"><label class="form-label" for="s-report">Report</label><select class="form-select<?= invalid('report_key') ?>" id="s-report" name="report_key"><?php foreach ($reports as $k => $r): ?><option value="<?= e($k) ?>" <?= $v('report_key') === $k ? 'selected' : '' ?>><?= e($r[0]) ?></option><?php endforeach; ?></select><?= $view->partial('partials/field-error', ['field' => 'report_key']) ?></div>
+            <div class="col-md-4"><label class="form-label" for="s-period">Reporting period</label><select class="form-select" id="s-period" name="period"><?php foreach (RS::PERIODS as $k => $l): ?><option value="<?= e($k) ?>" <?= $v('period') === $k ? 'selected' : '' ?>><?= e($l) ?></option><?php endforeach; ?></select></div>
+            <div class="col-md-4"><label class="form-label" for="s-freq">Frequency</label><select class="form-select" id="s-freq" name="frequency"><?php foreach (RS::FREQUENCIES as $k => $l): ?><option value="<?= e($k) ?>" <?= $v('frequency') === $k ? 'selected' : '' ?>><?= e($l) ?></option><?php endforeach; ?></select></div>
+            <div class="col-md-2"><label class="form-label" for="s-day">Day</label><input class="form-control<?= invalid('run_day') ?>" type="number" min="1" max="28" id="s-day" name="run_day" value="<?= e($v('run_day') ?: '1') ?>"><?= $view->partial('partials/field-error', ['field' => 'run_day']) ?></div>
+            <div class="col-md-2"><label class="form-label" for="s-hour">Hour</label><input class="form-control<?= invalid('run_hour') ?>" type="number" min="0" max="23" id="s-hour" name="run_hour" value="<?= e($v('run_hour')) ?>"></div>
+            <div class="col-12 small text-secondary">Day: weekday 1 (Monday) – 7 (Sunday) for weekly, day of the month 1 – 28 for monthly and quarterly; ignored for daily. Hour in business time.</div>
+            <div class="col-md-4"><label class="form-label" for="s-format">Format</label><select class="form-select<?= invalid('format') ?>" id="s-format" name="format"><?php foreach (['pdf' => 'PDF', 'xlsx' => 'Excel', 'csv' => 'CSV'] as $k => $l): ?><option value="<?= e($k) ?>" <?= $v('format') === $k ? 'selected' : '' ?>><?= e($l) ?></option><?php endforeach; ?></select><?= $view->partial('partials/field-error', ['field' => 'format']) ?></div>
+            <div class="col-md-4"><label class="form-label" for="s-plat">Platform filter</label><select class="form-select" id="s-plat" name="filters[platform]"><option value="">All</option><?php foreach ($opts['platforms'] as $o): ?><option value="<?= (int) $o['id'] ?>" <?= (string) ($ef['platform'] ?? '') === (string) $o['id'] ? 'selected' : '' ?>><?= e($o['name']) ?></option><?php endforeach; ?></select></div>
+            <div class="col-md-4"><label class="form-label" for="s-gst">GSTIN filter</label><select class="form-select" id="s-gst" name="filters[gst]"><option value="">All</option><?php foreach ($opts['gsts'] as $o): ?><option value="<?= (int) $o['id'] ?>" <?= (string) ($ef['gst'] ?? '') === (string) $o['id'] ? 'selected' : '' ?>><?= e($o['gstin']) ?></option><?php endforeach; ?></select></div>
+            <div class="col-md-4"><label class="form-label" for="s-wh">Warehouse filter</label><select class="form-select" id="s-wh" name="filters[warehouse]"><option value="">All</option><?php foreach ($opts['warehouses'] as $o): ?><option value="<?= (int) $o['id'] ?>" <?= (string) ($ef['warehouse'] ?? '') === (string) $o['id'] ? 'selected' : '' ?>><?= e($o['code']) ?></option><?php endforeach; ?></select></div>
+            <div class="col-md-4"><label class="form-label" for="s-src">Order source filter</label><select class="form-select" id="s-src" name="filters[source]"><option value="">All</option><?php foreach (SalesOrderService::SOURCES as $k => $l): ?><option value="<?= e($k) ?>" <?= ($ef['source'] ?? '') === $k ? 'selected' : '' ?>><?= e($l) ?></option><?php endforeach; ?></select></div>
+            <div class="col-md-4"><label class="form-label" for="s-status">Status</label><select class="form-select" id="s-status" name="status"><option value="active" <?= $v('status') === 'active' ? 'selected' : '' ?>>Active</option><option value="inactive" <?= $v('status') === 'inactive' ? 'selected' : '' ?>>Inactive</option></select></div>
+            <div class="col-12"><label class="form-label">Recipients</label><div class="recipient-list border rounded p-2<?= invalid('recipients') ?>"><?php foreach ($users as $u): ?><div class="form-check"><input class="form-check-input" type="checkbox" name="recipients[]" value="<?= (int) $u['id'] ?>" id="r-<?= (int) $u['id'] ?>" <?= in_array((int) $u['id'], $rec, true) ? 'checked' : '' ?>><label class="form-check-label" for="r-<?= (int) $u['id'] ?>"><?= e($u['name']) ?> <span class="text-secondary small"><?= e($u['email']) ?></span></label></div><?php endforeach; ?></div>
+                <?= $view->partial('partials/field-error', ['field' => 'recipients']) ?><div class="form-text">Only users who may open this report and export this format can be chosen; this is checked again at every run.</div></div>
+            <div class="col-12"><div class="form-check"><input class="form-check-input" type="checkbox" id="s-mail" name="email_notice" value="1" <?= (int) $e['email_notice'] ? 'checked' : '' ?>><label class="form-check-label" for="s-mail">E-mail notice (no data, just a link) when a mail service is configured</label></div></div>
+            <div class="col-12 d-flex gap-2"><button class="btn btn-primary" type="submit"><i data-lucide="save" class="icon-sm"></i>Save schedule</button><a class="btn btn-light" href="<?= e(route('sales.analytics.schedules')) ?>">Close</a></div>
+        </form></div></div></div><?php endif; ?>
+</div>

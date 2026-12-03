@@ -2,7 +2,7 @@
 
 A secure, modular ERP for multi-partner e-commerce businesses, built on a lightweight custom PHP MVC framework (no Laravel/WordPress).
 
-**Current status: Phase 9B of 15 — invoicing, dispatch & fulfillment.**
+**Current status: Phase 9C of 15 — sales analytics, reports & integration.**
 
 | | |
 |---|---|
@@ -20,6 +20,7 @@ A secure, modular ERP for multi-partner e-commerce businesses, built on a lightw
 - ✅ [Phase 7 report](docs/PHASE-7.md) — **update steps**, warehouses, locations, stock ledger, opening stock, inward/outward, transfers, adjustments, batches, serials, reservations, FIFO / weighted average, reports, test results
 - ✅ [Phase 9A report](docs/PHASE-9A.md) — **update steps**, customers, manual and marketplace orders, server-side pricing and GST, statuses, approvals, stock reservation, cancellation, imports and exceptions, test results
 - ✅ [Phase 9B report](docs/PHASE-9B.md) — **update steps**, GST invoices with numbering per GSTIN, PDFs and approvals, picking, packing, dispatch with stock deduction through the inventory ledger, manual tracking, partial fulfillment, delivery confirmation, test results
+- ✅ [Phase 9C report](docs/PHASE-9C.md) — **update steps (cron `reports:run`)**, sales dashboard and metric definitions, 26 reports, platform / product / customer / tax / discount analytics, estimated profitability methodology, exports, scheduled reports, reconciliation checks, test results
 - ✅ [Phase 8C report](docs/PHASE-8C.md) — **update steps (cron worker, HTTPS, APP_URL)**, Shopify / WooCommerce / Amazon SP-API adapters, authorization, mapping, inventory and order sync, webhooks, jobs and retries, test results
 - ✅ [Phase 8B report](docs/PHASE-8B.md) — **update steps (incl. `key:generate --credentials`)**, seller accounts, mappings and defaults, encrypted credentials and rotation, user assignments, activation approval, test results
 - ✅ [Phase 8A report](docs/PHASE-8A.md) — **update steps**, platform master, categories, configuration and capabilities, GST / business / warehouse mappings, documents, notes, history, test results
@@ -166,9 +167,18 @@ Open http://127.0.0.1:8000 and sign in.
 - **Tracking and delivery:** manual tracking with 11 statuses and history, provider tracking links, delivery confirmed only by a user with proof of delivery. No live courier integration is claimed.
 - **Permissions:** `sales_invoices`, `sales_fulfillment`, `sales_dispatch` with warehouse scope for operators and masked amounts.
 
+## What Phase 9C adds
+
+- **Sales dashboard:** order counts by status, committed sales values (order value is never called revenue), posted invoice values, payment status *as recorded*, dispatch and delivery figures, rates and top lists — each with a written definition.
+- **26 reports** with date, financial-year and business filters: daily to FY, order and invoice registers, product, variant, category, brand, customer, platform, seller account, GSTIN, warehouse, status, cancellations, fulfillment, dispatch, delivery, discounts, tax, HSN, outstanding invoices, profitability.
+- **Analytics:** platform contribution with drill-down, best and slow sellers, new vs returning customers and configurable segments, trends by day / week / month / quarter / FY with period comparison, stored-tax CGST / SGST / IGST and HSN summaries.
+- **Estimated profitability** from the inventory cost of dispatched goods — clearly marked as an estimate; fees, settlements and net profit are later phases.
+- **Exports and schedules:** CSV, Excel, PDF and print with field rules, masking, formula guard and audit; scheduled reports built per recipient with their own permissions (no e-mail without a configured service).
+- **Reconciliation:** ten read-only consistency checks across orders, invoices, dispatches, deliveries and reservations.
+
 ## Help & User Guide
 
-An in-app manual for Phases 1–9B (158 guides, annotated screenshots, search, FAQs) is available to every signed-in user under **Help & User Guide**. Managing it uses the `documentation.*` permissions. See [docs/HELP-GUIDE.md](docs/HELP-GUIDE.md).
+An in-app manual for Phases 1–9C (171 guides, annotated screenshots, search, FAQs) is available to every signed-in user under **Help & User Guide**. Managing it uses the `documentation.*` permissions. See [docs/HELP-GUIDE.md](docs/HELP-GUIDE.md).
 
 ## Commands
 
@@ -188,4 +198,4 @@ php tests/run.php [filter]              # automated tests (needs pdo_sqlite + cu
 1. Project setup & authentication ✅
 2. Super Admin complete control system ✅
 3. Partner management & capital ✅
-4. GST registrations ✅ · 5. Bank accounts ✅ · 6. Products & suppliers ✅ · 7. Inventory ✅ · 8. E-commerce platforms (8A platform master ✅, 8B seller accounts ✅, 8C integrations ✅) · 9. **Sales & orders** (9A sales order management ✅, 9B invoicing, dispatch & fulfillment ✅ ← current, 9C) · 10. Returns, refunds & settlements · 11. Expenses & purchases · 12. Accounting · 13. GST & tax · 14. Dashboard & financial reports · 15. Automation, audit & deployment
+4. GST registrations ✅ · 5. Bank accounts ✅ · 6. Products & suppliers ✅ · 7. Inventory ✅ · 8. E-commerce platforms (8A platform master ✅, 8B seller accounts ✅, 8C integrations ✅) · 9. **Sales & orders** (9A sales order management ✅, 9B invoicing, dispatch & fulfillment ✅, 9C sales analytics & reports ✅ ← current) · 10. Returns, refunds & settlements · 11. Expenses & purchases · 12. Accounting · 13. GST & tax · 14. Dashboard & financial reports · 15. Automation, audit & deployment

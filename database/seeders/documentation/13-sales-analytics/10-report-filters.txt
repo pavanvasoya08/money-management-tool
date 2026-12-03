@@ -1,0 +1,25 @@
+title: Report filters and saved reports
+slug: report-filters
+section: Sales Analytics
+featured: no
+keywords: filter financial year preset date range source platform seller account customer product variant category brand gstin warehouse status saved filters default
+related: sales-analytics-dashboard, exporting-reports, scheduled-reports
+summary: Narrow any analytics page or report with server-side filters and save filter sets you use often, with an optional default per page.
+=== what
+Every analytics page and report has the same filter bar: a ready period or financial year or exact dates, then the filters that fit the page — order source, platform, seller account, customer, product, variant, category, brand, GSTIN, business activity, warehouse and order, payment, fulfillment or invoice status. All filtering happens on the server.
+=== why
+To answer a specific question — for example marketplace sales of cushion covers in Gujarat last quarter — without exporting everything.
+=== who
+- Anyone who can open the page can filter it. Saving filters needs **sales_analytics.manage_saved_reports**.
+=== prerequisites
+- None.
+=== step: Filter a page | an-filters
+Set the filters and choose **Apply**; the active period is shown under the bar. **Reset** clears the filters and shows this financial year.
+=== step: Save and reuse filters | an-saved
+**Save these filters** stores the set under a name. A period such as *This month* moves with the calendar; tick **Keep these exact dates** to store fixed dates. **Open this page with these filters** makes the set your default for that page. **Sales Analytics → Saved Reports** lists your sets to open, make default or delete.
+=== result
+Saved sets are personal. They are checked against your current permissions every time they are used, so a set never shows more than you may see.
+=== notes
+- Filters only narrow results; they never widen your record scope.
+=== mistakes
+- Saving a filter with fixed dates and wondering why the numbers stop changing — use a moving period instead.

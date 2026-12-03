@@ -1,0 +1,23 @@
+title: Sales data reconciliation
+slug: sales-reconciliation
+section: Sales Analytics
+featured: no
+keywords: reconciliation consistency check order totals invoice totals over invoiced duplicate invoice missing invoice over dispatched delivered reservation incomplete fulfillment unlinked dispatch
+related: sales-analytics-dashboard, invoice-reports, exporting-reports
+summary: Read-only checks that order, invoice, dispatch, delivery and reservation records agree with each other.
+=== what
+**Sales Analytics → Reconciliation** runs ten checks on the orders of the period: order header against its items, invoice header against its items and tax rows, over-invoiced quantities, duplicate invoice numbers, goods dispatched but not invoiced, over-dispatched quantities, deliveries above the dispatched quantity, reservation inconsistencies, incomplete or inconsistent fulfillment and dispatches without a stock document or with a cancelled invoice.
+=== why
+Analytics are only as good as the records behind them. These checks find records that disagree, for example after an import or a manual database change, before the figures are used.
+=== who
+- Needs **sales_analytics.view_reconciliation**. Record scope applies.
+=== prerequisites
+- None.
+=== step: Run the checks | an-reconciliation
+Choose the period and filters, then **Run checks**. Each check explains what it compares and shows **OK** or the number of problems with the affected orders. **Save this run to the log** keeps a record with who ran it and the result.
+=== result
+A list of the records to look at. Nothing is changed automatically — correct the order, invoice or dispatch in its own module.
+=== notes
+- These checks compare the ERP's own records. Marketplace settlement reconciliation is Phase 10 and GST portal reconciliation is Phase 13.
+=== mistakes
+- Ignoring a *dispatched but not invoiced* result — invoice the goods or check whether the invoice was cancelled after dispatch.

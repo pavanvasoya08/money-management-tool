@@ -461,6 +461,26 @@ return [
         ],
         'data' => ['table' => 'warehouses', 'owner_column' => 'created_by', 'resource' => 'warehouse', 'columns' => ['warehouse' => 'id']],
     ],
+    // Phase 9C. Analytics read orders, invoices and dispatches within the user's analytics record scope (all / own
+    // orders / orders of assigned seller accounts). Value, tax, cost and margin columns each need their own action;
+    // customer names follow the customer_name field rule; contact details are never part of a report.
+    'sales_analytics' => [
+        'name' => 'Sales Analytics & Reports', 'icon' => 'chart-column', 'phase' => 9,
+        'actions' => [
+            'view' => 'Open sales analytics', 'view_all' => 'All orders', 'view_own' => 'Orders created by me', 'view_assigned' => 'Orders of assigned seller accounts',
+            'view_dashboard' => 'View the sales analytics dashboard', 'view_reports' => 'View sales reports', 'view_sales_values' => 'See sales amounts (order, invoice, discount values)',
+            'view_tax_values' => 'See tax amounts and tax summaries', 'view_customer_analytics' => 'View customer analytics', 'view_product_analytics' => 'View product, category and brand analytics',
+            'view_platform_analytics' => 'View platform analytics', 'view_seller_analytics' => 'View seller account analytics', 'view_profitability' => 'Open profitability analysis',
+            'view_cost_data' => 'See cost of goods from inventory', 'view_estimated_margins' => 'See estimated gross profit and margin', 'export_csv' => 'Export reports as CSV',
+            'export_excel' => 'Export reports as Excel', 'export_pdf' => 'Export reports as PDF', 'print' => 'Print reports', 'schedule_reports' => 'Create and manage scheduled reports',
+            'manage_saved_reports' => 'Save report filters', 'view_reconciliation' => 'Run sales data consistency checks', 'view_history' => 'View report execution history',
+        ],
+        'fields' => [
+            'customer_name' => $f('Customer names in analytics', true),
+        ],
+        'data' => ['table' => 'sales_orders', 'owner_column' => 'created_by', 'resource' => 'seller_account', 'resource_column' => 'seller_account_id',
+            'columns' => ['platform' => 'platform_id', 'seller_account' => 'seller_account_id', 'gst_registration' => 'gst_registration_id', 'warehouse' => 'warehouse_id']],
+    ],
     'returns_refunds' => [
         'name' => 'Returns & Refunds', 'icon' => 'undo-2', 'phase' => 10,
         'actions' => $std + $approvals,

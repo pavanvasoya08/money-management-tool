@@ -13,7 +13,9 @@ class Response
 
     public function __construct(public string $body = '', public int $status = 200, array $headers = [])
     {
-        $this->headers = ['Content-Type' => 'text/html; charset=UTF-8'] + $headers;
+        // The caller's Content-Type wins (any letter case); HTML is only the default.
+        $hasType = array_filter(array_keys($headers), static fn ($k): bool => strcasecmp((string) $k, 'Content-Type') === 0) !== [];
+        $this->headers = $hasType ? $headers : ['Content-Type' => 'text/html; charset=UTF-8'] + $headers;
     }
 
     public static function redirect(string $url, int $status = 302): self

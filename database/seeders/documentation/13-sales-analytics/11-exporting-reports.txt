@@ -1,0 +1,26 @@
+title: Exporting and printing reports
+slug: exporting-reports
+section: Sales Analytics
+featured: no
+keywords: export csv excel xlsx pdf print download report all reports audit permission formula injection masking
+related: report-filters, scheduled-reports, sales-analytics-dashboard
+summary: Export any sales report as CSV, Excel or PDF, or print it — with the active filters, your field permissions and an audit record.
+=== what
+**Sales Analytics → All Sales Reports** lists the period reports (daily, weekly, monthly, quarterly, financial year), registers, product, customer, channel, operations, tax and discount reports and the profitability estimate. Each report can be exported as **CSV**, **Excel** or **PDF**, or printed.
+=== why
+To share figures with your accountant or partners, or work on them in a spreadsheet.
+=== who
+- Each format has its own permission: **export_csv**, **export_excel**, **export_pdf** and **print**. The export menu only offers the formats you may use.
+=== prerequisites
+- Access to the report itself.
+=== step: Find the report | an-reports
+Reports are grouped by purpose. You only see the reports your permissions allow.
+=== step: Export or print | an-report-monthly
+Open a report, set the filters and choose **Export** or **Print**. The file contains exactly what you see: the active filters, the period, who generated it and when, and only the columns you may see — hidden columns are left out and masked values stay masked.
+=== result
+The file downloads and the export is recorded in **Execution History** and the activity log with the report, format, filters and row count.
+=== notes
+- Cell values that start with =, +, - or @ are prefixed so spreadsheets do not run them as formulas.
+- Contact details are never exported. A very large register is cut at 50,000 rows with a note — narrow the filters.
+=== mistakes
+- Exporting with yesterday's filters still applied — check the period line at the top of the file.

@@ -13,7 +13,7 @@ $cell = static function (mixed $v, array $c): string {
 <?php else: ?>
 <div class="table-responsive"><table class="table app-table mb-0 table-stack report-table">
     <thead><tr><?php foreach ($cols as $c): ?><th class="<?= in_array($c['type'] ?? '', ['money', 'number'], true) ? 'text-end' : '' ?>"><?= e($c['label']) ?></th><?php endforeach; ?></tr></thead>
-    <tbody><?php foreach ($rows as $r): ?><tr><?php foreach ($cols as $k => $c): ?><td data-label="<?= e($c['label']) ?>" class="<?= in_array($c['type'] ?? '', ['money', 'number'], true) ? 'text-end text-nowrap' : '' ?>"><?= $cell($r[$k] ?? null, $c) ?></td><?php endforeach; ?></tr><?php endforeach; ?></tbody>
+    <tbody><?php foreach ($rows as $r): ?><tr><?php foreach ($cols as $k => $c): ?><td data-label="<?= e($c['label']) ?>" class="<?= in_array($c['type'] ?? '', ['money', 'number'], true) ? 'text-end text-nowrap' : '' ?>"><?= isset($r['_links'][$k]) ? '<a href="' . e($r['_links'][$k]) . '">' . $cell($r[$k] ?? null, $c) . '</a>' : $cell($r[$k] ?? null, $c) ?></td><?php endforeach; ?></tr><?php endforeach; ?></tbody>
     <?php if (!empty($withTotals) && $result['totals'] !== null): ?>
     <tfoot><tr class="fw-semibold"><?php foreach ($cols as $k => $c): ?><td class="<?= in_array($c['type'] ?? '', ['money', 'number'], true) ? 'text-end text-nowrap' : '' ?>"><?= array_key_exists($k, $result['totals']) ? $cell($result['totals'][$k], $c) : '' ?></td><?php endforeach; ?></tr></tfoot>
     <?php endif; ?>

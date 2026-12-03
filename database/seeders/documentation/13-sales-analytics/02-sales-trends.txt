@@ -1,0 +1,26 @@
+title: Analysing sales trends
+slug: sales-trends
+section: Sales Analytics
+featured: yes
+keywords: trend chart daily weekly monthly quarterly financial year compare period growth october november comparison
+related: sales-analytics-dashboard, report-filters, exporting-reports
+summary: Chart orders, order value and invoiced value per day, week, month, quarter or financial year and compare two periods.
+=== what
+**Sales Analytics → Sales Trends** groups the period into buckets — day, week (Monday – Sunday), month, quarter of the financial year (Q1 = April – June) or financial year — and charts order value, invoiced value and order counts per bucket. A second date range can be compared side by side.
+=== why
+To see whether sales are growing, which months are strongest and how one period compares with another, such as November against October.
+=== who
+- Needs **sales_analytics.view_reports**; values need **view_sales_values**.
+=== prerequisites
+- Orders exist in the period you choose.
+=== step: Group and filter | an-trends
+Choose **Group by** and the period, then narrow by source, platform, account, product, category, brand, GSTIN or warehouse. With a product, category or brand filter only the matching order lines are counted.
+=== step: Compare two periods | an-compare
+Enter **Compare with: from / to**. The table shows each measure for both periods and the change in percent; the chart draws the comparison as a dashed line. A change shows "—" when the other period has no value to compare with.
+=== result
+A chart and table for the chosen buckets. The same figures are available as the daily, weekly, monthly, quarterly and financial-year reports for export.
+=== notes
+- Empty buckets are shown as zero so gaps are visible.
+- Dates use the business time zone set in Settings.
+=== mistakes
+- Comparing periods of different length (31 days against 30) and reading the difference as growth — compare equal periods or look at averages.

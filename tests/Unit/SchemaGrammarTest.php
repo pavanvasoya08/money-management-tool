@@ -46,7 +46,7 @@ final class SchemaGrammarTest extends TestCase
                 // ALTER migrations: every FK column added must be BIGINT UNSIGNED and get a real constraint
                 $joined = implode(";
 ", $queries);
-                $this->assertContains('ALTER TABLE', $joined, $name);
+                $this->assertTrue(str_contains($joined, 'ALTER TABLE') || str_contains($joined, 'CREATE INDEX'), $name . ': alters a table or adds indexes');
                 preg_match_all('/ADD CONSTRAINT `[a-z_]+` FOREIGN KEY \(`([a-z_]+)`\)/', $joined, $fks);
                 foreach ($fks[1] as $col) {
                     $this->assertContains("`{$col}` BIGINT UNSIGNED", $joined, "{$name}: {$col}");

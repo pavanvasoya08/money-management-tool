@@ -6,6 +6,7 @@
 <script src="<?= e(asset('assets/js/app.js')) ?>"></script>
 <script src="<?= e(asset('assets/js/inventory.js')) ?>"></script>
 <script src="<?= e(asset('assets/js/sales.js')) ?>"></script>
+<script src="<?= e(asset('assets/js/analytics.js')) ?>"></script>
 <?php if (!empty($withAdmin)): ?>
 <script src="<?= e(asset('assets/js/admin.js')) ?>"></script>
 <?php endif; ?>

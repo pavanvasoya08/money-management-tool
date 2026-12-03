@@ -1,0 +1,25 @@
+title: Invoice reports
+slug: invoice-reports
+section: Sales Analytics
+featured: no
+keywords: invoice register invoiced value outstanding unpaid posted cancelled invoice status average invoice value orders not invoiced
+related: tax-reports, sales-analytics-dashboard, exporting-reports
+summary: Invoiced value per period, invoices by status, the invoice register with stored tax, and posted invoices whose order is not marked paid.
+=== what
+**Sales Analytics → Invoice Analytics** shows invoices by status and invoice date, invoiced value per period, average invoice value, and how many committed orders are fully, partly or not invoiced. The **Sales invoice register** lists each invoice with taxable value, CGST, SGST, IGST, cess and total exactly as stored when it was posted. **Outstanding invoices** lists posted invoices whose order is not marked paid.
+=== why
+To follow billing — what is invoiced, what is still to invoice and which invoices wait for payment.
+=== who
+- Needs **sales_analytics.view_reports**; values need **view_sales_values** and tax columns **view_tax_values**.
+=== prerequisites
+- Posted invoices (Phase 9B).
+=== step: Invoice analytics | an-invoices
+Filter by invoice status, platform, account or GSTIN. Only posted invoices count as invoiced value; drafts and pending invoices are shown by status only.
+=== step: Outstanding invoices | an-outstanding
+The list uses the payment status recorded on the order. It is a reminder list, not a receivables ledger — receipts and settlements are recorded in a later phase.
+=== result
+Invoice figures that match the invoice documents, because they are read from them.
+=== notes
+- Cancelled and reversed invoices stay in the register with their status and are never counted as invoiced value.
+=== mistakes
+- Treating a marketplace order as paid because the platform collected the money — the order shows paid only when someone records it.
