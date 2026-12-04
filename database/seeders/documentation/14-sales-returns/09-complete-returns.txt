@@ -1,0 +1,23 @@
+title: Completing returns
+slug: complete-returns
+section: Sales Returns
+featured: no
+keywords: complete return close return completed locked status history notes documents
+related: inspect-returns, returned-stock-handling, sales-returns-overview
+summary: Close a return once every receipt is inspected; a completed return can no longer be changed.
+=== what
+**Complete return** closes a return that is Accepted, Partially accepted or Rejected after inspection.
+=== why
+A completed return is final: its inspections cannot be reversed and it cannot be cancelled.
+=== who
+- **Sales Returns → Complete**.
+=== prerequisites
+- Every receipt inspected, no draft inspection and no restock waiting for approval.
+=== step: The completed return | rt-completed
+All steps are ticked. The items table shows requested, received, accepted, rejected, damaged and restocked quantities per line; notes, documents and the full status history stay available.
+=== result
+The return is **Completed**.
+=== notes
+- Completing creates no refund and no credit note.
+=== mistakes
+- Completing before restocking sellable goods — they stay in quarantine until someone restocks them in Inventory.

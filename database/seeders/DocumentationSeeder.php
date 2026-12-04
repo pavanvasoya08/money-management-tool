@@ -42,6 +42,7 @@ final class DocumentationSeeder extends Seeder
         '11-sales-orders' => ['sales-orders', 'Phase 9A – Sales Order Management', 'Phase 9A — one place for manual, marketplace, website and offline orders: customers, order entry, pricing, discounts and tax, confirmation and approvals, stock reservation, cancellation, marketplace imports and reports.', 'receipt'],
         '12-invoicing-dispatch' => ['invoicing-dispatch', 'Phase 9B – Invoicing, Dispatch & Fulfillment', 'Phase 9B — GST invoices from orders with numbering per GSTIN, PDFs and approvals; warehouse picking, packing, dispatch with stock deduction, manual shipment tracking, partial fulfillment and delivery confirmation.', 'truck'],
         '13-sales-analytics' => ['sales-analytics', 'Phase 9C – Sales Analytics, Reports & Integration', 'Phase 9C — sales dashboard, trends, platform, seller account, product, customer, invoice and tax reports, estimated profitability, filters, exports, scheduled reports and data reconciliation.', 'chart-column'],
+        '14-sales-returns' => ['sales-returns', 'Phase 10A – Sales Returns Management', 'Phase 10A — customer return requests against sales orders, approvals, pickup, receiving, inspection, sellable / damaged / defective stock through the inventory module, restocking, dashboard, reports and return reasons.', 'package-open'],
     ];
     private const FIELD_MAP = ['what' => 'what_is', 'why' => 'why_used', 'who' => 'who_uses', 'prerequisites' => 'prerequisites', 'result' => 'expected_result', 'notes' => 'important_notes', 'mistakes' => 'common_mistakes'];
 

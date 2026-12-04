@@ -2,7 +2,7 @@
 
 A secure, modular ERP for multi-partner e-commerce businesses, built on a lightweight custom PHP MVC framework (no Laravel/WordPress).
 
-**Current status: Phase 9C of 15 — sales analytics, reports & integration.**
+**Current status: Phase 10A of 15 — sales returns management.**
 
 | | |
 |---|---|
@@ -21,6 +21,7 @@ A secure, modular ERP for multi-partner e-commerce businesses, built on a lightw
 - ✅ [Phase 9A report](docs/PHASE-9A.md) — **update steps**, customers, manual and marketplace orders, server-side pricing and GST, statuses, approvals, stock reservation, cancellation, imports and exceptions, test results
 - ✅ [Phase 9B report](docs/PHASE-9B.md) — **update steps**, GST invoices with numbering per GSTIN, PDFs and approvals, picking, packing, dispatch with stock deduction through the inventory ledger, manual tracking, partial fulfillment, delivery confirmation, test results
 - ✅ [Phase 9C report](docs/PHASE-9C.md) — **update steps (cron `reports:run`)**, sales dashboard and metric definitions, 26 reports, platform / product / customer / tax / discount analytics, estimated profitability methodology, exports, scheduled reports, reconciliation checks, test results
+- ✅ [Phase 10A report](docs/PHASE-10A.md) — **update steps**, return requests against orders, eligibility, approvals, manual pickup, receiving, inspection, stock through the inventory module (quarantine, damaged, defective, restock), dashboard, reports, test results
 - ✅ [Phase 8C report](docs/PHASE-8C.md) — **update steps (cron worker, HTTPS, APP_URL)**, Shopify / WooCommerce / Amazon SP-API adapters, authorization, mapping, inventory and order sync, webhooks, jobs and retries, test results
 - ✅ [Phase 8B report](docs/PHASE-8B.md) — **update steps (incl. `key:generate --credentials`)**, seller accounts, mappings and defaults, encrypted credentials and rotation, user assignments, activation approval, test results
 - ✅ [Phase 8A report](docs/PHASE-8A.md) — **update steps**, platform master, categories, configuration and capabilities, GST / business / warehouse mappings, documents, notes, history, test results
@@ -176,9 +177,17 @@ Open http://127.0.0.1:8000 and sign in.
 - **Exports and schedules:** CSV, Excel, PDF and print with field rules, masking, formula guard and audit; scheduled reports built per recipient with their own permissions (no e-mail without a configured service).
 - **Reconciliation:** ten read-only consistency checks across orders, invoices, dispatches, deliveries and reservations.
 
+## What Phase 10A adds
+
+- **Return requests** against dispatched order lines — full, partial and several returns per order, never more than was dispatched minus earlier returns; reasons from an editable master.
+- **Workflow** with server-checked statuses and history: requested → approved (directly or through the amount-based approval workflow) → pickup (recorded manually) → received → inspected → completed.
+- **Inspection** per receipt: sellable, damaged, defective, missing parts, needs repair, further inspection, non-resellable or rejected — with partial acceptance.
+- **Inventory:** completing an inspection posts one customer-return stock document through the Phase 7 service; sellable goods wait in quarantine until an authorised restock; damaged and defective goods never become available; rejected goods are not taken into stock; duplicates are blocked and reversals never delete movements.
+- **Dashboard, 8 reports, CSV / Excel exports** with value and customer-data rules, documents, notes and audit. No refunds or credit notes (Phase 10B).
+
 ## Help & User Guide
 
-An in-app manual for Phases 1–9C (171 guides, annotated screenshots, search, FAQs) is available to every signed-in user under **Help & User Guide**. Managing it uses the `documentation.*` permissions. See [docs/HELP-GUIDE.md](docs/HELP-GUIDE.md).
+An in-app manual for Phases 1–10A (184 guides, annotated screenshots, search, FAQs) is available to every signed-in user under **Help & User Guide**. Managing it uses the `documentation.*` permissions. See [docs/HELP-GUIDE.md](docs/HELP-GUIDE.md).
 
 ## Commands
 
@@ -198,4 +207,4 @@ php tests/run.php [filter]              # automated tests (needs pdo_sqlite + cu
 1. Project setup & authentication ✅
 2. Super Admin complete control system ✅
 3. Partner management & capital ✅
-4. GST registrations ✅ · 5. Bank accounts ✅ · 6. Products & suppliers ✅ · 7. Inventory ✅ · 8. E-commerce platforms (8A platform master ✅, 8B seller accounts ✅, 8C integrations ✅) · 9. **Sales & orders** (9A sales order management ✅, 9B invoicing, dispatch & fulfillment ✅, 9C sales analytics & reports ✅ ← current) · 10. Returns, refunds & settlements · 11. Expenses & purchases · 12. Accounting · 13. GST & tax · 14. Dashboard & financial reports · 15. Automation, audit & deployment
+4. GST registrations ✅ · 5. Bank accounts ✅ · 6. Products & suppliers ✅ · 7. Inventory ✅ · 8. E-commerce platforms (8A platform master ✅, 8B seller accounts ✅, 8C integrations ✅) · 9. **Sales & orders** (9A sales order management ✅, 9B invoicing, dispatch & fulfillment ✅, 9C sales analytics & reports ✅) · 10. Returns, refunds & settlements (10A sales returns ✅ ← current, 10B) · 11. Expenses & purchases · 12. Accounting · 13. GST & tax · 14. Dashboard & financial reports · 15. Automation, audit & deployment

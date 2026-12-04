@@ -231,6 +231,36 @@ final class AdjustmentService
         App::activity()->log('inventory.adjustment_posted', "Posted stock adjustment {$a['adjustment_no']}", 'inventory_adjustment', (int) $a['id'], module: 'inventory', userId: (int) $actor['id']);
     }
 
+    /**
+     * Phase 10A: a source module (sales-return restock) records and posts a condition-change adjustment in one step,
+     * inside the caller's transaction. The source's own approval replaces the adjustment approval; the lines go
+     * through the same validation (the stock must be in the "from" condition there) and ledger posting as any
+     * adjustment. The adjustment is linked to its source record — unique, so one source record can never post twice.
+     * @param array<string, mixed> $data adjustment input (reason condition_change, condition lines) @param array<string, mixed> $actor
+     */
+    public function postFromSource(array $data, array $actor, string $sourceType, int $sourceId, string $approvalNote): int
+    {
+        if (!$this->db->inTransaction()) {
+            throw new \LogicException('Source postings run inside the source module\'s transaction.');
+        }
+        if (!in_array($sourceType, ['sales_return_restock'], true)) {
+            throw new DomainRuleException('This kind of source cannot post a stock adjustment.');
+        }
+        if ($this->db->scalar('SELECT 1 FROM inventory_adjustments WHERE source_document_type = ? AND source_document_id = ?', [$sourceType, $sourceId])) {
+            throw new DomainRuleException('This source record has already posted a stock adjustment.');
+        }
+        $id = $this->save($data, null, $actor);
+        try {
+            $this->db->update('inventory_adjustments', ['source_document_type' => $sourceType, 'source_document_id' => $sourceId, 'status' => 'approved',
+                'approved_by' => (int) $actor['id'], 'approved_at' => now(), 'updated_at' => now()], ['id' => $id]);
+        } catch (\PDOException) {
+            throw new DomainRuleException('This source record has already posted a stock adjustment.');
+        }
+        InventoryHistory::write($this->db, 'adjustment', $id, 'approved', null, ['source_type' => $sourceType, 'source_id' => $sourceId], $approvalNote, $actor, (int) $data['warehouse_id'], 'draft', 'approved');
+        $this->post($this->find($id), $actor);
+        return $id;
+    }
+
     /** @param array<string, mixed> $a @param array<string, mixed> $actor */
     public function cancel(array $a, string $reason, array $actor): void
     {

@@ -42,6 +42,7 @@ final class EcommerceSeeder extends Seeder
         $this->releaseOnce('sales_fulfillment_defaults_released', 'sales_fulfillment.');
         $this->releaseOnce('sales_dispatch_defaults_released', 'sales_dispatch.');
         $this->releaseOnce('sales_analytics_defaults_released', 'sales_analytics.');
+        $this->releaseOnce('sales_returns_defaults_released', 'sales_returns.');
     }
 
     /** Grant the role defaults of one module once; later changes by a Super Admin are kept. */

@@ -1,0 +1,31 @@
+title: Creating a return request
+slug: create-return-request
+section: Sales Returns
+featured: yes
+keywords: create return request new return order lines quantity reason partial return full return multiple returns marketplace return id
+related: sales-returns-overview, approve-returns, return-reasons-master
+summary: Start a return from a dispatched order, choose the lines and quantities, the reason and the pickup method, and submit it for approval.
+=== what
+A return request names the order, the lines and quantities coming back, the reason, the customer's comments, the request date, the expected return date, how the goods come back and the receiving warehouse. The order's invoice, customer, platform, seller account and GST registration are taken from the order.
+=== why
+The request is checked against what was really dispatched, so nobody can return more than the customer received.
+=== who
+- **Sales Returns → Create** (and **Sales Orders → View** for the order). Drafts can be edited with **Edit draft**.
+=== prerequisites
+- The order has dispatched goods and an active return reason exists.
+=== step: Find the order | rt-create-find
+Open **Sales Returns → New Return Request** and search by order number or marketplace order ID, or use **Create return** on the order's **Returns** tab. Only orders with dispatched goods are listed.
+=== step: Choose lines and quantities | rt-create-form
+For each line you see the ordered, dispatched and already-returned quantity and what can still be returned. Enter the quantity coming back on one or more lines (a partial return), or on every line (a full return). A line can have its own reason and note.
+=== step: Request details and submit
+Choose the reason, request date, pickup method and receiving warehouse; add the marketplace return ID and the customer's comments when there are any. **Submit request** sends it for approval; **Save as draft** keeps it editable.
+=== step: Returns on the order | rt-order-tab
+The order's **Returns** tab shows each line's dispatched quantity, what was returned or requested, and what can still be returned, with every return of the order.
+=== result
+The return is **Requested** (or **Pending approval** when the approval workflow applies). Its value is estimated from the invoice (or the order) for the requested quantity.
+=== notes
+- Several returns can be made against one order. Quantities on open returns and accepted quantities count against the line; rejected or cancelled requests and goods that never came back free it again.
+- A return window can be set in **Sales settings** (days after dispatch); 0 means no limit.
+- Submitting the same form twice creates only one return.
+=== mistakes
+- Entering more than "Can return" — the request is refused with the exact limit.

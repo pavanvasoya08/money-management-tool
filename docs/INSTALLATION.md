@@ -166,6 +166,7 @@ php tests/run.php Gate    # filter by class name
 14. Sales analytics & reports (Phase 9C): nothing extra to install. Add the report scheduler to cron, every 15 minutes:
    `*/15 * * * * php /path/to/bin/console reports:run >> /path/to/storage/logs/reports.log 2>&1`
    Scheduled report files are stored under `storage/uploads/sales-reports` (include it in backups). E-mail notices are only sent with `MAIL_DRIVER=mail`. Review **Settings → Sales analytics** (customer segment rules, slow-mover quantity).
+15. Sales returns (Phase 10A): nothing extra to install. Return documents are stored under `storage/uploads/sales-returns` (include it in backups). Review the return prefix and return window in **Sales → Sales Settings**, the reasons in **Sales Returns → Return Reasons**, create returns / damaged / defective locations in warehouses that keep stock by location, and activate the *Sales return approval* and *Returned stock restocking approval* workflows if you need approval limits.
 
 ### Nginx example
 

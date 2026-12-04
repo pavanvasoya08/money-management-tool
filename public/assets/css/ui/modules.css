@@ -419,3 +419,15 @@ details.card > summary::-webkit-details-marker { display: none; }
 .item-col { min-width: 12rem; }
 .loc-col { min-width: 7.5rem; }
 .recipient-list { max-height: 240px; overflow-y: auto; }
+
+/* Phase 10A — sales returns: progress steps and the inspection grid */
+.return-steps { display: flex; flex-wrap: wrap; gap: var(--sp-2, .5rem); list-style: none; padding: 0; margin: 0; counter-reset: none; }
+.return-steps li { display: flex; align-items: center; gap: .5rem; flex: 1 1 8rem; padding: .55rem .75rem; border: 1px solid var(--ui-border, #e5e5e5); border-radius: .75rem; background: #fff; color: var(--ui-muted, #737373); font-size: .875rem; }
+.return-steps .return-step-dot { display: inline-flex; align-items: center; justify-content: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: #f1f5f9; font-weight: 600; font-size: .8rem; flex: none; }
+.return-steps li.done { color: #166534; border-color: #bbf7d0; background: #f0fdf4; }
+.return-steps li.done .return-step-dot { background: #16a34a; color: #fff; }
+.return-steps li.current { color: #1d4ed8; border-color: #93c5fd; background: #eff6ff; font-weight: 600; }
+.return-steps li.current .return-step-dot { background: #2563eb; color: #fff; }
+.inspection-cell { border: 1px solid var(--ui-border, #e5e5e5); border-radius: .6rem; padding: .5rem .6rem; height: 100%; }
+.inspection-cell.is-reject { background: #fef2f2; border-color: #fecaca; }
+.report-link:hover { border-color: #d4d4d4; box-shadow: var(--ui-shadow-sm); }

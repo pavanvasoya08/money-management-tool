@@ -169,6 +169,7 @@ final class App
             \App\Services\Sales\InvoiceSeriesService::registerApprovalListener();
             \App\Services\Sales\FulfillmentService::registerApprovalListener();
             \App\Services\Sales\DispatchService::registerApprovalListener();
+            \App\Services\Sales\Returns\SalesReturnService::registerApprovalListener();
             \App\Services\Inventory\TransferService::registerApprovalListener();
             \App\Services\Inventory\AdjustmentService::registerApprovalListener();
             \App\Services\Inventory\CorrectionService::registerApprovalListener();

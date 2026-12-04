@@ -46,9 +46,12 @@ final class DataAccess
      *               (e.g. GST registrations mapped to the partner linked to this login, or created by this user).
      * columns_via – "Selected partners/…" through a link table: [type => sql with %s for the id placeholders],
      *               matched against the module's `id`.
+     * also_assigned – extra resource types for "Assigned records" ([type => column]): a record is visible when its
+     *               primary resource OR any of these is assigned to the user (Phase 10A: returns of assigned seller
+     *               accounts or received at assigned warehouses).
      * Both are fixed SQL from configuration; only ids are bound as parameters.
      *
-     * @return array{table: ?string, owner_column: ?string, owner_via: ?array{column: string, table: string, owner_column: string}, owner_sql: ?string, resource: ?string, resource_column: string, columns: array<string, string>, columns_via: array<string, string>}
+     * @return array{table: ?string, owner_column: ?string, owner_via: ?array{column: string, table: string, owner_column: string}, owner_sql: ?string, resource: ?string, resource_column: string, columns: array<string, string>, columns_via: array<string, string>, also_assigned: array<string, string>}
      */
     public static function mapping(string $module): array
     {
@@ -62,6 +65,7 @@ final class DataAccess
             'resource_column' => (string) ($data['resource_column'] ?? 'id'),
             'columns' => (array) ($data['columns'] ?? []),
             'columns_via' => (array) ($data['columns_via'] ?? []),
+            'also_assigned' => (array) ($data['also_assigned'] ?? []),
         ];
     }
 
@@ -208,6 +212,10 @@ final class DataAccess
                 if ($map['resource'] !== null) {
                     $parts[] = $col($map['resource_column']) . ' IN (SELECT resource_id FROM user_resource_assignments WHERE user_id = ? AND resource_type = ?)';
                     array_push($params, (int) $user['id'], $map['resource']);
+                    foreach ($map['also_assigned'] as $type => $column) {
+                        $parts[] = $col((string) $column) . ' IN (SELECT resource_id FROM user_resource_assignments WHERE user_id = ? AND resource_type = ?)';
+                        array_push($params, (int) $user['id'], (string) $type);
+                    }
                 }
             } elseif ($s === DataScope::Selected) {
                 // Specific record IDs only make sense on the module's own table.

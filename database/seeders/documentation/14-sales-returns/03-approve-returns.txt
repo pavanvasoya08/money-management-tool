@@ -1,0 +1,25 @@
+title: Approving and rejecting returns
+slug: approve-returns
+section: Sales Returns
+featured: no
+keywords: approve return reject return decision approval workflow limit amount steps self approval
+related: create-return-request, return-pickup, sales-returns-overview
+summary: Decide on requested returns, and how the approval workflow adds limits for large returns.
+=== what
+A requested return needs a decision. A user with **Approve** approves it (optionally with a comment); a user with **Reject** rejects it with a reason. When the **Sales return approval** workflow is active and one of its amount steps applies to the return value, the return waits in **Pending approval** and is decided step by step through the approval engine.
+=== why
+So that only authorised people accept goods back, and large returns get extra approval.
+=== who
+- **Sales Returns → Approve / Reject**. You cannot decide on a return you requested while *Block approving your own requests* is on.
+- Super Admins set the workflow steps, approvers and minimum amounts in **Control Center → Approval workflows**.
+=== prerequisites
+- A return in Requested or Pending approval.
+=== step: Decide | rt-decision
+Open the return. The **Decision** card shows **Approve return** and **Reject return**. Rejecting needs a reason, which is shown on the return and kept in its history.
+=== result
+Approved returns move on to pickup or receiving; rejected returns are closed and free their quantities on the order.
+=== notes
+- **Example:** with a ₹2,000 step, a ₹525 return is decided directly, while a ₹3,540 return goes through the workflow.
+- Approving a return does not refund anything.
+=== mistakes
+- Approving your own request — it is refused; ask another approver.

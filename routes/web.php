@@ -35,6 +35,7 @@ use App\Controllers\Product\ProductReportController;
 use App\Controllers\Sales\DispatchController;
 use App\Controllers\Sales\FulfillmentController;
 use App\Controllers\Sales\SalesAnalyticsController;
+use App\Controllers\Sales\SalesReturnController;
 use App\Controllers\Sales\SalesCustomerController;
 use App\Controllers\Sales\SalesInvoiceController;
 use App\Controllers\Sales\SalesImportController;
@@ -732,6 +733,43 @@ return static function (Router $r): void {
             $r->get('/settings', [$X, 'settings'], 'sales.settings', $s('view'));
 
             // Phase 9C — sales analytics, reports, saved filters, schedules, history, reconciliation
+            // Phase 10A — sales returns
+            $RT = SalesReturnController::class;
+            $rt = static fn (string $a): array => ['can:sales_returns.' . $a];
+            $r->get('/returns/dashboard', [$RT, 'dashboard'], 'sales.returns.dashboard', $rt('view_dashboard'));
+            $r->get('/returns', [$RT, 'index'], 'sales.returns.index', $rt('view'));
+            $r->get('/returns/receiving', [$RT, 'receiving'], 'sales.returns.receiving', $rt('view'));
+            $r->get('/returns/inspection', [$RT, 'inspection'], 'sales.returns.inspection', $rt('view'));
+            $r->get('/returns/create', [$RT, 'create'], 'sales.returns.create', $rt('create'));
+            $r->post('/returns', [$RT, 'store'], 'sales.returns.store', $rt('create'));
+            $r->get('/returns/reports', [$RT, 'reports'], 'sales.returns.reports', $rt('view_reports'));
+            $r->get('/returns/reports/{report}', [$RT, 'report'], 'sales.returns.report', $rt('view_reports'));
+            $r->get('/returns/reports/{report}/export', [$RT, 'export'], 'sales.returns.export', $rt('view_reports'));
+            $r->get('/returns/reasons', [$RT, 'reasons'], 'sales.returns.reasons', $rt('view'));
+            $r->post('/returns/reasons', [$RT, 'saveReason'], 'sales.returns.reasons.save', $rt('manage_reasons'));
+            $r->post('/returns/reasons/{id}/status', [$RT, 'reasonStatus'], 'sales.returns.reasons.status', $rt('manage_reasons'));
+            $r->get('/return-documents/{doc}', [$RT, 'document'], 'sales.returns.document', $rt('view'));
+            $r->post('/return-documents/{doc}/archive', [$RT, 'archiveDocument'], 'sales.returns.document.archive', $rt('manage_documents'));
+            $r->get('/returns/{id}', [$RT, 'show'], 'sales.returns.show', $rt('view'));
+            $r->get('/returns/{id}/edit', [$RT, 'edit'], 'sales.returns.edit', $rt('edit_draft'));
+            $r->post('/returns/{id}', [$RT, 'update'], 'sales.returns.update', $rt('edit_draft'));
+            $r->post('/returns/{id}/submit', [$RT, 'submit'], 'sales.returns.submit', $rt('create'));
+            $r->post('/returns/{id}/approve', [$RT, 'approve'], 'sales.returns.approve', $rt('approve'));
+            $r->post('/returns/{id}/reject', [$RT, 'reject'], 'sales.returns.reject', $rt('reject'));
+            $r->post('/returns/{id}/cancel', [$RT, 'cancel'], 'sales.returns.cancel', $rt('cancel'));
+            $r->post('/returns/{id}/pickup', [$RT, 'pickup'], 'sales.returns.pickup', $rt('manage_pickup'));
+            $r->post('/returns/{id}/pickup/transit', [$RT, 'transit'], 'sales.returns.transit', $rt('manage_pickup'));
+            $r->post('/returns/{id}/pickup/cancel', [$RT, 'cancelPickup'], 'sales.returns.pickup.cancel', $rt('manage_pickup'));
+            $r->get('/returns/{id}/receive', [$RT, 'receiveForm'], 'sales.returns.receive.form', $rt('receive'));
+            $r->post('/returns/{id}/receive', [$RT, 'receive'], 'sales.returns.receive', $rt('receive'));
+            $r->get('/returns/{id}/receipts/{receipt}/inspect', [$RT, 'inspectForm'], 'sales.returns.inspect', $rt('inspect'));
+            $r->post('/returns/{id}/receipts/{receipt}/inspect', [$RT, 'inspect'], 'sales.returns.inspect.save', $rt('inspect'));
+            $r->post('/returns/{id}/inspections/{inspection}/restock', [$RT, 'restock'], 'sales.returns.restock', $rt('restock'));
+            $r->post('/returns/{id}/inspections/{inspection}/reverse', [$RT, 'reverseInspection'], 'sales.returns.reverse', $rt('reverse_inspection'));
+            $r->post('/returns/{id}/complete', [$RT, 'complete'], 'sales.returns.complete', $rt('complete'));
+            $r->post('/returns/{id}/notes', [$RT, 'note'], 'sales.returns.note', $rt('add_notes'));
+            $r->post('/returns/{id}/documents', [$RT, 'upload'], 'sales.returns.upload', $rt('manage_documents'));
+
             $A = SalesAnalyticsController::class;
             $an = static fn (string $a): array => ['can:sales_analytics.' . $a];
             $r->get('/analytics', [$A, 'dashboard'], 'sales.analytics.dashboard', $an('view_dashboard'));

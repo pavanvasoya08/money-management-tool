@@ -19,7 +19,7 @@ final class WorkflowSeeder extends Seeder
         'partner_withdrawal' => ['Partner withdrawal approval', 'capital_withdrawals', 'Approve partner capital withdrawals before they can be posted.'],
         'capital_contribution' => ['Capital contribution approval', 'capital_contributions', 'Approve partner capital contributions before they can be posted.'],
         'capital_adjustment' => ['Capital adjustment approval', 'capital_adjustments', 'Approve opening balances, corrections and reclassifications of partner capital.'],
-        'sales_return' => ['Sales return approval', 'returns_refunds', 'Approve returns and refunds.'],
+        'sales_return' => ['Sales return approval', 'sales_returns', 'Approve return requests — add steps with minimum amounts (estimated return value) to set approval limits.', ['approve', 'reject']],
         'journal_entry' => ['Journal entry approval', 'accounting', 'Approve manual journal entries.'],
         // Phase 4 — GST registration master data.
         'gst_registration_create' => ['New GST registration approval', 'gst_registrations', 'Approve new GST registrations before they become usable.'],
@@ -73,6 +73,8 @@ final class WorkflowSeeder extends Seeder
         'sales_shipping_adjustment' => ['Shipping charge approval', 'sales_dispatch', 'Approve shipping charges on a dispatch above the step amount.', ['approve_dispatch', 'approve_dispatch']],
         'sales_dispatch_exception' => ['Stock dispatch exception approval', 'sales_dispatch', 'Approve dispatching items whose stock reservation is no longer open.', ['approve_dispatch', 'approve_dispatch']],
         'sales_expired_dispatch_override' => ['Expired batch dispatch override', 'sales_fulfillment', 'Approve picking stock from an expired batch.', ['approve_exceptions', 'approve_exceptions']],
+        // Phase 10A
+        'sales_return_restock' => ['Returned stock restocking approval', 'sales_returns', 'Approve moving inspected, sellable returned goods from quarantine into available stock.', ['approve', 'reject']],
         'sales_fulfillment_discrepancy' => ['Fulfillment discrepancy approval', 'sales_fulfillment', 'Approve closing a picking list with short-picked quantities.', ['approve_exceptions', 'approve_exceptions']],
     ];
 

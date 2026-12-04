@@ -62,6 +62,9 @@ final class TemplateSeeder extends Seeder
                 'sales_orders.reserve_stock', 'sales_orders.release_reservation', 'sales_orders.import_marketplace_orders', 'sales_orders.retry_import',
                 'sales_orders.view_import_errors', 'sales_orders.manage_documents', 'sales_orders.export', 'sales_orders.view_history',
                 'returns_refunds.view', 'returns_refunds.view_assigned', 'returns_refunds.approve', 'returns_refunds.reject',
+                'sales_returns.view_dashboard', 'sales_returns.view', 'sales_returns.view_assigned', 'sales_returns.create', 'sales_returns.edit_draft', 'sales_returns.approve',
+                'sales_returns.reject', 'sales_returns.cancel', 'sales_returns.manage_pickup', 'sales_returns.complete', 'sales_returns.add_notes', 'sales_returns.manage_documents',
+                'sales_returns.view_values', 'sales_returns.view_reports', 'sales_returns.export_csv', 'sales_returns.view_history',
                 'platforms.view', 'platforms.view_assigned', 'settlements.view', 'settlements.view_assigned',
             ]],
             'sales-operator' => ['Sales Operator', 'Creates and edits draft orders and customers; cannot approve, override prices or tax, or approve cancellations.', [
@@ -84,6 +87,10 @@ final class TemplateSeeder extends Seeder
             ]],
             'product-sales-viewer' => ['Product Sales Viewer', 'Product, category and brand quantities sold (ordered, invoiced, cancelled) without any amounts — e.g. for inventory managers.', [
                 'dashboard.view', 'sales_analytics.view', 'sales_analytics.view_all', 'sales_analytics.view_reports', 'sales_analytics.view_product_analytics', 'sales_analytics.print',
+            ]],
+            'returns-inspector' => ['Returns Receiving & Inspection', 'Receives and inspects returned goods in assigned warehouses (posts the customer-return stock document); no approvals, values or restocking.', [
+                'dashboard.view', 'sales_returns.view', 'sales_returns.view_assigned', 'sales_returns.view_dashboard', 'sales_returns.manage_pickup', 'sales_returns.receive',
+                'sales_returns.inspect', 'sales_returns.manage_documents', 'sales_returns.add_notes', 'sales_returns.view_history',
             ]],
             'partner-limited' => ['Partner Limited Access', 'A partner\'s own profile, capital and reports.', [
                 'dashboard.view', 'partners.view', 'partners.view_own', 'capital_contributions.view', 'capital_contributions.view_own',

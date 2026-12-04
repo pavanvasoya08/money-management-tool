@@ -1,0 +1,29 @@
+title: Sales returns — how they work
+slug: sales-returns-overview
+section: Sales Returns
+featured: yes
+keywords: sales return customer return rma marketplace return workflow status request approve pickup receive inspect restock complete
+related: create-return-request, approve-returns, inspect-returns, returned-stock-handling, returns-and-inventory
+summary: What a sales return is in the ERP, its statuses from request to completion, and what it does — and does not do — to stock and money.
+=== what
+A **sales return** records goods a customer sends back against an existing sales order — a manual order or an imported marketplace order. It follows the request from the customer, through approval, pickup, receiving and inspection, to completion, and decides what happens to each returned unit in stock.
+=== why
+So that returned goods are traceable from the original order, invoice and dispatch to the inspection and the stock document, and never become sellable stock without someone checking them.
+=== who
+- Everyone with **Sales Returns → View** sees the returns in their access: all returns, their own, or those of assigned seller accounts or received at assigned warehouses.
+- Each step has its own permission: create, approve, reject, manage pickup, receive, inspect, restock, reverse an inspection and complete. Return values need **View return values**.
+=== prerequisites
+- The order's goods were dispatched (Phase 9B). Only dispatched quantities can be returned.
+=== step: The return workflow | rt-diagram-workflow
+A return is **requested**, then **approved** (or rejected), **picked up**, **received**, **inspected** and **completed**. Large returns can need the *Sales return approval* workflow first (Pending approval). Every status change is validated on the server and kept in the history with the user and time.
+=== step: Where returned goods go | rt-diagram-stock
+Receiving posts **no** stock. Completing an inspection posts one customer-return stock document: sellable goods wait in **quarantine** until they are restocked, damaged goods go to **damaged stock**, defective goods can be kept in their own location, and rejected goods are never taken into stock.
+=== step: The returns dashboard | rt-dashboard
+**Sales Returns → Returns Dashboard** shows how many returns are at each stage and the quantities requested, received, accepted, rejected and restocked.
+=== result
+A complete, auditable record of every return and of the stock it affected.
+=== notes
+- **Example:** a customer returns 3 of 6 mugs. One is fine, one is defective, one was damaged by the customer. Inspection: 1 sellable (quarantine, then restocked), 1 defective (defective location), 1 rejected (not taken into stock). The return becomes *Partially accepted*.
+- A return is not a refund. No money is refunded and no credit note is created here.
+=== mistakes
+- Adding returned goods with a manual stock inward as well as recording the return — the inspection already posts the stock.

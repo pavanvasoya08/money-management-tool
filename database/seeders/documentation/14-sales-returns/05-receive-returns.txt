@@ -1,0 +1,23 @@
+title: Receiving returned goods
+slug: receive-returns
+section: Sales Returns
+featured: no
+keywords: receive return goods received warehouse package condition batch serial numbers return receipt courier receipt partial receipt
+related: return-pickup, inspect-returns
+summary: Record what arrived at the warehouse — quantities, batches, serial numbers and package condition. No stock is posted yet.
+=== what
+A receipt records the receiving warehouse, date, package condition, received quantity per line, batch and serial numbers, notes and an optional return or courier receipt. Goods can arrive in more than one receipt.
+=== why
+Received goods are not yet known to be resellable, so they are recorded without changing stock and wait for inspection.
+=== who
+- **Sales Returns → Receive**. Warehouse staff see the returns received at their assigned warehouses.
+=== prerequisites
+- The return is approved (pickup is optional).
+=== step: Record the receipt | rt-receive
+Choose **Receive goods** on the return. Batch and serial numbers are filled in from the original dispatch — correct them to match what came back. Serial-tracked products need one serial per unit; batch-tracked products need the batch.
+=== result
+The return is **Received**. Nothing is added to stock until the inspection is completed.
+=== notes
+- At most the requested quantity can be received; the rest of a partial delivery can be received later.
+=== mistakes
+- Receiving into the wrong warehouse — the stock is posted to the receipt's warehouse at inspection.

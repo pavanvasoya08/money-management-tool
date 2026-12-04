@@ -1,0 +1,26 @@
+title: Sellable, damaged and defective returned stock
+slug: returned-stock-handling
+section: Sales Returns
+featured: no
+keywords: restock sellable returned stock quarantine damaged stock defective location restock approval available stock
+related: inspect-returns, returns-and-inventory, complete-returns
+summary: How each outcome is held in stock, and how sellable goods are restocked into available stock after authorisation.
+=== what
+Sellable returned goods are first held in **quarantine (restock pending)**. **Restock** moves them to available stock with a condition-change stock adjustment. Needs-repair and further-inspection goods stay in quarantine; damaged, missing-parts and non-resellable goods are damaged stock; defective goods are damaged stock in their own location; rejected goods are not taken into stock.
+=== why
+Restocking is a deliberate, authorised step, so returned goods are only sold again when someone confirms they are fit.
+=== who
+- **Sales Returns → Restock** requests restocking. When the **Returned stock restocking approval** workflow is active, the restock waits for its approvers; otherwise it happens at once.
+=== prerequisites
+- A completed inspection with sellable goods.
+=== step: Where each outcome goes | rt-diagram-stock
+The diagram shows the stock condition each outcome is posted to.
+=== step: Restock sellable goods | rt-inspected
+On the inspected receipt choose **Restock … sellable**. The restock adjustment number appears next to the stock document.
+=== result
+The sellable quantity is moved from quarantine to available stock exactly once.
+=== notes
+- Each inspection can be restocked once; a second attempt is refused.
+- Damaged and defective stock is handled with the normal inventory write-off and adjustment documents.
+=== mistakes
+- Expecting sellable returns to be available straight after inspection — restock them first.

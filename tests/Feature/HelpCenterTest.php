@@ -152,9 +152,9 @@ final class HelpCenterTest extends HttpTestCase
     public function testSeederIsCompleteIdempotentAndKeepsEdits(): void
     {
         $db = App::db();
-        $this->assertSame(13, (int) $db->scalar('SELECT COUNT(*) FROM documentation_categories'));
+        $this->assertSame(14, (int) $db->scalar('SELECT COUNT(*) FROM documentation_categories'));
         $guides = (int) $db->scalar("SELECT COUNT(*) FROM documentation_guides WHERE status = 'published'");
-        $this->assertTrue($guides >= 171, 'Phase 1–9C guides seeded');
+        $this->assertTrue($guides >= 184, 'Phase 1–10A guides seeded');
         $gstCat = (int) $db->scalar("SELECT id FROM documentation_categories WHERE slug = 'gst-registrations'");
         $this->assertSame('Phase 4 – GST Registration Management', (string) $db->scalar('SELECT name FROM documentation_categories WHERE id = ?', [$gstCat]));
         $this->assertSame(10, (int) $db->scalar('SELECT COUNT(*) FROM documentation_guides WHERE category_id = ?', [$gstCat]));
@@ -191,6 +191,11 @@ final class HelpCenterTest extends HttpTestCase
         $this->assertSame('Phase 9C – Sales Analytics, Reports & Integration', (string) $db->scalar('SELECT name FROM documentation_categories WHERE id = ?', [$p9c]));
         $this->assertSame(13, (int) $db->scalar('SELECT COUNT(*) FROM documentation_guides WHERE category_id = ?', [$p9c]));
         $this->assertSame(0, (int) $db->scalar('SELECT COUNT(*) FROM documentation_guides g WHERE g.category_id = ? AND NOT EXISTS (SELECT 1 FROM documentation_steps s WHERE s.guide_id = g.id AND s.media_id IS NOT NULL)', [$p9c]), 'every Phase 9C guide has screenshots');
+        $p10a = (int) $db->scalar("SELECT id FROM documentation_categories WHERE slug = 'sales-returns'");
+        $this->assertSame('Phase 10A – Sales Returns Management', (string) $db->scalar('SELECT name FROM documentation_categories WHERE id = ?', [$p10a]));
+        $this->assertSame(13, (int) $db->scalar('SELECT COUNT(*) FROM documentation_guides WHERE category_id = ?', [$p10a]));
+        $this->assertSame(0, (int) $db->scalar('SELECT COUNT(*) FROM documentation_guides g WHERE g.category_id = ? AND NOT EXISTS (SELECT 1 FROM documentation_steps s WHERE s.guide_id = g.id AND s.media_id IS NOT NULL)', [$p10a]), 'every Phase 10A guide has screenshots');
+        $this->assertSame(2, (int) $db->scalar("SELECT COUNT(*) FROM documentation_media WHERE stored_name LIKE '%rt-diagram-%' AND guide_id IN (SELECT id FROM documentation_guides WHERE slug = 'sales-returns-overview')"), 'workflow diagrams');
         $this->assertSame(0, (int) $db->scalar("SELECT COUNT(*) FROM documentation_guides WHERE summary = '' OR what_is IS NULL"), 'every guide has an introduction and explanation');
         $this->assertSame(0, (int) $db->scalar('SELECT COUNT(*) FROM documentation_guides g WHERE NOT EXISTS (SELECT 1 FROM documentation_steps s WHERE s.guide_id = g.id)'), 'every guide has steps');
         $this->assertTrue((int) $db->scalar('SELECT COUNT(*) FROM documentation_media WHERE annotations IS NOT NULL') > 40, 'annotated screenshots');

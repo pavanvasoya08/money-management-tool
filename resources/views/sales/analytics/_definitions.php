@@ -8,6 +8,6 @@
         <li><b>Average order value</b> = order value ÷ committed orders. <b>Cancellation rate</b> = cancelled + rejected ÷ all orders except drafts. <b>Fulfillment rate</b> = fully dispatched ÷ committed orders. <b>Invoicing rate</b> = committed orders fully covered by posted invoices ÷ committed orders.</li>
         <li><b>Payment figures</b> use the payment status recorded on each order — not bank receipts. "Outstanding invoice value" = posted invoices whose order is not marked paid. Marketplace order value is not a bank receipt.</li>
         <li><b>Average fulfillment time</b> = from order confirmation to the last posted dispatch, for fully dispatched orders. <b>Average delivery time</b> = delivery date − dispatch date for shipments confirmed as delivered.</li>
-        <li>Order value is booked sales, not revenue received; tax is not income. Revenue, receivables and profit statements are Phase 12; settlements and returns are Phase 10.</li>
+        <li>Order value is booked sales, not revenue received; tax is not income. Revenue, receivables and profit statements are Phase 12; settlements are Phase 10. Customer returns are recorded in Sales Returns and are not deducted from these sales figures.</li>
     </ul>
 </div></details>

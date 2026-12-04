@@ -1,0 +1,23 @@
+title: Managing return reasons
+slug: return-reasons-master
+section: Sales Returns
+featured: no
+keywords: return reasons master add edit activate deactivate responsibility comment required
+related: create-return-request, return-reports
+summary: Add, edit, activate and deactivate the reasons offered on a return request.
+=== what
+Each reason has a code, name, description, who is responsible (seller, customer, logistics, other) and whether customer comments are required.
+=== why
+Reasons are managed in the application, not fixed in the software, so they fit your business and feed the reasons analysis.
+=== who
+- **Sales Returns → Manage return reasons** (Super Admins have it).
+=== prerequisites
+- None.
+=== step: Manage reasons | rt-reasons
+Use the form to add a reason or **Edit** an existing one; **Deactivate** a reason you no longer use. At least one reason stays active.
+=== result
+Deactivated reasons stay on old returns but cannot be chosen for new ones.
+=== notes
+- Nine reasons are provided to start with, from Damaged product to Other.
+=== mistakes
+- Deleting reasons is not possible — deactivate them instead.

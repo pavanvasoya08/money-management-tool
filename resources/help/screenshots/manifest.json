@@ -5985,5 +5985,309 @@
     "label": "Dispatch, delivery and timing figures."
    }
   ]
+ },
+ "rt-dashboard": {
+  "caption": "Sales Returns → Returns Dashboard.",
+  "width": 1366,
+  "height": 1250,
+  "markers": [
+   {
+    "x": 24.82,
+    "y": 27.28,
+    "label": "Filter by request date and business filters."
+   },
+   {
+    "x": 23.06,
+    "y": 40.53,
+    "label": "How many returns are at each stage."
+   },
+   {
+    "x": 60.4,
+    "y": 77.17,
+    "label": "Requested, received, accepted, rejected and restocked quantities."
+   }
+  ]
+ },
+ "rt-dashboard-lists": {
+  "caption": "Returns by product, platform and reason.",
+  "width": 1366,
+  "height": 950,
+  "markers": [
+   {
+    "x": 23.06,
+    "y": 22.98,
+    "label": "Products returned most."
+   },
+   {
+    "x": 73.62,
+    "y": 22.98,
+    "label": "Why customers return goods."
+   }
+  ]
+ },
+ "rt-list": {
+  "caption": "Sales Returns → Return Requests.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 24.82,
+    "y": 29.26,
+    "label": "Search by return, order or marketplace reference."
+   },
+   {
+    "x": 85.12,
+    "y": 38.15,
+    "label": "Where each return is in the workflow."
+   }
+  ]
+ },
+ "rt-create-find": {
+  "caption": "New return request — find the order.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 24.82,
+    "y": 31.89,
+    "label": "Search the order number or marketplace order ID."
+   },
+   {
+    "x": 87.52,
+    "y": 54.34,
+    "label": "Start the return for this order."
+   }
+  ]
+ },
+ "rt-create-form": {
+  "caption": "New return request — choose lines and quantities.",
+  "width": 1366,
+  "height": 1300,
+  "markers": [
+   {
+    "x": 62.19,
+    "y": 22.55,
+    "label": "Dispatched minus earlier returns."
+   },
+   {
+    "x": 71.78,
+    "y": 29.03,
+    "label": "Enter how many come back."
+   },
+   {
+    "x": 24.82,
+    "y": 60.38,
+    "label": "Choose the return reason."
+   },
+   {
+    "x": 38.5,
+    "y": 86.88,
+    "label": "Submit for approval (or save a draft)."
+   }
+  ]
+ },
+ "rt-decision": {
+  "caption": "A requested return waiting for a decision.",
+  "width": 1366,
+  "height": 1000,
+  "markers": [
+   {
+    "x": 22.99,
+    "y": 21.72,
+    "label": "The return's progress."
+   },
+   {
+    "x": 24.82,
+    "y": 43.1,
+    "label": "Approve the return…"
+   },
+   {
+    "x": 60.61,
+    "y": 43.1,
+    "label": "…or reject it with a reason."
+   }
+  ]
+ },
+ "rt-pickup": {
+  "caption": "An approved return with a scheduled pickup.",
+  "width": 1366,
+  "height": 1300,
+  "markers": [
+   {
+    "x": 48.34,
+    "y": 16.09,
+    "label": "Carrier, tracking number and dates — entered manually."
+   },
+   {
+    "x": 61.37,
+    "y": 44.56,
+    "label": "When the courier collects the goods."
+   }
+  ]
+ },
+ "rt-receive": {
+  "caption": "Receiving returned goods.",
+  "width": 1366,
+  "height": 1000,
+  "markers": [
+   {
+    "x": 24.82,
+    "y": 26.53,
+    "label": "The warehouse that received the goods."
+   },
+   {
+    "x": 72.55,
+    "y": 26.53,
+    "label": "The condition of the package."
+   },
+   {
+    "x": 52.8,
+    "y": 41.52,
+    "label": "How many arrived — no stock is posted yet."
+   }
+  ]
+ },
+ "rt-inspect": {
+  "caption": "Inspecting a receipt.",
+  "width": 1366,
+  "height": 1250,
+  "markers": [
+   {
+    "x": 48.68,
+    "y": 24.54,
+    "label": "Where sellable goods wait (quarantine)."
+   },
+   {
+    "x": 24.82,
+    "y": 31.39,
+    "label": "Keep defective goods apart."
+   },
+   {
+    "x": 24.52,
+    "y": 43.22,
+    "label": "Classify every received unit by outcome."
+   },
+   {
+    "x": 41.18,
+    "y": 88.22,
+    "label": "Posts the customer-return stock document."
+   }
+  ]
+ },
+ "rt-inspected": {
+  "caption": "Inspection results and restocking.",
+  "width": 1366,
+  "height": 1250,
+  "markers": [
+   {
+    "x": 48.34,
+    "y": 11.37,
+    "label": "Outcomes and where the goods went in stock."
+   },
+   {
+    "x": 51.34,
+    "y": 44.39,
+    "label": "The Phase 7 customer-return document."
+   }
+  ]
+ },
+ "rt-completed": {
+  "caption": "A completed return.",
+  "width": 1366,
+  "height": 1150,
+  "markers": [
+   {
+    "x": 22.99,
+    "y": 18.89,
+    "label": "Every step done."
+   },
+   {
+    "x": 48.34,
+    "y": 30.7,
+    "label": "Received, accepted, rejected and restocked per line."
+   }
+  ]
+ },
+ "rt-stock-doc": {
+  "caption": "The customer-return stock document in Inventory.",
+  "width": 1366,
+  "height": 1000,
+  "markers": [
+   {
+    "x": 27.8,
+    "y": 38.88,
+    "label": "Each line's stock condition."
+   }
+  ]
+ },
+ "rt-order-tab": {
+  "caption": "The Returns tab of a sales order.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 83.42,
+    "y": 35.85,
+    "label": "What can still be returned per line."
+   }
+  ]
+ },
+ "rt-reports": {
+  "caption": "Sales Returns → Return Reports.",
+  "width": 1366,
+  "height": 800,
+  "markers": [
+   {
+    "x": 58.93,
+    "y": 59.36,
+    "label": "Every report respects your access."
+   }
+  ]
+ },
+ "rt-report": {
+  "caption": "Product-wise returns report.",
+  "width": 1366,
+  "height": 1000,
+  "markers": [
+   {
+    "x": 82.86,
+    "y": 44.85,
+    "label": "Export as CSV or Excel."
+   },
+   {
+    "x": 86.28,
+    "y": 50.79,
+    "label": "Restocked into available stock."
+   }
+  ]
+ },
+ "rt-reasons": {
+  "caption": "Sales Returns → Return Reasons.",
+  "width": 1366,
+  "height": 950,
+  "markers": [
+   {
+    "x": 22.99,
+    "y": 17.03,
+    "label": "Deactivate reasons you no longer use."
+   },
+   {
+    "x": 75.38,
+    "y": 32.97,
+    "label": "Add a new reason."
+   }
+  ]
+ },
+ "rt-diagram-workflow": {
+  "caption": "Workflow diagram: the statuses of a sales return (diagram, not a screenshot).",
+  "width": 1366,
+  "height": 333,
+  "markers": []
+ },
+ "rt-diagram-stock": {
+  "caption": "Diagram: where inspected goods go in stock (diagram, not a screenshot).",
+  "width": 1366,
+  "height": 490,
+  "markers": []
  }
 }

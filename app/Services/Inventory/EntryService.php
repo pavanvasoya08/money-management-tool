@@ -36,7 +36,7 @@ final class EntryService
             'consumption' => 'Internal consumption', 'other_issue' => 'Other authorised issue'],
     ];
     /** Later phases that will create these documents themselves. */
-    public const FUTURE_SOURCE = ['purchase_receipt' => ['purchase_receipt', 'Phase 11 — Purchases'], 'customer_return' => ['customer_return', 'Phase 10 — Returns'], 'sales_dispatch' => ['sales_dispatch', 'Sales dispatch (Phase 9B)'],
+    public const FUTURE_SOURCE = ['purchase_receipt' => ['purchase_receipt', 'Phase 11 — Purchases'], 'customer_return' => ['customer_return', 'Sales Returns (Phase 10A)'], 'sales_dispatch' => ['sales_dispatch', 'Sales dispatch (Phase 9B)'],
         'supplier_return' => ['purchase_return', 'Phase 11 — Purchases']];
     public const STATUSES = ['draft' => 'Draft', 'pending_approval' => 'Pending approval', 'approved' => 'Approved — not posted', 'posted' => 'Posted', 'rejected' => 'Rejected', 'cancelled' => 'Cancelled', 'reversed' => 'Reversed'];
     public const RETURN_CONDITIONS = ['sellable' => 'Sellable', 'damaged' => 'Damaged', 'inspection' => 'Inspection required', 'restock_pending' => 'Restock pending', 'rejected' => 'Rejected — not taken into stock'];
@@ -326,19 +326,23 @@ final class EntryService
     }
 
     /**
-     * Phase 9B: a source module (sales dispatch) records and posts an outward document in one step, inside the
-     * caller's transaction. The source's own approval (dispatch approval) replaces the inventory approval; the
-     * document goes through the same validation, stock checks, batch / serial rules, ledger posting and reservation
-     * fulfilment as any outward document, and is linked to its source record. Nothing is posted if anything fails.
-     * @param array<string, mixed> $data outward document input (entry_type sales_dispatch, lines with reservation_item_id)
+     * Phase 9B / 10A: a source module records and posts a document in one step, inside the caller's transaction —
+     * an outward "sales dispatch" (Phase 9B) or an inward "customer return" from a completed return inspection
+     * (Phase 10A). The source's own approval replaces the inventory approval; the document goes through the same
+     * validation, stock checks, batch / serial rules, ledger posting and reservation fulfilment as any document, and
+     * is linked to its source record (unique, so a source record can never post twice). Nothing is posted if anything fails.
+     * @param array<string, mixed> $data document input (entry_type sales_dispatch with reservation lines, or customer_return with return_condition lines)
      * @param array<string, mixed> $actor @param array{reservation_override?: bool, expired_override?: bool} $overrides
      */
-    public function postFromSource(array $data, array $actor, string $sourceType, int $sourceId, string $approvalNote, array $overrides = []): int
+    public function postFromSource(array $data, array $actor, string $sourceType, int $sourceId, string $approvalNote, array $overrides = [], string $direction = 'outward'): int
     {
         if (!$this->db->inTransaction()) {
             throw new \LogicException('Source postings run inside the source module\'s transaction.');
         }
-        $id = $this->save('outward', $data, null, $actor);
+        if (!in_array($direction, ['outward', 'inward'], true)) {
+            throw new \LogicException('Source postings are outward or inward documents.');
+        }
+        $id = $this->save($direction, $data, null, $actor);
         $this->db->update('inventory_entries', ['status' => 'approved', 'approved_by' => (int) $actor['id'], 'approved_at' => now(), 'updated_at' => now(),
             'reservation_override' => !empty($overrides['reservation_override']) ? 1 : 0, 'expired_override' => !empty($overrides['expired_override']) ? 1 : 0], ['id' => $id]);
         InventoryHistory::write($this->db, 'entry', $id, 'approved', null, null, $approvalNote, $actor, (int) $data['warehouse_id'], 'draft', 'approved');

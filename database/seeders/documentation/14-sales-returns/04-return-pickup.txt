@@ -1,0 +1,24 @@
+title: Return pickup
+slug: return-pickup
+section: Sales Returns
+featured: no
+keywords: pickup courier tracking number reverse pickup marketplace pickup schedule in transit picked up
+related: approve-returns, receive-returns
+summary: Record how the goods come back — courier, tracking number and dates — and when they were picked up.
+=== what
+For an approved return you record the pickup: method (courier, marketplace-arranged, own staff, customer drop-off), shipping provider or carrier name, tracking number, pickup date and expected delivery date. **Mark picked up** moves the return to **In transit**.
+=== why
+So everyone can see where returned goods are before they arrive.
+=== who
+- **Sales Returns → Manage pickup**.
+=== prerequisites
+- The return is approved.
+=== step: Schedule the pickup | rt-pickup
+On the return, open **Schedule pickup**, fill in what was arranged and save. Change it later with **Change pickup details**, or **Cancel pickup**.
+=== result
+The return is **Pickup scheduled**, then **In transit** once picked up.
+=== notes
+- Pickups are recorded manually. No courier is booked and nothing is tracked automatically — there is no live courier integration.
+- When the customer brings the goods, skip the pickup and receive them directly.
+=== mistakes
+- Marking a pickup as picked up before the courier has the goods.

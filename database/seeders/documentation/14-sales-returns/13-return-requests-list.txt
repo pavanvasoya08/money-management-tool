@@ -1,0 +1,23 @@
+title: Return requests and work queues
+slug: return-requests-list
+section: Sales Returns
+featured: no
+keywords: return requests list search status pickups receiving inspection queue documents notes history
+related: sales-returns-overview, receive-returns, inspect-returns
+summary: Find returns, and use the Pickups & Receiving and Inspection Queue screens to see what is waiting.
+=== what
+**Return Requests** lists every return in your access with its order, customer, channel, reason, warehouse, value and status. **Pickups & Receiving** lists approved returns waiting for pickup or arrival; **Inspection Queue** lists received goods waiting for inspection, restocking or completion.
+=== why
+So each team sees the returns waiting for them.
+=== who
+- **Sales Returns → View**.
+=== prerequisites
+- None.
+=== step: Search and filter | rt-list
+Search by return number, order number or marketplace reference, and filter by status and request date. Open a return for its details, documents (photos, receipts), notes and full status history.
+=== result
+Documents are stored privately and downloaded only through the application after the access checks.
+=== notes
+- Uploads are checked by content type and size.
+=== mistakes
+- None.

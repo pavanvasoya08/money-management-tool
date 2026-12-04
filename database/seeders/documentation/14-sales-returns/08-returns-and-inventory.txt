@@ -1,0 +1,25 @@
+title: How returns update inventory
+slug: returns-and-inventory
+section: Sales Returns
+featured: no
+keywords: inventory integration customer return stock document stock movement traceability idempotency reversal unit cost quarantine
+related: inspect-returns, returned-stock-handling, sales-returns-overview
+summary: The stock documents a return creates, how they are traced back to the order, and how duplicates are prevented.
+=== what
+A completed inspection posts a **customer return** stock-inward document through the existing inventory service — the same validation, batch and serial rules and stock ledger as any document. Restocking posts a **condition change** stock adjustment. Both are linked to the inspection.
+=== why
+Stock is never changed directly, so the stock ledger stays the single record of every movement.
+=== who
+- Users with **Inventory → View** can open the documents from the return.
+=== prerequisites
+- None.
+=== step: The customer-return stock document | rt-stock-doc
+Each line shows its return condition and stock state. The document refers to the return number; the return links to the document and the restock adjustment.
+=== result
+Traceability: order → invoice → original dispatch line → return → receipt → inspection → stock document and movements → restock adjustment, per warehouse.
+=== notes
+- Returned goods carry the unit cost they left the warehouse with on the original dispatch.
+- One stock document per inspection and one restock per inspection, enforced in the database and inside transactions — a repeated request cannot post twice.
+- Reversing an inspection adds opposite movements; nothing is deleted.
+=== mistakes
+- Editing stock balances by hand to "correct" a return — reverse the inspection and inspect again.

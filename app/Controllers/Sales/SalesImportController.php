@@ -60,7 +60,7 @@ final class SalesImportController extends SalesBaseController
 
     public function settings(Request $request): Response
     {
-        $defs = array_filter(SettingsService::definitions(), static fn ($d) => in_array($d['group'], ['sales', 'sales_invoicing'], true));
+        $defs = array_filter(SettingsService::definitions(), static fn ($d) => in_array($d['group'], ['sales', 'sales_invoicing', 'sales_returns'], true));
         $values = [];
         foreach (array_keys($defs) as $k) {
             $values[$k] = App::settings()->get($k);
@@ -71,7 +71,7 @@ final class SalesImportController extends SalesBaseController
 
     public function saveSettings(Request $request): Response
     {
-        App::settings()->update($request->all(), (int) $this->user()['id'], ['sales', 'sales_invoicing']);
+        App::settings()->update($request->all(), (int) $this->user()['id'], ['sales', 'sales_invoicing', 'sales_returns']);
         return $this->back(route('sales.settings'), 'Sales settings saved.');
     }
 

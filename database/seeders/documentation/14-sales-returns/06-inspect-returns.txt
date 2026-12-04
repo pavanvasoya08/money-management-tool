@@ -1,0 +1,26 @@
+title: Inspecting returned goods
+slug: inspect-returns
+section: Sales Returns
+featured: yes
+keywords: inspection inspect returned goods sellable damaged defective missing parts needs repair further inspection non resellable rejected partial acceptance
+related: receive-returns, returned-stock-handling, returns-and-inventory
+summary: Classify every received unit — sellable, damaged, defective, missing parts, needs repair, further inspection, non-resellable or rejected — and post it to stock.
+=== what
+Each receipt is inspected once. For every line you split the received quantity into outcomes; a line can have several. Choose the storage locations for quarantine, damaged and defective goods. Save a **draft** at any time; **Complete inspection** posts the stock.
+=== why
+The outcome decides where the goods go in stock, so damaged or doubtful goods can never be sold by mistake.
+=== who
+- **Sales Returns → Inspect**.
+=== prerequisites
+- A receipt on the return.
+=== step: Classify the goods | rt-inspect
+Enter the quantity per outcome. The total cannot be more than was received, and every received unit must be classified to complete. Rejected goods need a reason. Serial-tracked products list which serials have which outcome.
+=== step: Review the result | rt-inspected
+The return shows each outcome, where it went (quarantine, damaged stock, not taken into stock), the stock document and the restock.
+=== result
+All accepted: **Accepted**; some accepted: **Partially accepted**; nothing accepted: **Rejected after inspection**.
+=== notes
+- **Example:** 3 mugs received — 1 sellable, 1 defective, 1 rejected (glued handle) → partially accepted.
+- A completed inspection can be **reversed** (with a reason) before restocking and before the return is completed: its stock document is reversed, never deleted, and the receipt can be inspected again.
+=== mistakes
+- Leaving the locations empty in a warehouse that keeps stock by location — completing asks you to choose them.

@@ -1,0 +1,25 @@
+title: The returns dashboard
+slug: returns-dashboard
+section: Sales Returns
+featured: no
+keywords: returns dashboard pending approvals pickup pending in transit inspection pending accepted rejected completed return quantity product platform reasons filters
+related: return-reports, sales-returns-overview
+summary: Returns by stage, returned quantities and values, and returns by product, platform and reason — with filters.
+=== what
+Tiles for total requests, pending approvals, approved, pickup pending, in transit, received, inspection pending, accepted, rejected and completed returns; returned quantities; estimated values; and the products, platforms and reasons with the most returns.
+=== why
+To see where returns are waiting and what is being returned most.
+=== who
+- **Sales Returns → View dashboard**; values need **View return values**.
+=== prerequisites
+- None.
+=== step: Filter and read the stages | rt-dashboard
+Filter by request date, status, order source, platform, seller account, customer, product, warehouse, partner and GST registration. Select a tile to open the matching returns.
+=== step: Products, platforms and reasons | rt-dashboard-lists
+The lists rank products and platforms by returned quantity and show the reasons customers give.
+=== result
+A current picture of returns within your access.
+=== notes
+- Values are the estimated value of the goods, not money refunded.
+=== mistakes
+- None.

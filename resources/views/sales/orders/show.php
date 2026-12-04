@@ -212,6 +212,15 @@ $reasonForm = static fn (string $routeName, string $summary, string $icon, strin
 <?php elseif ($tab === 'invoices' || $tab === 'picking' || $tab === 'packing' || $tab === 'dispatch' || $tab === 'tracking'): ?>
     <?= $view->partial('sales/orders/_fulfillment_tabs', get_defined_vars()) ?>
 
+<?php elseif ($tab === 'returns'): $me = auth_user(); ?>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"><p class="small text-secondary mb-0">Returns of this order. At most the dispatched quantity minus earlier returns can be returned; returned goods reach stock only after inspection.</p>
+        <?php if (can('sales_returns.create') && array_sum(array_column($returnLines, 'eligible')) > 0): ?><a class="btn btn-sm btn-primary" href="<?= e(route('sales.returns.create', ['order_id' => $id])) ?>"><i data-lucide="package-open" class="icon-sm"></i>Create return</a><?php endif; ?></div>
+    <div class="table-responsive mb-3"><table class="table app-table mb-0 table-stack"><thead><tr><th>Line</th><th class="text-end">Dispatched</th><th class="text-end">Returned / requested</th><th class="text-end">Can still return</th></tr></thead><tbody>
+    <?php foreach ($returnLines as $l): ?><tr><td data-label="Line"><?= e($l['item']['product_name']) ?></td><td data-label="Dispatched" class="text-end"><?= e(\App\Support\Qty::format($l['dispatched'])) ?></td><td data-label="Returned" class="text-end"><?= e(\App\Support\Qty::format($l['returned'])) ?></td><td data-label="Can still return" class="text-end"><?= e(\App\Support\Qty::format($l['eligible'])) ?></td></tr><?php endforeach; ?>
+    </tbody></table></div>
+    <?php if ($returns === []): ?><?= $view->partial('partials/empty', ['icon' => 'package-open', 'text' => 'No returns for this order.']) ?><?php else: ?>
+    <ul class="list-group list-group-flush"><?php foreach ($returns as $rt): ?><li class="list-group-item d-flex justify-content-between gap-2"><span><a class="text-mono fw-semibold" href="<?= e(route('sales.returns.show', ['id' => $rt['id']])) ?>"><?= e($rt['return_no']) ?></a> · <?= e(format_date($rt['request_date'])) ?> · <?= e($rt['reason_name']) ?></span><?= \App\Support\ReturnView::status((string) $rt['status']) ?></li><?php endforeach; ?></ul><?php endif; ?>
+
 <?php elseif ($tab === 'documents'): ?>
     <?php if (can($M . 'manage_documents') && $st !== 'cancelled'): ?>
     <form method="post" action="<?= e(route('sales.orders.documents', ['id' => $id])) ?>" enctype="multipart/form-data" class="row g-2 align-items-end mb-4" data-loading><?= csrf_field() ?>

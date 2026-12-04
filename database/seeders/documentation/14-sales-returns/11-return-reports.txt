@@ -1,0 +1,25 @@
+title: Return reports and exports
+slug: return-reports
+section: Sales Returns
+featured: no
+keywords: return register product wise returns platform wise customer wise reasons analysis damaged defective warehouse accepted rejected export csv excel
+related: returns-dashboard, return-reasons-master
+summary: Eight return reports with filters, exportable as CSV or Excel where you are allowed to.
+=== what
+Return register, product-wise, platform-wise and customer-wise returns, return reasons analysis, damaged and defective products, warehouse-wise returned stock, and accepted vs rejected quantities.
+=== why
+To find products, channels and reasons that cause returns, and to follow damaged stock.
+=== who
+- **View return reports**; CSV needs **Export CSV**, Excel needs **Export Excel**; value columns need **View return values**.
+=== prerequisites
+- None.
+=== step: Choose a report | rt-reports
+Each report opens with the dashboard's filters.
+=== step: Read and export | rt-report
+Use **CSV** or **Excel** to export exactly what is shown.
+=== result
+Exports are recorded in the activity log with the filters and row count.
+=== notes
+- Customer names follow your field rules (hidden or masked); phone numbers, e-mails and addresses are never exported. Cells starting with =, +, - or @ are made safe for spreadsheets.
+=== mistakes
+- None.

@@ -57,6 +57,8 @@ return [
                 'sales_analytics.view_profitability', 'sales_analytics.view_cost_data', 'sales_analytics.view_estimated_margins', 'sales_analytics.export_csv',
                 'sales_analytics.export_excel', 'sales_analytics.export_pdf', 'sales_analytics.print', 'sales_analytics.manage_saved_reports', 'sales_analytics.view_reconciliation',
                 'sales_analytics.view_history',
+                'sales_returns.view', 'sales_returns.view_all', 'sales_returns.view_dashboard', 'sales_returns.view_values', 'sales_returns.view_reports',
+                'sales_returns.export_csv', 'sales_returns.export_excel', 'sales_returns.view_history',
                 'expenses.view', 'expenses.view_assigned', 'expenses.create', 'expenses.edit', 'expenses.export',
                 'purchases.view', 'purchases.view_assigned', 'purchases.create',
                 'accounting.view', 'accounting.view_assigned', 'accounting.create', 'accounting.export',
@@ -110,6 +112,9 @@ return [
                 'sales_analytics.view_sales_values', 'sales_analytics.view_customer_analytics', 'sales_analytics.view_product_analytics', 'sales_analytics.view_platform_analytics',
                 'sales_analytics.view_seller_analytics', 'sales_analytics.export_csv', 'sales_analytics.print', 'sales_analytics.manage_saved_reports', 'sales_analytics.schedule_reports',
                 'sales_analytics.view_history',
+                'sales_returns.view', 'sales_returns.view_assigned', 'sales_returns.view_own', 'sales_returns.view_dashboard', 'sales_returns.create', 'sales_returns.edit_draft',
+                'sales_returns.cancel', 'sales_returns.manage_pickup', 'sales_returns.receive', 'sales_returns.manage_documents', 'sales_returns.add_notes',
+                'sales_returns.view_values', 'sales_returns.view_reports', 'sales_returns.export_csv', 'sales_returns.view_history',
                 // Phase 3: partner directory only — no capital figures, no profit sharing.
                 'partners.view', 'partners.view_all',
                 // Phase 4: GST register, read-only.

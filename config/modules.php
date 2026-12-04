@@ -481,14 +481,38 @@ return [
         'data' => ['table' => 'sales_orders', 'owner_column' => 'created_by', 'resource' => 'seller_account', 'resource_column' => 'seller_account_id',
             'columns' => ['platform' => 'platform_id', 'seller_account' => 'seller_account_id', 'gst_registration' => 'gst_registration_id', 'warehouse' => 'warehouse_id']],
     ],
+    // Phase 10A. Records are returns; scope by creator, by assigned seller accounts or assigned receiving warehouses
+    // ("assigned"), or by selected platforms, GST registrations or partners (through the partners' GST registrations). Return values need
+    // view_values; customer names follow the customer_name field rule. No refunds or credit notes (Phase 10B).
+    'sales_returns' => [
+        'name' => 'Sales Returns', 'icon' => 'package-open', 'phase' => 10,
+        'actions' => [
+            'view_dashboard' => 'View the returns dashboard', 'view' => 'View returns', 'view_all' => 'View all returns', 'view_own' => 'View returns created by me',
+            'view_assigned' => 'View returns of assigned seller accounts or received at assigned warehouses', 'create' => 'Create and submit return requests', 'edit_draft' => 'Edit draft return requests',
+            'approve' => 'Approve return requests and restocking', 'reject' => 'Reject return requests and restocking', 'cancel' => 'Cancel return requests',
+            'manage_pickup' => 'Schedule pickups and update return transit', 'receive' => 'Receive returned goods', 'inspect' => 'Inspect returned goods (posts the customer-return stock document)',
+            'restock' => 'Request restocking of sellable returned goods', 'reverse_inspection' => 'Reverse a completed inspection (reverses its stock document)',
+            'complete' => 'Complete returns', 'manage_reasons' => 'Manage return reasons', 'manage_documents' => 'Upload and archive return documents',
+            'add_notes' => 'Add notes to returns', 'view_values' => 'View return values', 'view_reports' => 'View return reports',
+            'export_csv' => 'Export return reports as CSV', 'export_excel' => 'Export return reports as Excel', 'view_history' => 'View return history',
+        ],
+        'fields' => [
+            'customer_name' => $f('Customer name', true),
+            'return_value' => $f('Return values'),
+        ],
+        'data' => ['table' => 'sales_returns', 'owner_column' => 'created_by', 'resource' => 'seller_account', 'resource_column' => 'seller_account_id',
+            'also_assigned' => ['warehouse' => 'warehouse_id'],
+            'columns' => ['platform' => 'platform_id', 'seller_account' => 'seller_account_id', 'gst_registration' => 'gst_registration_id', 'warehouse' => 'warehouse_id'],
+            'columns_via' => ['partner' => "SELECT id FROM sales_returns WHERE gst_registration_id IN (SELECT gst_registration_id FROM gst_registration_partner_mappings WHERE status = 'active' AND partner_id IN (%s))"]],
+    ],
     'returns_refunds' => [
-        'name' => 'Returns & Refunds', 'icon' => 'undo-2', 'phase' => 10,
+        'name' => 'Refunds & Credit Notes', 'icon' => 'undo-2', 'phase' => 10,
         'actions' => $std + $approvals,
         'fields' => [
             'refund_amount' => $f('Refund amount'),
             'customer_name' => $f('Customer name', true),
         ],
-        'data' => ['table' => 'sales_returns', 'owner_column' => 'created_by', 'resource' => null, 'columns' => ['platform' => 'platform_id', 'gst_registration' => 'gst_registration_id']],
+        'data' => ['table' => 'sales_refunds', 'owner_column' => 'created_by', 'resource' => null, 'columns' => ['platform' => 'platform_id', 'gst_registration' => 'gst_registration_id']],
     ],
     'settlements' => [
         'name' => 'Settlements', 'icon' => 'handshake', 'phase' => 10,
