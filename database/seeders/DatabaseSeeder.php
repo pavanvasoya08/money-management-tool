@@ -27,6 +27,7 @@ final class DatabaseSeeder extends Seeder
         $this->call(InventorySeeder::class);
         $this->call(EcommerceSeeder::class);
         $this->call(SalesReturnSeeder::class);
+        $this->call(SalesRefundSeeder::class);
         $this->call(DocumentationSeeder::class);
     }
 }

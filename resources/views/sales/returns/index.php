@@ -28,6 +28,6 @@ $route = $queue === 'receiving' ? 'sales.returns.receiving' : ($queue === 'inspe
     <td data-label="Customer"><?= e(ReturnView::customer($me, $r['customer_business'] ?: $r['customer_name'])) ?></td>
     <td data-label="Channel" class="small"><?= e($r['platform_name'] ?? \App\Services\Sales\SalesOrderService::SOURCES[$r['order_source']] ?? $r['order_source']) ?><?= $r['account_name'] ? '<span class="d-block text-secondary">' . e($r['account_name']) . '</span>' : '' ?></td>
     <td data-label="Reason" class="small"><?= e($r['reason_name']) ?></td><td data-label="Warehouse"><?= e($r['warehouse_code'] ?? '—') ?></td>
-    <td data-label="Value" class="text-end"><?= ReturnView::value($me, $r['return_value']) ?></td><td data-label="Status"><?= ReturnView::status((string) $r['status']) ?></td>
+    <td data-label="Value" class="text-end"><?= ReturnView::value($me, \App\Support\Money::fromDb($r['return_value'])) ?></td><td data-label="Status"><?= ReturnView::status((string) $r['status']) ?></td>
 </tr><?php endforeach; ?></tbody></table></div>
 <?= $view->partial('partials/pagination', ['paginator' => $rows]) ?><?php endif; ?></div>

@@ -28,6 +28,8 @@ final class InvoicePdf
     private SimplePdf $f;
     /** @var list<string> */
     private array $pages = [];
+    /** @var array<string, string> Document labels (invoice by default; credit / debit notes override them). */
+    private array $labels = [];
     private string $ops = '';
     private float $y = 0;
     private string $accent = '0.11 0.31 0.85';
@@ -79,7 +81,13 @@ final class InvoicePdf
 
         // Invoice details
         $this->y -= 14;
-        $left = [['Invoice No.', $inv['invoice_number'] ?? 'DRAFT'], ['Invoice date', self::date((string) $inv['invoice_date'])], ['Order No.', (string) ($inv['order_number'] ?? '')]];
+        // Credit / debit notes (Phase 10B) reuse this layout with their own labels and extra reference rows.
+        $lbl = (array) ($tpl['labels'] ?? []) + ['number' => 'Invoice No.', 'date' => 'Invoice date', 'total' => 'Invoice total (Rs.)', 'doc' => 'Invoice', 'draft' => 'DRAFT - NOT A VALID INVOICE'];
+        $this->labels = $lbl;
+        $left = [[$lbl['number'], $inv['invoice_number'] ?? 'DRAFT'], [$lbl['date'], self::date((string) $inv['invoice_date'])], ['Order No.', (string) ($inv['order_number'] ?? '')]];
+        foreach ((array) ($tpl['extra_rows'] ?? []) as $row) {
+            $left[] = [(string) $row[0], (string) $row[1]];
+        }
         if (!empty($inv['external_order_id'])) {
             $left[] = ['Customer / marketplace ref.', (string) $inv['external_order_id']];
         }
@@ -165,7 +173,7 @@ final class InvoicePdf
         }
         $yG = $yT - 10 - count($tot) * 13 - 6;
         $this->ops .= sprintf("%s rg %.2F %.2F %.2F %.2F re f\n", $this->accent, 362.0, $yG - 6, self::W - self::M - 362, 18.0);
-        $this->text(370, $yG, 'Invoice total (Rs.)', 9.5, true, '1 1 1');
+        $this->text(370, $yG, $lbl['total'], 9.5, true, '1 1 1');
         $g = Money::format(Money::fromDb($inv['grand_total']), '');
         $this->text(self::W - self::M - 4 - $this->f->width($g, 9.5), $yG, $g, 9.5, true, '1 1 1');
         // Amount in words and tax in words on the left
@@ -367,9 +375,9 @@ final class InvoicePdf
         $total = count($this->pages);
         foreach ($this->pages as $i => $content) {
             if ($draft) {
-                $content = sprintf("q /GS1 gs 0.85 0.1 0.1 rg BT /F2 54 Tf 0.7071 0.7071 -0.7071 0.7071 120 230 Tm (%s) Tj ET Q\n", 'DRAFT - NOT A VALID INVOICE') . $content;
+                $content = sprintf("q /GS1 gs 0.85 0.1 0.1 rg BT /F2 54 Tf 0.7071 0.7071 -0.7071 0.7071 120 230 Tm (%s) Tj ET Q\n", $this->labels['draft'] ?? 'DRAFT - NOT A VALID INVOICE') . $content;
             }
-            $footer = ($inv['invoice_number'] ?? 'Draft invoice') . ' - ' . $supplier;
+            $footer = ($inv['invoice_number'] ?? 'Draft ' . strtolower($this->labels['doc'] ?? 'invoice')) . ' - ' . $supplier;
             $content .= sprintf("BT 0.5 0.55 0.6 rg /F1 7 Tf %.2F 20 Td (%s) Tj ET\n", self::M, str_replace(['(', ')', '\\'], ['\\(', '\\)', '\\\\'], $this->f->enc($footer)));
             $label = 'Page ' . ($i + 1) . ' of ' . $total;
             $content .= sprintf("BT 0.5 0.55 0.6 rg /F1 7 Tf %.2F 20 Td (%s) Tj ET\n", self::W - self::M - $this->f->width($label, 7), $label);
@@ -380,7 +388,7 @@ final class InvoicePdf
             $kids[] = "{$pid} 0 R";
         }
         $objects[2] = '<< /Type /Pages /Kids [' . implode(' ', $kids) . '] /Count ' . $total . ' >>';
-        $objects[$max = max(array_keys($objects)) + 1] = '<< /Title (' . str_replace(['(', ')', '\\'], ['\\(', '\\)', '\\\\'], $this->f->enc(($draft ? 'Draft invoice' : 'Invoice ' . ($inv['invoice_number'] ?? '')))) . ') /Producer (Business ERP) >>';
+        $objects[$max = max(array_keys($objects)) + 1] = '<< /Title (' . str_replace(['(', ')', '\\'], ['\\(', '\\)', '\\\\'], $this->f->enc(($draft ? 'Draft ' . strtolower($this->labels['doc'] ?? 'invoice') : ($this->labels['doc'] ?? 'Invoice') . ' ' . ($inv['invoice_number'] ?? '')))) . ') /Producer (Business ERP) >>';
         ksort($objects);
         $out = "%PDF-1.4\n%\xE2\xE3\xCF\xD3\n";
         $offsets = [];

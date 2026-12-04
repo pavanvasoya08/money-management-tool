@@ -1,0 +1,28 @@
+title: Create a refund request
+slug: create-refund-request
+section: Refunds & Credit Notes
+featured: no
+keywords: new refund request create order return cancellation adjustment shipping refund method draft submit
+related: refund-eligibility, approve-refunds, refunds-overview
+summary: Find the order, choose what the refund is for, enter quantities or amounts and submit it for approval.
+=== what
+A refund request names the order, the reason, the quantities (or, for adjustments, the amounts) and how the customer should be refunded.
+=== why
+Every refund starts as a request so it can be checked and approved before any money moves.
+=== who
+- **Refunds → Create and submit refund requests**. Adjustments need **Request price, discount and other adjustment refunds**; cash needs **Record cash refunds**.
+=== prerequisites
+- See **What can be refunded**.
+=== step: Find the order | rf-create-find
+**Sales → Refunds & Notes → New Refund Request**. Search by order number or marketplace order ID. The list shows orders with inspected returns, posted invoices or a paid cancellation.
+=== step: Choose the type and enter amounts | rf-create-form
+Pick **Returned goods**, **Order cancellation** or **Price / other adjustment**, enter the quantities or amounts, the reason, the original payment method and the refund method, then **Submit for approval** (or save a draft).
+=== step: From the order | rf-order-tab
+The **Refunds** tab of a sales order lists its refunds and has a **Request refund** button. Returns that were inspected also have **Request refund**.
+=== result
+The request is **Requested** (or **Pending approval** when the workflow's amount steps apply).
+=== notes
+- Never enter card numbers, banking passwords, PINs or OTPs. Customer bank details are not needed to request a refund.
+- A form submitted twice creates only one request.
+=== mistakes
+- Requesting a cancellation refund for an order that was never marked as paid — the request is refused.

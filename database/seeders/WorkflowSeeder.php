@@ -76,6 +76,10 @@ final class WorkflowSeeder extends Seeder
         // Phase 10A
         'sales_return_restock' => ['Returned stock restocking approval', 'sales_returns', 'Approve moving inspected, sellable returned goods from quarantine into available stock.', ['approve', 'reject']],
         'sales_fulfillment_discrepancy' => ['Fulfillment discrepancy approval', 'sales_fulfillment', 'Approve closing a picking list with short-picked quantities.', ['approve_exceptions', 'approve_exceptions']],
+        // Phase 10B. Add steps with minimum amounts (refund / note total) for limits and multiple levels; scope steps to approvers.
+        'sales_refund' => ['Refund request approval', 'sales_refunds', 'Approve refund requests before any payment can be recorded — add amount steps for refund limits and multi-level approval.', ['approve', 'reject']],
+        'sales_credit_note' => ['Credit note approval', 'sales_adjustment_notes', 'Approve credit notes before they are numbered and posted.', ['approve', 'reject']],
+        'sales_debit_note' => ['Debit note approval', 'sales_adjustment_notes', 'Approve debit notes (additional charges, price corrections) before they are numbered and posted.', ['approve', 'reject']],
     ];
 
     public function run(): void

@@ -49,7 +49,7 @@ $crumbs = $breadcrumbs ?? [];
             <?php endforeach; ?>
         <?php endforeach; ?>
     </nav>
-    <div class="sidebar-foot"><span class="phase-chip">Phase 10A · Sales Returns</span></div>
+    <div class="sidebar-foot"><span class="phase-chip">Phase 10B · Refunds &amp; Notes</span></div>
 </aside>
 <div class="sidebar-backdrop" data-sidebar-close></div>
 

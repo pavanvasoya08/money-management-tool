@@ -1,0 +1,29 @@
+title: Refunds dashboard and reports
+slug: refund-reports
+section: Refunds & Credit Notes
+featured: no
+keywords: refunds dashboard refund register customer wise order wise return wise platform wise payment method failed refunds credit note register debit note register bank linked refunds tax report export csv excel
+related: refunds-overview, gst-adjustments
+summary: The refunds dashboard and the eleven refund and note reports, with filters and permission-controlled exports.
+=== what
+The dashboard counts requests by stage and shows requested, confirmed and awaiting amounts, notes issued, and breakdowns by platform, payment method, partner and GST registration. Eleven reports cover the refund register, customer-, order-, return-, platform- and method-wise refunds, failed refunds, credit and debit note registers, bank-linked refunds and tax adjustments.
+=== why
+To follow open refunds, failed payments and the money actually refunded.
+=== who
+- **View the refunds dashboard**, **View refund and adjustment reports**; CSV and Excel need their own export permissions. Note registers also need **View credit and debit notes**.
+=== prerequisites
+- None.
+=== step: The dashboard | rf-dashboard
+Filter by date, status, customer, platform, seller account, bank account, method, partner or GSTIN.
+=== step: Breakdowns and work queues | rf-dashboard-lists
+Refunds per platform, method, partner and GSTIN, requests waiting for a decision and payments waiting for confirmation.
+=== step: Choose a report | rf-reports
+Every report respects your access.
+=== step: Read and export | rf-report
+Use **CSV** or **Excel** to export exactly what is shown; exports are recorded in the activity log.
+=== result
+Figures come only from stored refunds, payments and notes.
+=== notes
+- Customer names and payment references follow your field rules; bank account numbers never appear (only the last four digits).
+=== mistakes
+- Reading "Requested" as refunded — use "Confirmed refunded".

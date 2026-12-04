@@ -17,6 +17,9 @@ final class PermissionSeeder extends Seeder
     /** @var list<string> permission slugs inserted during this run (used by RoleSeeder) */
     public static array $created = [];
 
+    /** Module keys that were placeholders and have been replaced. */
+    private const RETIRED_MODULES = ['returns_refunds'];
+
     public function run(): void
     {
         self::$created = [];
@@ -71,6 +74,23 @@ final class PermissionSeeder extends Seeder
             if (!empty($def['prune_actions'])) {
                 $this->pruneRetiredActions($key, array_keys($def['actions']));
             }
+        }
+        $this->retireModules();
+    }
+
+    /**
+     * Placeholder modules replaced by real ones are switched off, never deleted, so existing grants and audit
+     * history keep their references. Phase 10B: "returns_refunds" → sales_refunds + sales_adjustment_notes.
+     */
+    private function retireModules(): void
+    {
+        foreach (self::RETIRED_MODULES as $key) {
+            $module = $this->db->first('SELECT id FROM modules WHERE module_key = ?', [$key]);
+            if ($module === null) {
+                continue;
+            }
+            $this->db->update('modules', ['is_active' => 0, 'updated_at' => now()], ['id' => $module['id']]);
+            $this->db->update('permissions', ['is_active' => 0, 'updated_at' => now()], ['module_id' => $module['id']]);
         }
     }
 

@@ -1,0 +1,29 @@
+title: Issue a credit note
+slug: credit-notes
+section: Refunds & Credit Notes
+featured: no
+keywords: credit note sales return credit note quantity price discount adjustment reversed invoice post number pdf cancel
+related: note-numbering, debit-notes, gst-adjustments, refund-eligibility
+summary: Issue, approve and post a credit note against a posted invoice, with tax copied from the invoice.
+=== what
+A credit note reduces what was billed on a posted invoice: returned goods (accepted quantities only), a quantity, price or discount correction, shipping charges, or a cancelled / reversed invoice.
+=== why
+It is the tax document for the reduction. It keeps the original invoice's details and tax rows, so the adjustment is traceable to the invoice and the return.
+=== who
+- **Create credit notes** to draft, submit and post; **Approve** / **Reject** in the workflow; **Cancel notes**; **Download note PDFs**.
+=== prerequisites
+- A posted (or reversed) invoice and an active credit note series for its GSTIN (see **Note numbering**).
+=== step: Enter quantities or values | rf-note-form
+Open the invoice (or **New credit note**), choose the return if the goods came back, then enter a quantity per line or a taxable value for price / discount corrections. Submit for approval.
+=== step: Post it | rf-note-post
+Once approved, **Post note** gives it the next number of the series and stores the PDF.
+=== step: The posted note | rf-note-credit
+The note shows the original invoice, each line's tax rows and the totals. A refund can pay it out (**Refund this credit note**).
+=== result
+A numbered credit note that can no longer be edited.
+=== notes
+- Crediting a whole line returns exactly the line's tax; parts are split with cumulative rounding.
+- A note can never credit more than is left on the invoice.
+- A posted note is cancelled with a reason; its number stays used.
+=== mistakes
+- Paying out a credit note with a separate, unlinked refund — link the refund to the note so the amount is not counted twice.

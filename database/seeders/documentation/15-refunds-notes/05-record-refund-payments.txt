@@ -1,0 +1,25 @@
+title: Record a refund payment (execute the refund)
+slug: record-refund-payments
+section: Refunds & Credit Notes
+featured: no
+keywords: record payment execute refund bank transfer upi neft utr marketplace refund id gateway refund id cash proof retry failed
+related: confirm-refund-payments, refunds-and-bank, approve-refunds
+summary: Record how and when the refund was paid, with its reference and proof.
+=== what
+A payment records the channel, amount, date and reference of money sent to the customer. A refund can have several payments (for example a failed one and its retry).
+=== why
+So every refund is backed by a traceable transaction — and the bank ledger stays the only place that moves bank balances.
+=== who
+- **Refunds → Record refund payments**. Bank transfers and UPI also need the bank permission to record withdrawals and access to the bank account.
+=== prerequisites
+- The refund is approved (or failed / reversed, to retry).
+=== step: Enter the payment | rf-record
+Choose the method actually used. **Bank transfer / UPI**: the bank account paid from and the UTR. **Marketplace / gateway**: their refund ID (and provider). Attach the proof if you have it, then **Record payment**.
+=== result
+The refund becomes **Processing**. It is not refunded yet — someone else must confirm the payment.
+=== notes
+- Bank transfers and UPI create a bank withdrawal automatically; see **Refunds and Bank Accounts**.
+- The same marketplace or gateway refund ID cannot be recorded twice.
+- A payment can never exceed what is still to pay (total − confirmed − awaiting confirmation).
+=== mistakes
+- Recording the payment before the money was sent. Record it after the transfer or after the marketplace shows it as refunded.

@@ -38,7 +38,9 @@ final class MigrationSeederTest extends TestCase
             'sales_dispatches', 'sales_dispatch_packages', 'sales_dispatch_items', 'sales_shipments', 'sales_shipment_tracking_history', 'sales_fulfillment_history', 'sales_fulfillment_documents',
             'sales_report_saved_filters', 'sales_report_schedules', 'sales_report_schedule_recipients', 'sales_report_execution_logs', 'sales_data_reconciliation_logs',
             'sales_return_reasons', 'sales_returns', 'sales_return_items', 'sales_return_status_history', 'sales_return_pickups', 'sales_return_receipts', 'sales_return_receipt_items',
-            'sales_return_inspections', 'sales_return_inspection_items', 'sales_return_documents', 'sales_return_notes'] as $t) {
+            'sales_return_inspections', 'sales_return_inspection_items', 'sales_return_documents', 'sales_return_notes',
+            'sales_refund_methods', 'sales_refunds', 'sales_refund_items', 'sales_refund_transactions', 'sales_refund_status_history', 'sales_refund_documents', 'sales_adjustment_note_series',
+            'sales_adjustment_note_series_counters', 'sales_adjustment_notes', 'sales_adjustment_note_items', 'sales_adjustment_note_taxes', 'sales_adjustment_note_history'] as $t) {
             $this->assertTrue($schema->hasTable($t), "missing table {$t}");
         }
     }
@@ -51,7 +53,7 @@ final class MigrationSeederTest extends TestCase
         $this->assertSame(1, (int) $db->scalar('SELECT COUNT(*) FROM roles WHERE is_super_admin = 1'));
         $modules = count((array) \App\Core\Config::get('modules'));
         $actions = array_sum(array_map(static fn (array $m): int => count($m['actions']), (array) \App\Core\Config::get('modules')));
-        $this->assertSame(34, $modules); // + Sales returns (Phase 10A); + Sales analytics (Phase 9C); + Sales invoices, fulfillment and dispatch (Phase 9B); Phase 3 added withdrawals, adjustments, ledger, profit sharing, partner reports; + Help & User Guide; + Seller Accounts (Phase 8B); + Marketplace Integrations (Phase 8C)
+        $this->assertSame(35, $modules); // + Refunds, Credit & Debit Notes, − the Refunds placeholder (Phase 10B); + Sales returns (Phase 10A); + Sales analytics (Phase 9C); + Sales invoices, fulfillment and dispatch (Phase 9B); Phase 3 added withdrawals, adjustments, ledger, profit sharing, partner reports; + Help & User Guide; + Seller Accounts (Phase 8B); + Marketplace Integrations (Phase 8C)
         $this->assertSame($modules, (int) $db->scalar('SELECT COUNT(*) FROM modules'));
         $this->assertSame($actions, (int) $db->scalar('SELECT COUNT(*) FROM permissions'));
         $this->assertSame(0, (int) $db->scalar('SELECT COUNT(*) FROM permissions WHERE module_id IS NULL'), 'every permission belongs to a module');
@@ -67,10 +69,13 @@ final class MigrationSeederTest extends TestCase
         $this->assertSame('1', (string) $db->scalar("SELECT value FROM system_settings WHERE setting_key = 'sales_analytics_defaults_released'"));
         $this->assertSame('1', (string) $db->scalar("SELECT value FROM system_settings WHERE setting_key = 'sales_returns_defaults_released'"));
         $this->assertSame(9, (int) $db->scalar('SELECT COUNT(*) FROM sales_return_reasons'));
+        $this->assertSame(6, (int) $db->scalar('SELECT COUNT(*) FROM sales_refund_methods'));
+        $this->assertSame(0, (int) $db->scalar("SELECT COUNT(*) FROM modules WHERE module_key = 'returns_refunds'"), 'the Phase 10 placeholder is not created on new installs');
+        $this->assertSame('sales_refunds', (string) $db->scalar("SELECT m.module_key FROM approval_workflows w JOIN modules m ON m.id = w.module_id WHERE w.workflow_key = 'sales_refund'"));
         $this->assertSame('sales_returns', (string) $db->scalar("SELECT m.module_key FROM approval_workflows w JOIN modules m ON m.id = w.module_id WHERE w.workflow_key = 'sales_return'"));
         $this->assertSame(0, (int) $db->scalar('SELECT COUNT(*) FROM ecommerce_seller_accounts'), 'no seller accounts are seeded');
         $this->assertSame(7, (int) $db->scalar('SELECT COUNT(*) FROM ecommerce_platform_categories'), 'editable platform categories seeded');
-        $this->assertSame(55, (int) $db->scalar('SELECT COUNT(*) FROM approval_workflows WHERE is_active = 0'), 'workflow types seeded inactive'); // + return restock (Phase 10A) + seller account activation (Phase 8B) + 4 sales order workflows (Phase 9A) + 10 invoice/dispatch workflows (Phase 9B)
+        $this->assertSame(58, (int) $db->scalar('SELECT COUNT(*) FROM approval_workflows WHERE is_active = 0'), 'workflow types seeded inactive'); // + refund, credit note, debit note (Phase 10B) + return restock (Phase 10A) + seller account activation (Phase 8B) + 4 sales order workflows (Phase 9A) + 10 invoice/dispatch workflows (Phase 9B)
         $this->assertSame(0, (int) $db->scalar('SELECT COUNT(*) FROM approval_requests'), 'no fake transactions');
         foreach (['partners', 'partner_capital_transactions', 'profit_sharing_arrangements', 'profit_sharing_allocations', 'partner_documents', 'accounting_posting_queue', 'gst_registrations', 'gst_registration_partner_mappings', 'gst_registration_documents', 'gst_registration_links', 'bank_accounts', 'bank_transactions', 'bank_transfers', 'bank_statement_rows', 'bank_reconciliation_matches',
             'products', 'product_variants', 'product_categories', 'product_brands', 'product_prices', 'product_tax_configs', 'gst_hsn_sac_codes', 'product_attribute_values',
@@ -100,13 +105,18 @@ final class MigrationSeederTest extends TestCase
         $pid = $db->scalar("SELECT id FROM permissions WHERE slug = 'users.view_all'");
         $db->delete('role_permissions', ['role_id' => $managerId, 'permission_id' => $pid]);
         $db->update('modules', ['is_active' => 0], ['module_key' => 'inventory']);
+        $legacy = $db->insert('modules', ['module_key' => 'returns_refunds', 'name' => 'Refunds & Credit Notes', 'phase' => 10, 'is_active' => 1, 'sort_order' => 999, 'created_at' => now(), 'updated_at' => now()]);
+        $db->insert('permissions', ['module' => 'returns_refunds', 'action' => 'view', 'slug' => 'returns_refunds.view', 'name' => 'Legacy', 'module_id' => $legacy, 'is_active' => 1, 'created_at' => now(), 'updated_at' => now()]);
+        $perms++;
         (new DatabaseSeeder($db))->run();
         (new DatabaseSeeder($db))->run();
         $this->assertSame(5, (int) $db->scalar('SELECT COUNT(*) FROM roles'));
         $this->assertSame($perms, (int) $db->scalar('SELECT COUNT(*) FROM permissions'));
         $this->assertSame($grants - 1, (int) $db->scalar('SELECT COUNT(*) FROM role_permissions'), 'removed grant stays removed');
         $this->assertSame(0, (int) $db->scalar("SELECT is_active FROM modules WHERE module_key = 'inventory'"), 'disabled module stays disabled');
-        $this->assertSame(13, (int) $db->scalar('SELECT COUNT(*) FROM permission_templates')); // + returns inspector (Phase 10A); + sales analyst, product sales viewer (Phase 9C) + sales operator (Phase 9A) + warehouse operator, billing clerk (Phase 9B)
+        $this->assertSame([0, 0], [(int) $db->scalar("SELECT is_active FROM modules WHERE module_key = 'returns_refunds'"), (int) $db->scalar("SELECT is_active FROM permissions WHERE slug = 'returns_refunds.view'")],
+            'an existing placeholder module is switched off, not deleted');
+        $this->assertSame(14, (int) $db->scalar('SELECT COUNT(*) FROM permission_templates')); // + refund officer (Phase 10B); + returns inspector (Phase 10A); + sales analyst, product sales viewer (Phase 9C) + sales operator (Phase 9A) + warehouse operator, billing clerk (Phase 9B)
         $this->assertSame('7', (string) $db->scalar("SELECT value FROM system_settings WHERE setting_key = 'login_max_attempts'"));
     }
 

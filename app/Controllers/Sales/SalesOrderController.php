@@ -33,11 +33,11 @@ use App\Support\SalesView;
 final class SalesOrderController extends SalesBaseController
 {
     public const TABS = ['overview' => 'Overview', 'customer' => 'Customer', 'items' => 'Order items', 'pricing' => 'Pricing & taxes', 'inventory' => 'Inventory reservation',
-        'invoices' => 'Invoices', 'picking' => 'Picking', 'packing' => 'Packing', 'dispatch' => 'Dispatch', 'tracking' => 'Shipment tracking', 'returns' => 'Returns', 'documents' => 'Documents', 'notes' => 'Notes',
+        'invoices' => 'Invoices', 'picking' => 'Picking', 'packing' => 'Packing', 'dispatch' => 'Dispatch', 'tracking' => 'Shipment tracking', 'returns' => 'Returns', 'refunds' => 'Refunds', 'documents' => 'Documents', 'notes' => 'Notes',
         'history' => 'Activity history'];
     /** Phase 9B tabs and the permission each needs. */
     public const TAB_PERMISSIONS = ['invoices' => 'sales_invoices.view', 'picking' => 'sales_fulfillment.view', 'packing' => 'sales_fulfillment.view', 'dispatch' => 'sales_dispatch.view',
-        'tracking' => 'sales_dispatch.view', 'returns' => 'sales_returns.view', 'history' => 'sales_orders.view_history'];
+        'tracking' => 'sales_dispatch.view', 'returns' => 'sales_returns.view', 'refunds' => 'sales_refunds.view', 'history' => 'sales_orders.view_history'];
 
     private SalesOrderService $orders;
 
@@ -174,6 +174,9 @@ final class SalesOrderController extends SalesBaseController
             $rs = new \App\Services\Sales\Returns\SalesReturnService(App::db());
             $data['returns'] = $rs->returnsOfOrder((int) $o['id'], $me);
             $data['returnLines'] = $rs->eligibleLines($o);
+        }
+        if ($tab === 'refunds') {
+            $data['refunds'] = (new \App\Services\Sales\Refunds\SalesRefundService(App::db()))->forOrder((int) $o['id'], $me);
         }
         if ($tab === 'invoices') {
             $inv = new InvoiceService(App::db());

@@ -1,0 +1,30 @@
+title: Refunds and credit / debit notes — how they work
+slug: refunds-overview
+section: Refunds & Credit Notes
+featured: yes
+keywords: refund credit note debit note customer refund marketplace refund bank refund status workflow processing refunded failed reversed
+related: refund-eligibility, create-refund-request, approve-refunds, record-refund-payments, confirm-refund-payments, credit-notes
+summary: What a refund, a credit note and a debit note are in the ERP, the refund statuses, and why a refund is "refunded" only after its payment is confirmed.
+=== what
+A **refund** sends money back to a customer for goods accepted in a return, a paid order that was cancelled, or an approved price adjustment. A **credit note** is the tax document that reduces what was billed on a posted invoice; a **debit note** adds a legitimate charge or price correction to one. All three are kept with their full history.
+=== why
+So that every rupee paid back can be traced to the order, the invoice, the return and the payment — and no refund is ever shown as done before the money really left.
+=== who
+- **Refunds → View** shows refunds in your access (all, your own, assigned seller accounts, or selected platforms, GST registrations, partners or bank accounts).
+- Requesting, approving, recording payments, confirming payments, cash refunds, adjustments and reversals each need their own permission. Credit and debit notes have their own module, **Credit & Debit Notes**.
+=== prerequisites
+- An order with an inspected return, a posted invoice, or a paid order that was cancelled.
+=== step: The refund workflow | rf-diagram-workflow
+A refund is **requested**, **approved** (directly, or through the *Refund request approval* workflow when its amount steps apply) and then paid. **Processing** means a payment was recorded; **Refunded** means it was confirmed. Failed payments stay visible and are retried with a new payment.
+=== step: Refunds, notes and the bank | rf-diagram-documents
+A credit note is the tax document; the refund is the money. Bank transfers and UPI refunds become bank withdrawals in Bank Accounts; marketplace and gateway refunds keep only the external refund ID and never touch a bank account.
+=== step: All refund requests | rf-list
+**Sales → Refunds & Notes → Refund Requests** lists every request. The *Refunded* column shows confirmed payments only.
+=== result
+A complete, auditable record from request to confirmed payment.
+=== notes
+- Statuses after approval are derived from the payments: nobody can set "Refunded" by hand.
+- No payment-gateway API is called in this phase; gateway refunds are recorded and confirmed manually against the gateway's report.
+- Nothing here files GST returns or posts accounting entries (later phases).
+=== mistakes
+- Marking a marketplace refund as a bank payment — that would deduct the money twice (once in the marketplace settlement, once from the bank).

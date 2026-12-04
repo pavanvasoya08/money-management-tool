@@ -36,6 +36,8 @@ use App\Controllers\Sales\DispatchController;
 use App\Controllers\Sales\FulfillmentController;
 use App\Controllers\Sales\SalesAnalyticsController;
 use App\Controllers\Sales\SalesReturnController;
+use App\Controllers\Sales\SalesRefundController;
+use App\Controllers\Sales\AdjustmentNoteController;
 use App\Controllers\Sales\SalesCustomerController;
 use App\Controllers\Sales\SalesInvoiceController;
 use App\Controllers\Sales\SalesImportController;
@@ -769,6 +771,52 @@ return static function (Router $r): void {
             $r->post('/returns/{id}/complete', [$RT, 'complete'], 'sales.returns.complete', $rt('complete'));
             $r->post('/returns/{id}/notes', [$RT, 'note'], 'sales.returns.note', $rt('add_notes'));
             $r->post('/returns/{id}/documents', [$RT, 'upload'], 'sales.returns.upload', $rt('manage_documents'));
+
+            // Phase 10B — refunds (requests, approvals, payments, documents, reports, methods)
+            $RF = SalesRefundController::class;
+            $rf = static fn (string $a): array => ['can:sales_refunds.' . $a];
+            $r->get('/refunds/dashboard', [$RF, 'dashboard'], 'sales.refunds.dashboard', $rf('view_dashboard'));
+            $r->get('/refunds', [$RF, 'index'], 'sales.refunds.index', $rf('view'));
+            $r->get('/refunds/payments', [$RF, 'payments'], 'sales.refunds.payments', $rf('view'));
+            $r->get('/refunds/create', [$RF, 'create'], 'sales.refunds.create', $rf('create'));
+            $r->post('/refunds', [$RF, 'store'], 'sales.refunds.store', $rf('create'));
+            $r->get('/refunds/reports', [$RF, 'reports'], 'sales.refunds.reports', $rf('view_reports'));
+            $r->get('/refunds/reports/{report}', [$RF, 'report'], 'sales.refunds.report', $rf('view_reports'));
+            $r->get('/refunds/reports/{report}/export', [$RF, 'export'], 'sales.refunds.export', $rf('view_reports'));
+            $r->get('/refunds/methods', [$RF, 'methods'], 'sales.refunds.methods', $rf('view'));
+            $r->post('/refunds/methods', [$RF, 'saveMethod'], 'sales.refunds.methods.save', $rf('manage_methods'));
+            $r->get('/refund-documents/{doc}', [$RF, 'document'], 'sales.refunds.document', $rf('view'));
+            $r->post('/refund-documents/{doc}/archive', [$RF, 'archiveDocument'], 'sales.refunds.document.archive', $rf('manage_documents'));
+            $r->post('/refund-payments/{txn}/confirm', [$RF, 'confirmPayment'], 'sales.refunds.payment.confirm', $rf('confirm_payment'));
+            $r->post('/refund-payments/{txn}/fail', [$RF, 'failPayment'], 'sales.refunds.payment.fail', $rf('mark_failed'));
+            $r->post('/refund-payments/{txn}/reverse', [$RF, 'reversePayment'], 'sales.refunds.payment.reverse', $rf('reverse_payment'));
+            $r->get('/refunds/{id}', [$RF, 'show'], 'sales.refunds.show', $rf('view'));
+            $r->get('/refunds/{id}/edit', [$RF, 'edit'], 'sales.refunds.edit', $rf('edit_draft'));
+            $r->post('/refunds/{id}', [$RF, 'update'], 'sales.refunds.update', $rf('edit_draft'));
+            $r->post('/refunds/{id}/submit', [$RF, 'submit'], 'sales.refunds.submit', $rf('create'));
+            $r->post('/refunds/{id}/approve', [$RF, 'approve'], 'sales.refunds.approve', $rf('approve'));
+            $r->post('/refunds/{id}/reject', [$RF, 'reject'], 'sales.refunds.reject', $rf('reject'));
+            $r->post('/refunds/{id}/cancel', [$RF, 'cancel'], 'sales.refunds.cancel', $rf('cancel'));
+            $r->post('/refunds/{id}/payments', [$RF, 'recordPayment'], 'sales.refunds.payment.record', $rf('record_payment'));
+            $r->post('/refunds/{id}/documents', [$RF, 'upload'], 'sales.refunds.upload', $rf('manage_documents'));
+
+            // Phase 10B — credit and debit notes
+            $NT = AdjustmentNoteController::class;
+            $nt = static fn (string $a): array => ['can:sales_adjustment_notes.' . $a];
+            $r->get('/notes', [$NT, 'index'], 'sales.notes.index', $nt('view'));
+            $r->get('/notes/create', [$NT, 'create'], 'sales.notes.create', $nt('view'));
+            $r->post('/notes', [$NT, 'store'], 'sales.notes.store', $nt('view'));
+            $r->get('/notes/series', [$NT, 'series'], 'sales.notes.series', $nt('manage_series'));
+            $r->post('/notes/series', [$NT, 'saveSeries'], 'sales.notes.series.save', $nt('manage_series'));
+            $r->get('/notes/{id}', [$NT, 'show'], 'sales.notes.show', $nt('view'));
+            $r->get('/notes/{id}/edit', [$NT, 'edit'], 'sales.notes.edit', $nt('edit_draft'));
+            $r->post('/notes/{id}', [$NT, 'update'], 'sales.notes.update', $nt('edit_draft'));
+            $r->post('/notes/{id}/submit', [$NT, 'submit'], 'sales.notes.submit', $nt('view'));
+            $r->post('/notes/{id}/approve', [$NT, 'approve'], 'sales.notes.approve', $nt('approve'));
+            $r->post('/notes/{id}/reject', [$NT, 'reject'], 'sales.notes.reject', $nt('reject'));
+            $r->post('/notes/{id}/post', [$NT, 'post'], 'sales.notes.post', $nt('view'));
+            $r->post('/notes/{id}/cancel', [$NT, 'cancel'], 'sales.notes.cancel', $nt('cancel'));
+            $r->get('/notes/{id}/pdf', [$NT, 'pdf'], 'sales.notes.pdf', $nt('download_pdf'));
 
             $A = SalesAnalyticsController::class;
             $an = static fn (string $a): array => ['can:sales_analytics.' . $a];

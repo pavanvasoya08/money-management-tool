@@ -505,14 +505,44 @@ return [
             'columns' => ['platform' => 'platform_id', 'seller_account' => 'seller_account_id', 'gst_registration' => 'gst_registration_id', 'warehouse' => 'warehouse_id'],
             'columns_via' => ['partner' => "SELECT id FROM sales_returns WHERE gst_registration_id IN (SELECT gst_registration_id FROM gst_registration_partner_mappings WHERE status = 'active' AND partner_id IN (%s))"]],
     ],
-    'returns_refunds' => [
-        'name' => 'Refunds & Credit Notes', 'icon' => 'undo-2', 'phase' => 10,
-        'actions' => $std + $approvals,
+    // Phase 10B. Refund requests and their payments. Scope by creator, assigned seller accounts, or selected platforms,
+    // GST registrations, partners (through the partners' GST registrations) or bank accounts (refunds paid from them).
+    // No refund is "refunded" until its payment is confirmed by an authorised user (and, for bank payments, posted).
+    'sales_refunds' => [
+        'name' => 'Refunds', 'icon' => 'hand-coins', 'phase' => 10,
+        'actions' => [
+            'view_dashboard' => 'View the refunds dashboard', 'view' => 'View refunds', 'view_all' => 'View all refunds', 'view_own' => 'View refunds created by me',
+            'view_assigned' => 'View refunds of assigned seller accounts', 'create' => 'Create and submit refund requests', 'edit_draft' => 'Edit draft refund requests',
+            'adjust_other' => 'Request price, discount and other adjustment refunds', 'approve' => 'Approve refund requests', 'reject' => 'Reject refund requests',
+            'cancel' => 'Cancel refund requests', 'record_payment' => 'Record refund payments (execute refunds)', 'refund_cash' => 'Record cash refunds',
+            'confirm_payment' => 'Confirm (verify) refund payments', 'mark_failed' => 'Mark refund payments as failed', 'reverse_payment' => 'Reverse confirmed refund payments',
+            'manage_methods' => 'Manage refund methods', 'manage_documents' => 'Upload and archive refund documents', 'view_bank_details' => 'View bank account details on refunds',
+            'view_reports' => 'View refund and adjustment reports', 'export_csv' => 'Export refund reports as CSV', 'export_excel' => 'Export refund reports as Excel', 'view_history' => 'View refund history',
+        ],
         'fields' => [
-            'refund_amount' => $f('Refund amount'),
+            'customer_name' => $f('Customer name', true),
+            'payment_reference' => $f('Payment references (UTR, refund IDs)', true, 'last4', 'visible'),
+        ],
+        'data' => ['table' => 'sales_refunds', 'owner_column' => 'created_by', 'resource' => 'seller_account', 'resource_column' => 'seller_account_id',
+            'columns' => ['platform' => 'platform_id', 'seller_account' => 'seller_account_id', 'gst_registration' => 'gst_registration_id'],
+            'columns_via' => ['partner' => "SELECT id FROM sales_refunds WHERE gst_registration_id IN (SELECT gst_registration_id FROM gst_registration_partner_mappings WHERE status = 'active' AND partner_id IN (%s))",
+                'bank_account' => 'SELECT refund_id FROM sales_refund_transactions WHERE bank_account_id IN (%s)']],
+    ],
+    // Phase 10B. Credit and debit notes against posted invoices, numbered per GST registration and financial year.
+    'sales_adjustment_notes' => [
+        'name' => 'Credit & Debit Notes', 'icon' => 'file-minus', 'phase' => 10,
+        'actions' => [
+            'view' => 'View credit and debit notes', 'view_all' => 'View all notes', 'view_own' => 'View notes created by me', 'view_assigned' => 'View notes of assigned seller accounts',
+            'create_credit' => 'Create credit notes', 'create_debit' => 'Create debit notes', 'edit_draft' => 'Edit draft notes', 'approve' => 'Approve notes', 'reject' => 'Reject notes',
+            'cancel' => 'Cancel notes (posted notes keep their number)', 'manage_series' => 'Manage credit / debit note numbering', 'download_pdf' => 'Download note PDFs',
+            'view_history' => 'View note history',
+        ],
+        'fields' => [
             'customer_name' => $f('Customer name', true),
         ],
-        'data' => ['table' => 'sales_refunds', 'owner_column' => 'created_by', 'resource' => null, 'columns' => ['platform' => 'platform_id', 'gst_registration' => 'gst_registration_id']],
+        'data' => ['table' => 'sales_adjustment_notes', 'owner_column' => 'created_by', 'resource' => 'seller_account', 'resource_column' => 'seller_account_id',
+            'columns' => ['platform' => 'platform_id', 'seller_account' => 'seller_account_id', 'gst_registration' => 'gst_registration_id'],
+            'columns_via' => ['partner' => "SELECT id FROM sales_adjustment_notes WHERE gst_registration_id IN (SELECT gst_registration_id FROM gst_registration_partner_mappings WHERE status = 'active' AND partner_id IN (%s))"]],
     ],
     'settlements' => [
         'name' => 'Settlements', 'icon' => 'handshake', 'phase' => 10,

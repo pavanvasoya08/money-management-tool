@@ -1,0 +1,24 @@
+title: Credit and debit note numbering
+slug: note-numbering
+section: Refunds & Credit Notes
+featured: no
+keywords: note series numbering prefix financial year fy2 16 characters gstin credit note number debit note number concurrent
+related: credit-notes, debit-notes
+summary: Number credit and debit notes per GST registration and financial year — never duplicated, never reused.
+=== what
+Each GST registration has its own credit note series and debit note series: prefix, digits, suffix and when numbering restarts.
+=== why
+Note numbers must be unique for the GSTIN and follow the same 16-character rule as invoices.
+=== who
+- **Manage credit / debit note numbering**.
+=== prerequisites
+- An active GST registration.
+=== step: Add a series | rf-series
+**Sales → Refunds & Notes → Note Numbering**. Choose the GSTIN and note type, enter a prefix such as `CN/{FY2}/` and the digits. The table shows the next number each series will give.
+=== result
+Posting a note draws the next number inside the posting transaction from a counter row, so two notes posted at the same moment can never get the same number.
+=== notes
+- A number that would clash with an invoice or another note of the GSTIN is refused.
+- Once a series has numbered notes its prefix, digits, suffix and restart rule are locked — create a new series and make it the default instead.
+=== mistakes
+- A prefix without letters — note numbers must not look like invoice numbers.

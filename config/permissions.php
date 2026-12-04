@@ -59,6 +59,12 @@ return [
                 'sales_analytics.view_history',
                 'sales_returns.view', 'sales_returns.view_all', 'sales_returns.view_dashboard', 'sales_returns.view_values', 'sales_returns.view_reports',
                 'sales_returns.export_csv', 'sales_returns.export_excel', 'sales_returns.view_history',
+                // Phase 10B: all refunds and notes; records and confirms refund payments; issues credit / debit notes. Cannot approve.
+                'sales_refunds.view', 'sales_refunds.view_all', 'sales_refunds.view_dashboard', 'sales_refunds.record_payment', 'sales_refunds.confirm_payment',
+                'sales_refunds.mark_failed', 'sales_refunds.manage_documents', 'sales_refunds.view_bank_details', 'sales_refunds.view_reports', 'sales_refunds.export_csv',
+                'sales_refunds.export_excel', 'sales_refunds.view_history',
+                'sales_adjustment_notes.view', 'sales_adjustment_notes.view_all', 'sales_adjustment_notes.create_credit', 'sales_adjustment_notes.create_debit',
+                'sales_adjustment_notes.edit_draft', 'sales_adjustment_notes.download_pdf', 'sales_adjustment_notes.view_history',
                 'expenses.view', 'expenses.view_assigned', 'expenses.create', 'expenses.edit', 'expenses.export',
                 'purchases.view', 'purchases.view_assigned', 'purchases.create',
                 'accounting.view', 'accounting.view_assigned', 'accounting.create', 'accounting.export',
@@ -115,6 +121,9 @@ return [
                 'sales_returns.view', 'sales_returns.view_assigned', 'sales_returns.view_own', 'sales_returns.view_dashboard', 'sales_returns.create', 'sales_returns.edit_draft',
                 'sales_returns.cancel', 'sales_returns.manage_pickup', 'sales_returns.receive', 'sales_returns.manage_documents', 'sales_returns.add_notes',
                 'sales_returns.view_values', 'sales_returns.view_reports', 'sales_returns.export_csv', 'sales_returns.view_history',
+                'sales_refunds.view', 'sales_refunds.view_assigned', 'sales_refunds.view_own', 'sales_refunds.view_dashboard', 'sales_refunds.create', 'sales_refunds.edit_draft',
+                'sales_refunds.cancel', 'sales_refunds.manage_documents', 'sales_refunds.view_reports', 'sales_refunds.export_csv', 'sales_refunds.view_history',
+                'sales_adjustment_notes.view', 'sales_adjustment_notes.view_assigned', 'sales_adjustment_notes.view_own', 'sales_adjustment_notes.download_pdf', 'sales_adjustment_notes.view_history',
                 // Phase 3: partner directory only — no capital figures, no profit sharing.
                 'partners.view', 'partners.view_all',
                 // Phase 4: GST register, read-only.

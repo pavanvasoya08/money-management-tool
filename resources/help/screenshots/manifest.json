@@ -6203,7 +6203,7 @@
    },
    {
     "x": 48.34,
-    "y": 30.7,
+    "y": 32.59,
     "label": "Received, accepted, rejected and restocked per line."
    }
   ]
@@ -6288,6 +6288,523 @@
   "caption": "Diagram: where inspected goods go in stock (diagram, not a screenshot).",
   "width": 1366,
   "height": 490,
+  "markers": []
+ },
+ "rf-dashboard": {
+  "caption": "Sales → Refunds & Notes → Refunds Dashboard.",
+  "width": 1366,
+  "height": 1250,
+  "markers": [
+   {
+    "x": 24.82,
+    "y": 27.28,
+    "label": "Filter by request date and business filters (customer, platform, seller account, bank account…)."
+   },
+   {
+    "x": 23.06,
+    "y": 40.53,
+    "label": "How many refunds are at each stage."
+   },
+   {
+    "x": 60.4,
+    "y": 72.88,
+    "label": "Total refunded counts confirmed payments only."
+   },
+   {
+    "x": 60.98,
+    "y": 72.88,
+    "label": "Credit and debit notes posted in the period."
+   }
+  ]
+ },
+ "rf-dashboard-lists": {
+  "caption": "Breakdowns and work queues on the refunds dashboard.",
+  "width": 1366,
+  "height": 950,
+  "markers": [
+   {
+    "x": 42.02,
+    "y": 11.03,
+    "label": "Confirmed and awaiting amounts per method."
+   },
+   {
+    "x": 60.98,
+    "y": 70.87,
+    "label": "Recorded payments someone must still confirm."
+   }
+  ]
+ },
+ "rf-list": {
+  "caption": "Sales → Refunds & Notes → Refund Requests.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 24.82,
+    "y": 35.48,
+    "label": "Search by refund, order or marketplace reference."
+   },
+   {
+    "x": 80.79,
+    "y": 44.37,
+    "label": "Only confirmed payments count as refunded."
+   },
+   {
+    "x": 88.15,
+    "y": 44.37,
+    "label": "Where each refund is."
+   }
+  ]
+ },
+ "rf-create-find": {
+  "caption": "New refund request — find the order.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 24.82,
+    "y": 31.89,
+    "label": "Search the order number or marketplace order ID."
+   },
+   {
+    "x": 79.66,
+    "y": 47.31,
+    "label": "Orders with inspected returns, posted invoices or a paid cancellation."
+   },
+   {
+    "x": 98.98,
+    "y": 55.55,
+    "label": "Start the refund for this order."
+   }
+  ]
+ },
+ "rf-create-return": {
+  "caption": "A return refund: accepted and already refunded quantities.",
+  "width": 1366,
+  "height": 1000,
+  "markers": [
+   {
+    "x": 22.99,
+    "y": 23.73,
+    "label": "Choose what the refund is for."
+   },
+   {
+    "x": 24.82,
+    "y": 58.48,
+    "label": "What can still be refunded on the invoice."
+   },
+   {
+    "x": 41.75,
+    "y": 71.76,
+    "label": "Only accepted quantities are refundable."
+   },
+   {
+    "x": 61.08,
+    "y": 71.76,
+    "label": "Accepted minus already refunded."
+   }
+  ]
+ },
+ "rf-create-form": {
+  "caption": "A price-adjustment refund request.",
+  "width": 1366,
+  "height": 1650,
+  "markers": [
+   {
+    "x": 73.64,
+    "y": 43.49,
+    "label": "Line value still refundable."
+   },
+   {
+    "x": 82.74,
+    "y": 47.98,
+    "label": "Enter the amount including tax; the tax share is calculated."
+   },
+   {
+    "x": 24.82,
+    "y": 79.88,
+    "label": "How the customer should be refunded."
+   },
+   {
+    "x": 40.68,
+    "y": 88.32,
+    "label": "Submit for approval (or save a draft)."
+   }
+  ]
+ },
+ "rf-decision": {
+  "caption": "A refund request waiting for a decision.",
+  "width": 1366,
+  "height": 1100,
+  "markers": [
+   {
+    "x": 22.99,
+    "y": 19.75,
+    "label": "The refund's progress."
+   },
+   {
+    "x": 24.82,
+    "y": 39.18,
+    "label": "Approve the refund…"
+   },
+   {
+    "x": 60.61,
+    "y": 39.18,
+    "label": "…or reject it with a reason."
+   },
+   {
+    "x": 60.4,
+    "y": 50.46,
+    "label": "Amounts calculated from the invoice."
+   }
+  ]
+ },
+ "rf-record": {
+  "caption": "A failed refund: record a new payment to retry.",
+  "width": 1366,
+  "height": 1100,
+  "markers": [
+   {
+    "x": 71.34,
+    "y": 19.6,
+    "label": "The failed payment stays visible; nothing was refunded."
+   },
+   {
+    "x": 24.82,
+    "y": 39.86,
+    "label": "The channel the money actually went through."
+   },
+   {
+    "x": 78.07,
+    "y": 41.83,
+    "label": "Bank transfer / UPI: the bank account it was paid from."
+   },
+   {
+    "x": 42.57,
+    "y": 48.89,
+    "label": "Marketplace / gateway: their refund ID."
+   },
+   {
+    "x": 24.82,
+    "y": 64.23,
+    "label": "Record the payment."
+   }
+  ]
+ },
+ "rf-confirm": {
+  "caption": "A recorded payment waiting for confirmation.",
+  "width": 1366,
+  "height": 1350,
+  "markers": [
+   {
+    "x": 22.99,
+    "y": 21.21,
+    "label": "Recorded is not refunded."
+   },
+   {
+    "x": 42.99,
+    "y": 101.19,
+    "label": "Note what you verified it against."
+   },
+   {
+    "x": 60.34,
+    "y": 101.19,
+    "label": "Confirm — only someone other than the recorder."
+   },
+   {
+    "x": 88.19,
+    "y": 101.19,
+    "label": "Or mark it failed with the reason."
+   }
+  ]
+ },
+ "rf-bank": {
+  "caption": "A bank refund: the first payment was reversed, the retry was confirmed.",
+  "width": 1366,
+  "height": 1000,
+  "markers": [
+   {
+    "x": 48.08,
+    "y": 21.5,
+    "label": "Each bank payment is a bank withdrawal in Bank Accounts."
+   },
+   {
+    "x": 70.25,
+    "y": 21.5,
+    "label": "Reversed when the bank entry was reversed."
+   },
+   {
+    "x": 70.25,
+    "y": 31.25,
+    "label": "Confirmed after the bank entry was posted."
+   }
+  ]
+ },
+ "rf-refunded": {
+  "caption": "A refunded marketplace refund paying out a credit note.",
+  "width": 1366,
+  "height": 1150,
+  "markers": [
+   {
+    "x": 22.99,
+    "y": 18.89,
+    "label": "Every step done."
+   },
+   {
+    "x": 62.74,
+    "y": 58.35,
+    "label": "The credit note this refund pays."
+   },
+   {
+    "x": 24.82,
+    "y": 48.73,
+    "label": "Confirmed amount."
+   }
+  ]
+ },
+ "rf-payments": {
+  "caption": "Sales → Refunds & Notes → Refund Payments.",
+  "width": 1366,
+  "height": 800,
+  "markers": [
+   {
+    "x": 22.99,
+    "y": 32.25,
+    "label": "Awaiting confirmation, confirmed, failed and reversed payments."
+   },
+   {
+    "x": 68.59,
+    "y": 41.03,
+    "label": "Bank account and bank entry, or no bank entry for marketplace / gateway refunds."
+   }
+  ]
+ },
+ "rf-order-tab": {
+  "caption": "The Refunds tab of a sales order.",
+  "width": 1366,
+  "height": 850,
+  "markers": [
+   {
+    "x": 50.1,
+    "y": 31.49,
+    "label": "Start a refund for this order."
+   },
+   {
+    "x": 50.1,
+    "y": 37.96,
+    "label": "Each refund with its amount and confirmed refund."
+   }
+  ]
+ },
+ "rf-reports": {
+  "caption": "Sales → Refunds & Notes → Refund Reports.",
+  "width": 1366,
+  "height": 850,
+  "markers": [
+   {
+    "x": 77.75,
+    "y": 75.22,
+    "label": "Eleven reports, all within your access."
+   }
+  ]
+ },
+ "rf-report": {
+  "caption": "The refund register.",
+  "width": 1366,
+  "height": 950,
+  "markers": [
+   {
+    "x": 82.86,
+    "y": 47.21,
+    "label": "Export as CSV or Excel (permission-controlled)."
+   },
+   {
+    "x": 98.98,
+    "y": 53.47,
+    "label": "Confirmed refunded per request."
+   }
+  ]
+ },
+ "rf-report-tax": {
+  "caption": "The tax adjustment report.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 67.52,
+    "y": 56.44,
+    "label": "Tax per type, from the invoice snapshot."
+   },
+   {
+    "x": 23.06,
+    "y": 70.16,
+    "label": "Credit notes reduce, debit notes add tax."
+   }
+  ]
+ },
+ "rf-methods": {
+  "caption": "Sales → Refunds & Notes → Refund Methods.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 41.93,
+    "y": 28.78,
+    "label": "The kind decides the controls."
+   },
+   {
+    "x": 75.38,
+    "y": 60.44,
+    "label": "Add a method of a given kind."
+   }
+  ]
+ },
+ "rf-notes": {
+  "caption": "Sales → Refunds & Notes → Credit & Debit Notes.",
+  "width": 1366,
+  "height": 800,
+  "markers": [
+   {
+    "x": 22.99,
+    "y": 28.79,
+    "label": "Issue a credit note against a posted invoice."
+   },
+   {
+    "x": 68.87,
+    "y": 52.62,
+    "label": "Tax copied from the invoice lines."
+   }
+  ]
+ },
+ "rf-note-form": {
+  "caption": "A new credit note.",
+  "width": 1366,
+  "height": 1250,
+  "markers": [
+   {
+    "x": 63.77,
+    "y": 23.54,
+    "label": "Credit part of a line's quantity…"
+   },
+   {
+    "x": 84.1,
+    "y": 31.14,
+    "label": "…or a value (price / discount correction)."
+   },
+   {
+    "x": 42.72,
+    "y": 70.76,
+    "label": "Why the note is issued."
+   },
+   {
+    "x": 40.68,
+    "y": 84.9,
+    "label": "Submit for approval."
+   }
+  ]
+ },
+ "rf-note-credit": {
+  "caption": "A posted credit note.",
+  "width": 1366,
+  "height": 1050,
+  "markers": [
+   {
+    "x": 90.24,
+    "y": 13.87,
+    "label": "Download the PDF."
+   },
+   {
+    "x": 82.99,
+    "y": 36.87,
+    "label": "Tax rows copied from the invoice line."
+   },
+   {
+    "x": 24.82,
+    "y": 73.63,
+    "label": "Numbered from the GSTIN's credit note series."
+   }
+  ]
+ },
+ "rf-note-post": {
+  "caption": "An approved credit note ready to post.",
+  "width": 1366,
+  "height": 950,
+  "markers": [
+   {
+    "x": 87.57,
+    "y": 15.33,
+    "label": "Posting gives the note its number."
+   }
+  ]
+ },
+ "rf-debit-form": {
+  "caption": "A new debit note.",
+  "width": 1366,
+  "height": 1250,
+  "markers": [
+   {
+    "x": 78.04,
+    "y": 23.54,
+    "label": "The under-billed taxable value per line."
+   },
+   {
+    "x": 66.58,
+    "y": 62.09,
+    "label": "The adjustment reference — one debit note per reference and invoice."
+   }
+  ]
+ },
+ "rf-debit": {
+  "caption": "A posted debit note.",
+  "width": 1366,
+  "height": 1000,
+  "markers": [
+   {
+    "x": 24.82,
+    "y": 51.17,
+    "label": "The adjustment it bills."
+   }
+  ]
+ },
+ "rf-series": {
+  "caption": "Sales → Refunds & Notes → Note Numbering.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 49.71,
+    "y": 28.78,
+    "label": "The next number of each series."
+   },
+   {
+    "x": 75.38,
+    "y": 70.85,
+    "label": "Prefix with {FY2} for the financial year."
+   }
+  ]
+ },
+ "rf-invoice-notes": {
+  "caption": "Credit and debit notes on the invoice.",
+  "width": 1366,
+  "height": 900,
+  "markers": [
+   {
+    "x": 48.34,
+    "y": 15.46,
+    "label": "Notes against this invoice, and buttons to issue new ones."
+   }
+  ]
+ },
+ "rf-diagram-workflow": {
+  "caption": "Workflow diagram: the statuses of a refund (diagram, not a screenshot).",
+  "width": 1366,
+  "height": 333,
+  "markers": []
+ },
+ "rf-diagram-documents": {
+  "caption": "Diagram: refunds, credit notes and bank entries (diagram, not a screenshot).",
+  "width": 1366,
+  "height": 415,
   "markers": []
  }
 }

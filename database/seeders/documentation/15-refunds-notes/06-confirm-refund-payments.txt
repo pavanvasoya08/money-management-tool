@@ -1,0 +1,25 @@
+title: Confirm, fail or reverse refund payments
+slug: confirm-refund-payments
+section: Refunds & Credit Notes
+featured: no
+keywords: confirm payment verify refund maker checker failed refund retry reversed bounced payment refund payments list
+related: record-refund-payments, refunds-and-bank, refunds-overview
+summary: A second person confirms recorded payments against the bank statement or the marketplace / gateway report; failed payments are retried.
+=== what
+Confirming a payment states that it was verified. Only confirmed payments count as refunded. A payment that did not go through is marked **failed**; a confirmed payment that came back is **reversed**.
+=== why
+So a refund is never shown as successful because someone clicked a button — it needs evidence and a second person.
+=== who
+- **Confirm (verify) refund payments**, **Mark refund payments as failed**, **Reverse confirmed refund payments**. You cannot confirm a payment you recorded (Super Admins excepted).
+=== prerequisites
+- For bank transfers and UPI, the bank withdrawal must be **posted**.
+=== step: Confirm with evidence | rf-confirm
+Open the refund, note what you checked (statement line, settlement report, gateway report) and **Confirm payment** — or **Mark failed** with the reason.
+=== step: Work through the list | rf-payments
+**Refund Payments** shows payments awaiting confirmation, confirmed, failed and reversed.
+=== result
+Confirmed: the refund becomes **Refunded** (or **Partially refunded**), and the order's payment status follows. Failed: the refund becomes **Failed** until a new payment is recorded.
+=== notes
+- Bank-paid payments are reversed by reversing their bank entry in Bank Accounts; the refund follows automatically.
+=== mistakes
+- Confirming from memory. Always note the document you checked.

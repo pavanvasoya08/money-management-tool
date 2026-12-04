@@ -1,0 +1,27 @@
+title: GST on refunds, credit and debit notes
+slug: gst-adjustments
+section: Refunds & Credit Notes
+featured: no
+keywords: gst tax adjustment cgst sgst igst cess tax rate snapshot invoice tax place of supply tax adjustment report
+related: credit-notes, debit-notes, refund-reports
+summary: How tax is worked out for refunds and notes — always from the invoice snapshot — and where to see it.
+=== what
+Refunds and notes take tax from the invoice: each invoice line's stored tax rows (CGST + SGST, or IGST, and cess), place of supply and supply type. Today's product rates are never used and rates are never typed in.
+=== why
+So the tax on an adjustment matches the tax that was charged, even if a product's GST rate changed since.
+=== who
+- Everyone who sees refunds or notes; the tax report needs **View refund and adjustment reports**.
+=== prerequisites
+- None.
+=== step: Notes on the invoice | rf-invoice-notes
+The invoice lists its credit and debit notes, with buttons to issue new ones.
+=== step: The tax adjustment report | rf-report-tax
+Taxable value and tax per GSTIN and rate: credit notes reduce tax, debit notes add tax, and refunds show the tax inside them for information.
+=== result
+Tax adjustments are traceable to the invoice line and, for returns, to the return.
+=== notes
+- The credit note is the tax document; a refund on its own is the money only.
+- A credit note and the refund that pays it can differ by a paisa, because notes round each tax type separately.
+- This phase does not prepare or file GST returns.
+=== mistakes
+- Changing a product's tax configuration to "fix" an old invoice — issue a credit or debit note instead.

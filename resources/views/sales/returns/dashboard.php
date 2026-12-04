@@ -58,5 +58,5 @@ $qs = SalesReturnReportService::query($f);
 <div class="table-responsive"><table class="table app-table mb-0 table-stack"><thead><tr><th>Return</th><th>Order</th><th>Customer</th><th>Reason</th><th class="text-end">Value</th><th>Status</th></tr></thead><tbody>
 <?php foreach ($recent as $r): ?><tr><td data-label="Return"><a class="text-mono fw-semibold" href="<?= e(route('sales.returns.show', ['id' => $r['id']])) ?>"><?= e($r['return_no']) ?></a><span class="d-block small text-secondary"><?= e(format_date($r['request_date'])) ?></span></td>
     <td data-label="Order" class="text-mono"><?= e($r['order_number']) ?></td><td data-label="Customer"><?= e(ReturnView::customer($me, $r['customer_business'] ?: $r['customer_name'])) ?></td><td data-label="Reason"><?= e($r['reason_name']) ?></td>
-    <td data-label="Value" class="text-end"><?= ReturnView::value($me, $r['return_value']) ?></td><td data-label="Status"><?= ReturnView::status((string) $r['status']) ?></td></tr><?php endforeach; ?>
+    <td data-label="Value" class="text-end"><?= ReturnView::value($me, Money::fromDb($r['return_value'])) ?></td><td data-label="Status"><?= ReturnView::status((string) $r['status']) ?></td></tr><?php endforeach; ?>
 </tbody></table></div><?php endif; ?></div>

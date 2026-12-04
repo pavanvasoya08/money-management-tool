@@ -1,0 +1,25 @@
+title: Refunds and Bank Accounts
+slug: refunds-and-bank
+section: Refunds & Credit Notes
+featured: no
+keywords: bank integration bank withdrawal ledger refund reconciliation duplicate marketplace settlement no bank entry reversal bank transaction
+related: record-refund-payments, confirm-refund-payments
+summary: How bank-paid refunds become bank withdrawals, and why marketplace and gateway refunds never touch a bank account.
+=== what
+A refund paid by bank transfer or UPI creates a normal **withdrawal** in Bank Accounts (source "sales refund"), linked to that payment only.
+=== why
+So bank balances change only through the bank ledger — with its approval workflow, balance check, duplicate check and reconciliation — and never directly.
+=== who
+- Recording the payment needs the bank withdrawal permission and access to the account.
+=== prerequisites
+- An active bank account.
+=== step: Bank entries on the refund | rf-bank
+Each bank-paid payment shows its bank account (last four digits), its bank entry and whether that entry is posted and reconciled. Here the first NEFT came back and its bank entry was reversed, so the payment was reversed; the retry was confirmed.
+=== result
+One bank entry per payment; the bank ledger, the refund and the reconciliation always agree.
+=== notes
+- If the *Bank withdrawal approval* workflow is active, the payment waits until the bank entry is approved and posted. A rejected bank entry marks the payment failed.
+- A retry with the same amount and customer within a few days is flagged as a possible duplicate; tick "This is not a duplicate" only when it really is a new payment.
+- Marketplace-managed refunds are deducted from the marketplace settlement and gateway refunds from the payout, so they never create a bank entry.
+=== mistakes
+- Recording a bank withdrawal by hand in Bank Accounts for a refund that was also recorded here — that deducts it twice.

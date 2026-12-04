@@ -152,9 +152,9 @@ final class HelpCenterTest extends HttpTestCase
     public function testSeederIsCompleteIdempotentAndKeepsEdits(): void
     {
         $db = App::db();
-        $this->assertSame(14, (int) $db->scalar('SELECT COUNT(*) FROM documentation_categories'));
+        $this->assertSame(15, (int) $db->scalar('SELECT COUNT(*) FROM documentation_categories'));
         $guides = (int) $db->scalar("SELECT COUNT(*) FROM documentation_guides WHERE status = 'published'");
-        $this->assertTrue($guides >= 184, 'Phase 1–10A guides seeded');
+        $this->assertTrue($guides >= 197, 'Phase 1–10B guides seeded');
         $gstCat = (int) $db->scalar("SELECT id FROM documentation_categories WHERE slug = 'gst-registrations'");
         $this->assertSame('Phase 4 – GST Registration Management', (string) $db->scalar('SELECT name FROM documentation_categories WHERE id = ?', [$gstCat]));
         $this->assertSame(10, (int) $db->scalar('SELECT COUNT(*) FROM documentation_guides WHERE category_id = ?', [$gstCat]));
@@ -196,13 +196,18 @@ final class HelpCenterTest extends HttpTestCase
         $this->assertSame(13, (int) $db->scalar('SELECT COUNT(*) FROM documentation_guides WHERE category_id = ?', [$p10a]));
         $this->assertSame(0, (int) $db->scalar('SELECT COUNT(*) FROM documentation_guides g WHERE g.category_id = ? AND NOT EXISTS (SELECT 1 FROM documentation_steps s WHERE s.guide_id = g.id AND s.media_id IS NOT NULL)', [$p10a]), 'every Phase 10A guide has screenshots');
         $this->assertSame(2, (int) $db->scalar("SELECT COUNT(*) FROM documentation_media WHERE stored_name LIKE '%rt-diagram-%' AND guide_id IN (SELECT id FROM documentation_guides WHERE slug = 'sales-returns-overview')"), 'workflow diagrams');
+        $p10b = (int) $db->scalar("SELECT id FROM documentation_categories WHERE slug = 'refunds-notes'");
+        $this->assertSame('Phase 10B – Refunds & Credit/Debit Notes', (string) $db->scalar('SELECT name FROM documentation_categories WHERE id = ?', [$p10b]));
+        $this->assertSame(13, (int) $db->scalar('SELECT COUNT(*) FROM documentation_guides WHERE category_id = ?', [$p10b]));
+        $this->assertSame(0, (int) $db->scalar('SELECT COUNT(*) FROM documentation_guides g WHERE g.category_id = ? AND NOT EXISTS (SELECT 1 FROM documentation_steps s WHERE s.guide_id = g.id AND s.media_id IS NOT NULL)', [$p10b]), 'every Phase 10B guide has screenshots');
+        $this->assertSame(2, (int) $db->scalar("SELECT COUNT(*) FROM documentation_media WHERE stored_name LIKE '%rf-diagram-%' AND guide_id IN (SELECT id FROM documentation_guides WHERE slug = 'refunds-overview')"), 'refund diagrams');
         $this->assertSame(0, (int) $db->scalar("SELECT COUNT(*) FROM documentation_guides WHERE summary = '' OR what_is IS NULL"), 'every guide has an introduction and explanation');
         $this->assertSame(0, (int) $db->scalar('SELECT COUNT(*) FROM documentation_guides g WHERE NOT EXISTS (SELECT 1 FROM documentation_steps s WHERE s.guide_id = g.id)'), 'every guide has steps');
         $this->assertTrue((int) $db->scalar('SELECT COUNT(*) FROM documentation_media WHERE annotations IS NOT NULL') > 40, 'annotated screenshots');
         foreach ($db->select('SELECT stored_name FROM documentation_media') as $m) {
             $this->assertTrue(is_file(DocumentationMediaService::bundledDirectory() . '/' . substr((string) $m['stored_name'], 8)), 'bundled file exists: ' . $m['stored_name']);
         }
-        foreach (['Credit note', 'E-way bill', 'Courier booking', 'Refund', 'Purchase invoice', 'GST return', 'Settlement reconciliation', 'Profit and loss', 'Journal'] as $future) {
+        foreach (['E-way bill', 'Courier booking', 'Purchase invoice', 'GST return', 'Settlement reconciliation', 'Profit and loss', 'Journal'] as $future) { // credit notes and refunds arrived in Phase 10B
             $this->assertSame(0, (int) $db->scalar('SELECT COUNT(*) FROM documentation_guides WHERE title LIKE ?', ['%' . $future . '%']), "no guide for future module {$future}");
         }
         $db->update('documentation_guides', ['title' => 'Edited by a manager'], ['slug' => 'capital-ledger']);

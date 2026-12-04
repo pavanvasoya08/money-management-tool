@@ -1,0 +1,25 @@
+title: Approve or reject refund requests
+slug: approve-refunds
+section: Refunds & Credit Notes
+featured: no
+keywords: approve refund reject refund approval workflow limits multi level self approval reason
+related: create-refund-request, record-refund-payments, refunds-overview
+summary: Decide on requested refunds directly, or through the refund approval workflow with amount limits.
+=== what
+A requested refund is approved or rejected with a reason. With the *Refund request approval* workflow active, amount steps decide which refunds need which approvers.
+=== why
+To control who may approve which refunds, and to stop anyone approving their own request.
+=== who
+- **Refunds → Approve** / **Reject**. Workflow approvers are set in **Control Center → Approval workflows**.
+=== prerequisites
+- The refund is **Requested** or **Pending approval**.
+=== step: Decide | rf-decision
+Open the refund, check the lines and amounts, then **Approve refund** (optionally with a comment) or **Reject refund** with the reason.
+=== result
+Approved refunds can be paid. Rejected refunds stay on record with the reason and release their amount.
+=== notes
+- The refundable balance is checked again on approval. A refund approved in the workflow after another refund used the balance is rejected automatically with an explanation.
+- You cannot approve or reject a refund you requested (Super Admins excepted).
+- Limits: add workflow steps with minimum amounts, e.g. up to ₹5,000 by a manager and above by finance. Steps can be scoped to approvers of a partner, bank account, platform, seller account or GST registration.
+=== mistakes
+- Rejecting without a usable reason — the reason is what the requester and auditors see.

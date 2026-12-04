@@ -40,6 +40,10 @@ final class BankTransactionService
     ];
     public const STATUSES = ['draft' => 'Draft', 'pending_approval' => 'Pending approval', 'approved' => 'Approved', 'rejected' => 'Rejected', 'posted' => 'Posted', 'reversed' => 'Reversed', 'cancelled' => 'Cancelled'];
     private static bool $listening = false;
+    /** Modules that may create bank entries on their own behalf (they keep the link and react to reversals). */
+    public const SOURCE_MODULES = ['sales_refund'];
+    /** @var array<string, list<callable>> source module => listeners(array $txn, string $event) for 'posted' / 'reversed' / 'rejected' / 'cancelled' */
+    private static array $sourceListeners = [];
 
     public function __construct(private readonly Database $db)
     {
@@ -54,6 +58,21 @@ final class BankTransactionService
         ApprovalEngine::onDecision(self::SUBJECT, static function (array $request, string $status): void {
             (new self(App::db()))->applyDecision($request, $status);
         });
+    }
+
+    /** Listen to changes of bank entries created by a source module (see SOURCE_MODULES). */
+    public static function onSourceEvent(string $sourceModule, callable $listener): void
+    {
+        self::$sourceListeners[$sourceModule][] = $listener;
+    }
+
+    /** @param array<string, mixed> $txn */
+    private function notifySource(array $txn, string $event): void
+    {
+        $fresh = $this->find((int) $txn['id']) ?? $txn;
+        foreach (self::$sourceListeners[(string) ($fresh['source_module'] ?? '')] ?? [] as $listener) {
+            $listener($fresh, $event);
+        }
     }
 
     /** Whether the user may record entries of this type. @param array<string, mixed> $user */
@@ -261,7 +280,7 @@ final class BankTransactionService
         }
         $this->transition($txn, ['draft', 'rejected'], ['status' => 'cancelled', 'updated_by' => (int) $actor['id']]);
         App::activity()->log('bank.transaction_cancelled', "Cancelled {$txn['transaction_no']}", 'bank_transaction', (int) $txn['id'], module: 'bank_accounts',
-            oldValues: ['status' => $txn['status']], newValues: ['status' => 'cancelled', 'reason' => $reason]);
+            oldValues: ['status' => $txn['status']], newValues: ['status' => 'cancelled', 'reason' => $reason]);        $this->notifySource($txn, 'cancelled');
     }
 
     /** Approval engine callback: approved entries are posted at once when possible. @param array<string, mixed> $request */
@@ -285,6 +304,9 @@ final class BankTransactionService
         $this->transition($txn, ['pending_approval'], $updates);
         App::activity()->log('bank.transaction_' . ($status === 'cancelled' ? 'withdrawn' : $status), ucfirst($status === 'cancelled' ? 'withdrawn' : $status) . " {$txn['transaction_no']}", 'bank_transaction', (int) $txn['id'],
             module: 'bank_accounts', oldValues: ['status' => 'pending_approval'], newValues: ['status' => $updates['status']] + ($status === 'rejected' ? ['reason' => $updates['rejection_reason']] : []), userId: $by);
+        if ($status === 'rejected') {
+            $this->notifySource($txn, 'rejected');
+        }
         if ($status === 'approved') {
             $approved = $this->find((int) $txn['id']);
             try {
@@ -330,7 +352,7 @@ final class BankTransactionService
             }
         });
         App::activity()->log('bank.transaction_posted', "Posted {$txn['transaction_no']} (" . Money::format($amount) . ") to {$txn['account_name']}" . ($automatic ? ' on approval' : ''), 'bank_transaction', (int) $txn['id'],
-            module: 'bank_accounts', oldValues: ['status' => 'approved'], newValues: ['status' => 'posted', 'amount' => Money::toDb($amount), 'direction' => $txn['direction'], 'balance_after' => Money::toDb($ledger->balance((int) $txn['bank_account_id']))], userId: (int) $actor['id']);
+            module: 'bank_accounts', oldValues: ['status' => 'approved'], newValues: ['status' => 'posted', 'amount' => Money::toDb($amount), 'direction' => $txn['direction'], 'balance_after' => Money::toDb($ledger->balance((int) $txn['bank_account_id']))], userId: (int) $actor['id']);        $this->notifySource($txn, 'posted');
     }
 
     /**
@@ -386,6 +408,7 @@ final class BankTransactionService
         });
         App::activity()->log('bank.transaction_reversed', "Reversed {$txn['transaction_no']} (" . Money::format($amount) . ')', 'bank_transaction', (int) $txn['id'],
             module: 'bank_accounts', oldValues: ['status' => 'posted'], newValues: ['status' => 'reversed', 'reversal_id' => $id, 'reason' => $reason, 'date' => $date]);
+        $this->notifySource($txn, 'reversed');
         return $id;
     }
 
@@ -464,6 +487,9 @@ final class BankTransactionService
             $cap = $this->checkCapital($capitalId, $type, $amount, (int) $acc['id']);
             $partnerId = (int) $cap['partner_id'];
             $source = $type === 'deposit' ? 'capital_contribution' : 'capital_withdrawal';
+        }
+        if (in_array($data['source_module'] ?? null, self::SOURCE_MODULES, true) && $capitalId === null && $type === 'withdrawal') {
+            $source = (string) $data['source_module'];
         }
         $rowId = (int) ($data['statement_row_id'] ?? 0) ?: null;
         if ($rowId !== null && !$this->db->scalar('SELECT 1 FROM bank_statement_rows WHERE id = ? AND bank_account_id = ?', [$rowId, $acc['id']])) {

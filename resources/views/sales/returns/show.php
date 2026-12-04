@@ -42,6 +42,7 @@ foreach ($inspections as $ins) {
         <?php if (in_array($st, SalesReturnService::RECEIVABLE, true) && $left > 0 && can($X . 'receive')): ?><a class="btn btn-primary" href="<?= e(route('sales.returns.receive.form', ['id' => $id])) ?>"><i data-lucide="package-check" class="icon-sm"></i>Receive goods</a><?php endif; ?>
         <?php if (in_array($st, ['accepted', 'partially_accepted', 'rejected_after_inspection'], true) && can($X . 'complete') && !$openInspection): ?>
             <form method="post" action="<?= e(route('sales.returns.complete', ['id' => $id])) ?>" data-confirm="Complete this return? It can no longer be changed afterwards."><?= csrf_field() ?><button class="btn btn-success" type="submit"><i data-lucide="flag" class="icon-sm"></i>Complete return</button></form><?php endif; ?>
+        <?php if (in_array($st, SalesReturnService::INSPECTED, true) && can('sales_refunds.create')): ?><a class="btn btn-light" href="<?= e(route('sales.refunds.create', ['order_id' => $r['order_id'], 'type' => 'return', 'return_id' => $id])) ?>"><i data-lucide="hand-coins" class="icon-sm"></i>Request refund</a><?php endif; ?>
     </div>
 </div>
 
@@ -54,7 +55,7 @@ foreach ($inspections as $ins) {
 <?php if ($st === 'pending_approval' && $pending !== null): ?><div class="alert alert-warning small"><i data-lucide="hourglass" class="icon-sm"></i> Waiting for the return approval workflow (step <?= (int) $pending['current_step'] ?>). <a href="<?= e(route('approvals.show', ['id' => $pending['id']])) ?>">Open the request</a></div><?php endif; ?>
 <?php if ($st === 'rejected'): ?><div class="alert alert-danger small"><i data-lucide="circle-x" class="icon-sm"></i> Rejected: <?= e($r['rejection_reason'] ?? '') ?></div><?php endif; ?>
 <?php if ($st === 'cancelled'): ?><div class="alert alert-secondary small"><i data-lucide="circle-x" class="icon-sm"></i> Cancelled: <?= e($r['cancel_reason'] ?? '') ?></div><?php endif; ?>
-<?php if ($st === 'completed'): ?><div class="alert alert-success small"><i data-lucide="flag" class="icon-sm"></i> Completed <?= e(format_datetime($r['completed_at'])) ?>. A completed return cannot be changed. No refund or credit note was created by this return.</div><?php endif; ?>
+<?php if ($st === 'completed'): ?><div class="alert alert-success small"><i data-lucide="flag" class="icon-sm"></i> Completed <?= e(format_datetime($r['completed_at'])) ?>. A completed return cannot be changed. Refunds and credit notes for the accepted goods are requested separately.</div><?php endif; ?>
 
 <?php if (($st === 'requested' && (can($X . 'approve') || can($X . 'reject'))) || ($st === 'pending_approval' && $canDecide)): ?>
 <div class="card app-card mb-4 border-warning"><div class="card-header">Decision</div><div class="card-body row g-3">
@@ -101,7 +102,7 @@ foreach ($inspections as $ins) {
             <td data-label="Requested" class="text-end fw-semibold"><?= e($q($it['quantity'])) ?></td><td data-label="Received" class="text-end"><?= e($q($it['received_quantity'])) ?></td>
             <td data-label="Accepted" class="text-end"><?= e($q($it['accepted_quantity'])) ?></td><td data-label="Rejected" class="text-end"><?= e($q($it['rejected_quantity'])) ?></td>
             <td data-label="Damaged" class="text-end"><?= e($q($it['damaged_quantity'])) ?></td><td data-label="Restocked" class="text-end"><?= e($q($it['restocked_quantity'])) ?></td>
-            <?php if ($showValues): ?><td data-label="Value" class="text-end"><?= ReturnView::value($me, $it['line_value']) ?></td><?php endif; ?></tr><?php endforeach; ?>
+            <?php if ($showValues): ?><td data-label="Value" class="text-end"><?= ReturnView::value($me, Money::fromDb($it['line_value'])) ?></td><?php endif; ?></tr><?php endforeach; ?>
         </tbody></table></div></div>
 
         <div class="card app-card mb-4"><div class="card-header d-flex justify-content-between"><span>Pickup</span><?= $pickup !== null ? ReturnView::pill((string) $pickup['status'], ucfirst(str_replace('_', ' ', (string) $pickup['status']))) : '' ?></div><div class="card-body">

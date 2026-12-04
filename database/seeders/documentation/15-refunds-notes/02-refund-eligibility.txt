@@ -1,0 +1,31 @@
+title: What can be refunded — eligibility and the refundable balance
+slug: refund-eligibility
+section: Refunds & Credit Notes
+featured: no
+keywords: eligibility refundable balance accepted quantity full refund partial refund multiple refunds limit exceed invoice value previous refunds credit notes
+related: create-refund-request, refunds-overview, credit-notes
+summary: How the ERP decides what can be refunded, with full and partial refund examples.
+=== what
+The refundable balance of an invoice is its total, plus posted debit notes, minus refunds already requested or paid, minus posted credit notes that were settled otherwise. Each line can never be refunded beyond its value, and returned goods never beyond the accepted quantity.
+=== why
+So a refund can never exceed what the customer paid, and the same goods can never be refunded twice.
+=== who
+- Anyone who may create refund requests sees the balance on the request form.
+=== prerequisites
+- For returned goods: the return was **inspected** and the goods **accepted**. A return request alone is never refundable.
+=== step: Accepted and already refunded | rf-create-return
+The form shows, per return line, the accepted quantity, what was already refunded and what can still be refunded, and the invoice's refundable balance at the top.
+=== example: Full refund
+An invoice has 3 lamps at ₹1,000 + 18 % GST (₹3,540) and 4 gift boxes at ₹500 + 5 % (₹2,100) — ₹5,640 in total. All 7 come back and are accepted. A refund of all accepted quantities is ₹5,640: taxable ₹5,000 + tax ₹640. It is marked **Full refund** because nothing is left to refund.
+=== example: Partial and multiple refunds
+3 lamps come back; inspection accepts 2 and rejects 1. Only 2 are refundable. A first refund of 1 lamp is ₹1,180 (₹1,000 + ₹180 tax); a second refund of the other lamp is another ₹1,180. A third request is refused: "at most 0 can be refunded". Line values are split with cumulative rounding, so the parts always add up to exactly the line value.
+=== example: Price adjustment
+A customer was promised ₹50 off each of 8 cushion covers. With **Request adjustment refunds**, a ₹400 adjustment on that line is allowed up to the line's remaining value; the tax share inside the ₹400 is worked out from the line's own tax.
+=== result
+Every amount is computed on the server from the invoice lines; totals sent by the browser are ignored.
+=== notes
+- Drafts do not reserve the balance. It is checked again when the request is submitted, approved and paid, so two requests can never exceed it together.
+- Shipping and other charges can be refunded up to the invoice's charges.
+- A refund that pays out a posted credit note is limited to that note's amount.
+=== mistakes
+- Expecting a refund for goods rejected at inspection — rejected quantities are not refundable.

@@ -1,0 +1,28 @@
+title: Issue a debit note
+slug: debit-notes
+section: Refunds & Credit Notes
+featured: no
+keywords: debit note additional charge price correction under billed adjustment reference duplicate
+related: credit-notes, note-numbering, gst-adjustments
+summary: Add a legitimate charge or price correction to a posted invoice — once per adjustment reference.
+=== what
+A debit note increases what was billed on a posted invoice: an additional charge or a price that was under-billed.
+=== why
+To correct an invoice without editing it, with the original invoice reference and a reason.
+=== who
+- **Create debit notes**.
+=== prerequisites
+- A posted invoice and an active debit note series for its GSTIN.
+=== step: Enter the adjustment | rf-debit-form
+Enter the additional taxable value per line (tax is added at that line's invoiced rate) or an untaxed charge, the reason and the **adjustment reference**.
+=== step: The posted debit note | rf-debit
+After approval and posting the note shows its reference, lines, tax and total.
+=== example: Price correction
+A revised bedsheet price agreed on 18 Nov was not applied: a debit note with reference PR-2026-11-18 adds ₹400 taxable + ₹20 GST (5 %) = ₹420.
+=== result
+The invoice's refundable balance grows by the posted debit note.
+=== notes
+- One active debit note per invoice and adjustment reference — the same adjustment cannot be billed twice. A cancelled note frees its reference.
+- Debit notes are only for sales adjustments, never for expenses or purchases.
+=== mistakes
+- Using a debit note to bill a new sale — create a new order and invoice instead.

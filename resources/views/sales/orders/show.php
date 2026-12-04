@@ -221,6 +221,13 @@ $reasonForm = static fn (string $routeName, string $summary, string $icon, strin
     <?php if ($returns === []): ?><?= $view->partial('partials/empty', ['icon' => 'package-open', 'text' => 'No returns for this order.']) ?><?php else: ?>
     <ul class="list-group list-group-flush"><?php foreach ($returns as $rt): ?><li class="list-group-item d-flex justify-content-between gap-2"><span><a class="text-mono fw-semibold" href="<?= e(route('sales.returns.show', ['id' => $rt['id']])) ?>"><?= e($rt['return_no']) ?></a> · <?= e(format_date($rt['request_date'])) ?> · <?= e($rt['reason_name']) ?></span><?= \App\Support\ReturnView::status((string) $rt['status']) ?></li><?php endforeach; ?></ul><?php endif; ?>
 
+<?php elseif ($tab === 'refunds'): $me = auth_user(); ?>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"><p class="small text-secondary mb-0">Refunds of this order (payment status: <?= e(str_replace('_', ' ', (string) $o['payment_status'])) ?>). Amounts count as refunded only when a payment is confirmed.</p>
+        <?php if (can('sales_refunds.create')): ?><a class="btn btn-sm btn-primary" href="<?= e(route('sales.refunds.create', ['order_id' => $id])) ?>"><i data-lucide="hand-coins" class="icon-sm"></i>Request refund</a><?php endif; ?></div>
+    <?php if ($refunds === []): ?><?= $view->partial('partials/empty', ['icon' => 'hand-coins', 'text' => 'No refunds for this order.']) ?><?php else: ?>
+    <ul class="list-group list-group-flush"><?php foreach ($refunds as $rf): ?><li class="list-group-item d-flex justify-content-between gap-2"><span><a class="text-mono fw-semibold" href="<?= e(route('sales.refunds.show', ['id' => $rf['id']])) ?>"><?= e($rf['refund_no']) ?></a> · <?= e(format_date($rf['request_date'])) ?> · <?= e(\App\Services\Sales\Refunds\SalesRefundService::TYPES[$rf['refund_type']]) ?>
+        · <?= \App\Support\RefundView::amount($rf['total_amount']) ?> (refunded <?= \App\Support\RefundView::amount($rf['confirmed_amount']) ?>)</span><?= \App\Support\RefundView::status((string) $rf['status']) ?></li><?php endforeach; ?></ul><?php endif; ?>
+
 <?php elseif ($tab === 'documents'): ?>
     <?php if (can($M . 'manage_documents') && $st !== 'cancelled'): ?>
     <form method="post" action="<?= e(route('sales.orders.documents', ['id' => $id])) ?>" enctype="multipart/form-data" class="row g-2 align-items-end mb-4" data-loading><?= csrf_field() ?>

@@ -1,0 +1,23 @@
+title: Refund methods
+slug: refund-methods
+section: Refunds & Credit Notes
+featured: no
+keywords: refund method bank transfer upi payment gateway marketplace cash original payment method configure
+related: record-refund-payments, refunds-and-bank
+summary: The configurable list of ways customers can be refunded, and what each kind requires.
+=== what
+Each method has a kind: original payment method (a request choice only), bank transfer, UPI, payment gateway, marketplace-managed, cash or other.
+=== why
+The kind decides the controls: bank kinds need a bank account and create a bank withdrawal; gateway and marketplace kinds need the external refund ID and never create a bank entry; cash needs its own permission.
+=== who
+- **Manage refund methods**.
+=== prerequisites
+- None.
+=== step: Methods | rf-methods
+Add a method, change its name or order, or deactivate it. Methods that have payments cannot change their kind.
+=== result
+The request and payment forms offer the active methods.
+=== notes
+- Methods are deactivated, never deleted, so past refunds keep their method.
+=== mistakes
+- Creating an "other" method for bank transfers — use the bank transfer kind so the bank entry is created.
