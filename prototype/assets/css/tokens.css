@@ -1,0 +1,187 @@
+/*
+ * PMM design tokens — the single source of colours, type, spacing and sizing.
+ * Every component and page reads these variables; no page sets its own colours.
+ * Bootstrap 5.3 variables are mapped to the tokens at the end of this file.
+ * Light theme only (no dark mode in version 1).
+ */
+:root {
+  /* Supporting shades (borders of tinted surfaces, dark UI) — keep all raw colours here */
+  --pmm-success-strong: #065f46;
+  --pmm-ink: #111827;
+  --pmm-ink-2: #1f2937;
+  --pmm-ink-3: #374151;
+  --pmm-placeholder: #9ca3af;
+  --pmm-success-border: #a7f3d0;
+  --pmm-info-border: #bae6fd;
+  --pmm-gray-200: #e5e7eb;
+  --pmm-gray-150: #eceef1;
+  --pmm-gray-50: #f9fafb;
+  --pmm-warning-accent: #fbbf24;
+  --pmm-warning-border: #fde68a;
+  --pmm-danger-border: #fecaca;
+  --pmm-on-dark-subtle: rgba(255, 255, 255, 0.12);
+  --pmm-on-dark-border: rgba(255, 255, 255, 0.2);
+
+  /* Typography */
+  --pmm-font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --pmm-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --pmm-fs-xs: 0.75rem;      /* 12px  badges, captions */
+  --pmm-fs-sm: 0.8125rem;    /* 13px  table, helper, labels */
+  --pmm-fs-base: 0.875rem;   /* 14px  body */
+  --pmm-fs-md: 1rem;         /* 16px  section headings */
+  --pmm-fs-lg: 1.125rem;     /* 18px  card titles */
+  --pmm-fs-xl: 1.375rem;     /* 22px  page headings */
+  --pmm-fs-metric: 1.5rem;   /* 24px  dashboard metrics */
+  --pmm-fs-display: 1.75rem; /* 28px  auth headings */
+  --pmm-fw-regular: 400;
+  --pmm-fw-medium: 500;
+  --pmm-fw-semibold: 600;
+  --pmm-fw-bold: 700;
+  --pmm-lh-tight: 1.25;
+  --pmm-lh-base: 1.5;
+
+  /* Brand and semantic colours */
+  --pmm-primary: #2563eb;
+  --pmm-primary-hover: #1d4ed8;
+  --pmm-primary-active: #1e40af;
+  --pmm-primary-subtle: #eff6ff;
+  --pmm-primary-border: #bfdbfe;
+  --pmm-secondary: #64748b;
+  --pmm-secondary-subtle: #f1f5f9;
+  --pmm-success: #059669;
+  --pmm-success-text: #047857;
+  --pmm-success-subtle: #ecfdf5;
+  --pmm-danger: #dc2626;
+  --pmm-danger-text: #b91c1c;
+  --pmm-danger-subtle: #fef2f2;
+  --pmm-warning: #d97706;
+  --pmm-warning-text: #b45309;
+  --pmm-warning-subtle: #fffbeb;
+  --pmm-info: #0284c7;
+  --pmm-info-text: #0369a1;
+  --pmm-info-subtle: #f0f9ff;
+
+  /* Surfaces and text */
+  --pmm-app-bg: #f5f6f8;
+  --pmm-sidebar-bg: #ffffff;
+  --pmm-header-bg: #ffffff;
+  --pmm-surface: #ffffff;
+  --pmm-surface-muted: #f3f4f6;
+  --pmm-surface-sunken: #f9fafb;
+  --pmm-text: #111827;
+  --pmm-text-secondary: #374151;
+  --pmm-text-muted: #6b7280;
+  --pmm-text-inverse: #ffffff;
+  --pmm-border: #e5e7eb;
+  --pmm-border-strong: #d1d5db;
+
+  /* Interaction states */
+  --pmm-hover-bg: #f3f4f6;
+  --pmm-active-bg: #eff6ff;
+  --pmm-active-text: #1d4ed8;
+  --pmm-focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.28);
+  --pmm-disabled-bg: #f3f4f6;
+  --pmm-disabled-text: #9ca3af;
+  --pmm-scrim: rgba(17, 24, 39, 0.45);
+
+  /* Financial indicators (always paired with a sign, icon or label; never colour alone) */
+  --pmm-income: #047857;
+  --pmm-income-subtle: #ecfdf5;
+  --pmm-expense: #b91c1c;
+  --pmm-expense-subtle: #fef2f2;
+  --pmm-transfer: #4338ca;
+  --pmm-transfer-subtle: #eef2ff;
+  --pmm-refund: #0e7490;
+  --pmm-refund-subtle: #ecfeff;
+  --pmm-obligation: #6d28d9;
+  --pmm-obligation-subtle: #f5f3ff;
+  --pmm-live: #b45309;
+  --pmm-live-subtle: #fffbeb;
+  --pmm-frozen: #0369a1;
+  --pmm-frozen-subtle: #f0f9ff;
+  --pmm-overdue: #b91c1c;
+  --pmm-due-soon: #b45309;
+
+  /* Chart palette */
+  --pmm-chart-1: #2563eb;
+  --pmm-chart-2: #10b981;
+  --pmm-chart-3: #f59e0b;
+  --pmm-chart-4: #ef4444;
+  --pmm-chart-5: #8b5cf6;
+  --pmm-chart-6: #06b6d4;
+  --pmm-chart-7: #ec4899;
+  --pmm-chart-8: #94a3b8;
+  --pmm-chart-grid: #eef0f3;
+
+  /* Spacing scale (4px base) */
+  --pmm-space-1: 0.25rem;
+  --pmm-space-2: 0.5rem;
+  --pmm-space-3: 0.75rem;
+  --pmm-space-4: 1rem;
+  --pmm-space-5: 1.25rem;
+  --pmm-space-6: 1.5rem;
+  --pmm-space-8: 2rem;
+  --pmm-page-pad-x: 1.5rem;
+  --pmm-page-pad-y: 1.5rem;
+
+  /* Shape and depth */
+  --pmm-radius-sm: 6px;
+  --pmm-radius: 8px;
+  --pmm-radius-lg: 12px;
+  --pmm-radius-pill: 999px;
+  --pmm-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --pmm-shadow: 0 4px 12px rgba(16, 24, 40, 0.08);
+  --pmm-shadow-lg: 0 12px 32px rgba(16, 24, 40, 0.14);
+
+  /* Component sizes */
+  --pmm-control-h: 2.5rem;     /* 40px */
+  --pmm-control-h-sm: 2rem;    /* 32px */
+  --pmm-control-h-lg: 3rem;    /* 48px */
+  --pmm-touch-target: 2.75rem; /* 44px on touch screens */
+  --pmm-sidebar-w: 264px;
+  --pmm-sidebar-w-collapsed: 76px;
+  --pmm-header-h: 64px;
+
+  /* Motion */
+  --pmm-transition-fast: 120ms;
+  --pmm-transition: 200ms;
+  --pmm-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Layers */
+  --pmm-z-sidebar: 1030;
+  --pmm-z-header: 1020;
+  --pmm-z-sticky: 1010;
+  --pmm-z-dropdown: 1040;
+  --pmm-z-offcanvas: 1045;
+  --pmm-z-modal: 1055;
+  --pmm-z-toast: 1090;
+
+  /* Bootstrap 5.3 integration */
+  --bs-body-font-family: var(--pmm-font-family);
+  --bs-body-font-size: var(--pmm-fs-base);
+  --bs-body-color: var(--pmm-text);
+  --bs-body-bg: var(--pmm-app-bg);
+  --bs-secondary-color: var(--pmm-text-muted);
+  --bs-border-color: var(--pmm-border);
+  --bs-border-radius: var(--pmm-radius);
+  --bs-border-radius-lg: var(--pmm-radius-lg);
+  --bs-border-radius-sm: var(--pmm-radius-sm);
+  --bs-primary: var(--pmm-primary);
+  --bs-primary-rgb: 37, 99, 235;
+  --bs-success: var(--pmm-success);
+  --bs-danger: var(--pmm-danger);
+  --bs-warning: var(--pmm-warning);
+  --bs-info: var(--pmm-info);
+  --bs-link-color: var(--pmm-primary);
+  --bs-link-color-rgb: 37, 99, 235;
+  --bs-link-hover-color: var(--pmm-primary-hover);
+  --bs-focus-ring-color: rgba(37, 99, 235, 0.28);
+  --bs-emphasis-color: var(--pmm-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --pmm-transition-fast: 0ms;
+    --pmm-transition: 0ms;
+  }
+}
