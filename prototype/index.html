@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Personal Money Management — Phase 2 UI prototype (fictional data, not production).">
+  <meta name="robots" content="noindex">
+  <title>PMM · UI prototype</title>
+  <!-- Approved stack, pinned versions (Phase 2). Production will self-host these through Laravel's asset pipeline. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.2.8/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.2.8/500.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.2.8/600.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.2.8/700.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+  <noscript><p style="padding:2rem;font-family:sans-serif">This prototype needs JavaScript enabled.</p></noscript>
+  <div id="app" aria-live="off"></div>
+  <!-- <x-toast-stack> -->
+  <div id="pmm-toasts" class="toast-container position-fixed top-0 end-0 p-3" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/screens-auth.js"></script>
+  <script src="assets/js/screens-finance.js"></script>
+  <script src="assets/js/screens-insights.js"></script>
+  <script src="assets/js/screens-account.js"></script>
+  <script src="assets/js/screens-admin.js"></script>
+  <script>PMM.start();</script>
+</body>
+</html>
